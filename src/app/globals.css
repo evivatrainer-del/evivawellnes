@@ -328,3 +328,13 @@ body {
 #cusdis_thread iframe {
   min-height: 22rem;
 }
+
+/* Selo "Powered by Netlify": no plano grátis atual a API não deixa mais
+   desligar (422 "not available on this plan"), e o script /.netlify/scripts/hud
+   injeta um iframe no fim do <body>. Marca de terceiro não fica no site da
+   cliente. Se a conta subir de plano, desligar pela flag
+   built_with_badge_enabled e apagar esta regra. */
+#nl-badge-frame,
+iframe[title="Powered by Netlify"] {
+  display: none !important;
+}
