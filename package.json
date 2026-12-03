@@ -1,0 +1,42 @@
+{
+  "name": "eviva-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "check:grade": "node scripts/check-grade.mjs",
+    "prebuild": "npm run check:grade"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.110.2",
+    "aos": "^2.3.4",
+    "bcryptjs": "^3.0.3",
+    "framer-motion": "^12.42.2",
+    "github-slugger": "^2.0.0",
+    "gray-matter": "^4.0.3",
+    "jose": "^6.2.3",
+    "marked": "^18.0.6",
+    "next": "16.2.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.15.12",
+    "@tailwindcss/postcss": "^4",
+    "@types/aos": "^3.0.8",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "playwright": "^1.61.1",
+    "puppeteer-core": "^25.3.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.0",
+    "typescript": "^5"
+  }
+}

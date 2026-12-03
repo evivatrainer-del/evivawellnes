@@ -1,0 +1,330 @@
+@import "tailwindcss";
+@import "../modulos/marca.css";
+
+@theme {
+  /*
+    Marca EVIVA Wellness. O template chama a cor de destaque de "indigo-*" —
+    aqui indigo É o rosé da EVIVA (#845B69, cor do material delas), e a escala
+    inteira foi reescrita sem nenhum componente precisar saber.
+
+    Fundo escuro em AMEIXA (o #443441 do logo, puxado pro escuro), não preto:
+    a marca é rosé e ameixa, e preto puro esfria tudo. Por isso as escalas
+    gray/neutral também foram reescritas, levemente quentes.
+
+    Contraste: botão rosé leva texto BRANCO (indigo-500 com branco ≈ 4,8:1).
+    Texto corrido nunca em rosé saturado — 200/65 é o corpo, dessaturado.
+  */
+  --color-indigo-50: #fbf6f8;
+  --color-indigo-100: #f4eaee;
+  --color-indigo-200: #ead9df;
+  --color-indigo-300: #dcb3c0;
+  --color-indigo-400: #c992a4;
+  --color-indigo-500: #946272;
+  --color-indigo-600: #845b69;
+  --color-indigo-700: #6b4855;
+  --color-indigo-800: #553a45;
+  --color-indigo-900: #443441;
+  --color-indigo-950: #261c24;
+
+  --color-brand: #c992a4;
+  --color-brand-forte: #845b69;
+
+  /*
+    Segundo acento: verde sálvia, da roupa de treino das fundadoras. Serve pra
+    "confirmado / conquista / positivo". Texto sobre ele é escuro.
+  */
+  --color-verde: #9cc5ae;
+  --color-verde-claro: #bddccb;
+  --color-verde-escuro: #6f9a83;
+
+  --color-gray-50: #faf7f8;
+  --color-gray-100: #f3eef0;
+  --color-gray-200: #e8e0e4;
+  --color-gray-300: #d2c6cc;
+  --color-gray-400: #ad9fa6;
+  --color-gray-500: #877980;
+  --color-gray-600: #64575e;
+  --color-gray-700: #4a3f46;
+  --color-gray-800: #372e34;
+  --color-gray-900: #271f25;
+  --color-gray-950: #1b1419;
+
+  --color-neutral-50: #faf7f8;
+  --color-neutral-100: #f3eef0;
+  --color-neutral-200: #e8e0e4;
+  --color-neutral-300: #d2c6cc;
+  --color-neutral-400: #ad9fa6;
+  --color-neutral-500: #877980;
+  --color-neutral-600: #64575e;
+  --color-neutral-700: #4a3f46;
+  --color-neutral-800: #372e34;
+  --color-neutral-900: #271f25;
+  --color-neutral-950: #1b1419;
+
+  --color-panel: #221a20;
+  --color-line: #3a3037;
+
+  --font-nacelle: var(--font-cormorant), Georgia, serif;
+  --font-inter: var(--font-montserrat), sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5384;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5715;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.5333;
+  --text-base--letter-spacing: -0.0125em;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-lg--letter-spacing: -0.0125em;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.5;
+  --text-xl--letter-spacing: -0.0125em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.415;
+  --text-2xl--letter-spacing: -0.0268em;
+  --text-3xl: 1.75rem;
+  --text-3xl--line-height: 1.3571;
+  --text-3xl--letter-spacing: -0.0268em;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.1;
+  --text-4xl--letter-spacing: -0.0268em;
+  --text-5xl: 3.5rem;
+  --text-5xl--line-height: 1;
+  --text-5xl--letter-spacing: -0.0268em;
+  --text-6xl: 4rem;
+  --text-6xl--line-height: 1;
+  --text-6xl--letter-spacing: -0.0268em;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+  --text-7xl--letter-spacing: -0.0268em;
+
+  --animate-shine: shine 5s ease-in-out 500ms infinite;
+  --animate-gradient: gradient 6s linear infinite;
+
+  @keyframes shine {
+    0% {
+      top: 0;
+      transform: scaleY(5);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.8;
+    }
+    20% {
+      top: 100%;
+      transform: scaleY(10);
+      opacity: 0;
+    }
+    100% {
+      top: 100%;
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+  @keyframes gradient {
+    to {
+      background-position: 200% center;
+    }
+  }
+}
+
+/* Compatibilidade de bordas (Tailwind v4 usa currentColor por padrão) */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-800, currentColor);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* trava qualquer vazamento lateral no celular */
+body {
+  overflow-x: clip;
+}
+
+/* iOS dá zoom automático em campo com fonte < 16px — nunca deixar */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+body {
+  background: #171116; /* ameixa da marca levado ao escuro */
+  color: var(--color-gray-200);
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #c992a4;
+  color: #1b1419;
+}
+
+/* Botões do template */
+@layer components {
+  .btn,
+  .btn-sm {
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-all;
+  }
+  .btn {
+    @apply px-4 py-[11px];
+  }
+  .btn-sm {
+    @apply px-3 py-[7px];
+  }
+}
+
+/* Animações AOS (fade-up é a única usada) */
+@media screen {
+  html:not(.no-js) body [data-aos="fade-up"] {
+    transform: translate3d(0, 10px, 0);
+  }
+  html:not(.no-js) body [data-aos="fade-down"] {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+/* ---------- Clube EVIVA (área logada) ---------- */
+
+.display {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.btn-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(to top, #845b69, #946272);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.16);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.btn-brand:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.btn-brand:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(74 63 70 / 0.7);
+  background: linear-gradient(to bottom, #372e34, rgb(55 46 52 / 0.6));
+  color: #e8e0e4;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease;
+}
+.btn-ghost:hover {
+  border-color: #c992a4;
+}
+
+.field {
+  width: 100%;
+  background: rgb(39 31 37 / 0.6);
+  border: 1px solid #4a3f46;
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  color: #f3eef0;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.field:focus {
+  border-color: #c992a4;
+}
+.field::placeholder {
+  color: #877980;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* texto dos artigos do blog */
+.prose-vc {
+  color: color-mix(in oklab, #ead9df 76%, transparent);
+  line-height: 1.75;
+}
+.prose-vc p,
+.prose-vc ul,
+.prose-vc ol {
+  margin-bottom: 1.1rem;
+}
+.prose-vc h2 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: #f3eef0;
+  margin: 2.2rem 0 0.8rem;
+}
+.prose-vc h3 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #f3eef0;
+  margin: 1.8rem 0 0.6rem;
+}
+.prose-vc strong {
+  color: #f3eef0;
+  font-weight: 600;
+}
+.prose-vc a {
+  color: #dcb3c0;
+  text-decoration: underline;
+}
+.prose-vc ul,
+.prose-vc ol {
+  padding-left: 1.4rem;
+}
+.prose-vc ul {
+  list-style: disc;
+}
+.prose-vc ol {
+  list-style: decimal;
+}
+.prose-vc li {
+  margin-bottom: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Cusdis (comentários): o widget só ajusta a altura do iframe depois que o
+   conteúdo carrega e avisa via postMessage. Sem isso, fica no tamanho padrão
+   do navegador (~150px) e mostra scroll interno — essa altura mínima evita
+   a caixinha pequena enquanto o ajuste real não chega. */
+#cusdis_thread iframe {
+  min-height: 22rem;
+}

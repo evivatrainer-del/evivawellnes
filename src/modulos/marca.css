@@ -1,0 +1,6 @@
+/* Tokens dos módulos compartilhados (academia-modulos) na marca da EVIVA.
+   Arquivo DO SITE: o sincronizar nunca sobrescreve. */
+@theme {
+  --color-mod-painel: var(--color-panel);
+  --color-mod-linha: var(--color-line);
+}

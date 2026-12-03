@@ -1,0 +1,12 @@
+{
+  "_comentario": "SQL de módulo já aplicado no Supabase DESTE site. Quem cola é o Bruno; depois de colar, acrescentar o arquivo aqui.",
+  "indicacoes": [
+    "001-indicacoes.sql"
+  ],
+  "crm": [
+    "001-crm.sql"
+  ],
+  "tvbox": [
+    "001-tvbox.sql"
+  ]
+}

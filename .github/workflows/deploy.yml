@@ -1,0 +1,63 @@
+# Deploy do site no Netlify, pelo GitHub Actions.
+#
+# POR QUE NÃO É O BUILD DO NETLIFY: no plano Personal (grátis) com repositório
+# PRIVADO, o Netlify só builda push de quem ele reconhece como membro do time.
+# Quem empurra costuma ser uma conta colaboradora do repo mas estranha ao
+# Netlify, então o push volta "Build blocked: Unrecognized Git contributor" e o
+# site fica na versão anterior SEM AVISAR NINGUÉM.
+#
+# O Netlify olha quem EMPURROU, não quem assinou o commit — autorar o commit
+# com o e-mail da conta dona NÃO resolve. Não tente por esse caminho.
+#
+# O deploy pela API (`netlify deploy`) não passa por essa checagem. De quebra o
+# build roda no Ubuntu: o plugin @netlify/plugin-nextjs falha ao empacotar o
+# middleware quando buildado no Windows.
+#
+# SECRETS necessários no repositório (Settings > Secrets and variables > Actions):
+#   NETLIFY_AUTH_TOKEN  token pessoal da conta Netlify DA EVIVA
+#   NETLIFY_SITE_ID     id do site da EVIVA no Netlify
+#
+# As variáveis de ambiente do build (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY,
+# AUTH_SECRET, NEXT_PUBLIC_CUSDIS_APP_ID) NÃO entram aqui: o `--build` faz a CLI
+# puxar as do próprio site no Netlify. Duplicar segredo em dois lugares é como
+# se cria a versão que ninguém sabe qual está valendo.
+
+name: Deploy para o Netlify
+
+# Só na mão até os secrets existirem (quem cadastra é a dona do repo). Com
+# os secrets no lugar, voltar o gatilho:  push: branches: [main]
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-netlify
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build + deploy no Netlify
+        run: npx --yes netlify-cli@latest deploy --build --prod
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          # NEXT_PUBLIC_GA4_ID NÃO entra aqui de propósito.
+          #
+          # O `--build` faz a CLI puxar as variáveis do próprio site na
+          # Netlify. Se este arquivo declarasse a variável, ela viraria env do
+          # runner e VENCERIA a da Netlify no build do Next — ou seja, ligar o
+          # Analytics no painel não teria efeito nenhum em deploy pelo Actions,
+          # e o site sairia sem medição sem ninguém perceber.
+          #
+          # O ID mora num lugar só: variáveis de ambiente do site na Netlify.
