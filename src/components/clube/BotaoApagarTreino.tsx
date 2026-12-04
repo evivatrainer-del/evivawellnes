@@ -15,7 +15,7 @@ export function BotaoApagarTreino({ id }: { id: string }) {
       onBlur={() => setCerteza(false)}
       className={`shrink-0 cursor-pointer text-xs ${certeza ? "font-semibold text-red-400" : "text-gray-500 hover:text-red-400"}`}
     >
-      {certeza ? "Toque de novo pra apagar" : "Apagar"}
+      {certeza ? "Toque de novo para apagar" : "Apagar"}
     </button>
   );
 }

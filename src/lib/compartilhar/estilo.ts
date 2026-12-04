@@ -116,7 +116,7 @@ export function itensComDestaque(itens: ItemCompartilhar[], heroi: string | null
   return itens.map((i) => ({ ...i, heroi: alvo != null && i.id === alvo.id }));
 }
 
-// Itens que podem ser destaque (pra folha oferecer).
+// Itens que podem ser destaque (para folha oferecer).
 export function candidatosDestaque(itens: ItemCompartilhar[]): ItemCompartilhar[] {
   // nível (RX/AM/SC) não é número: não vira destaque
   return itens.filter((i) => !["nome", "treino", "data", "categoria", "nivel"].includes(i.id));
@@ -138,7 +138,7 @@ export type LayoutEstilo = {
   altura: number;
   pecas: Peca[];
   painel: { x: number; y: number; w: number; h: number; r: number } | null;
-  conteudo: { y: number; h: number }; // faixa ocupada (pro degradê da foto)
+  conteudo: { y: number; h: number }; // faixa ocupada (para o degradê da foto)
   rodape: boolean; // story com fundo da marca/preto: @ + site no pé
 };
 
@@ -434,7 +434,7 @@ function logoTingida(logo: Imagem, cor: string): HTMLCanvasElement | null {
   return c;
 }
 
-// Foto no formato "cover" + véu pra o texto ler em cima dela.
+// Foto no formato "cover" + véu para o texto ler em cima dela.
 function fundoFoto(ctx: Ctx, foto: Imagem, faixa: { y: number; h: number }, escuro: boolean) {
   const k = Math.max(LARGURA / foto.width, STORY_ALTURA / foto.height);
   const w = foto.width * k;

@@ -119,7 +119,7 @@ export async function salvarSemana(user: Pick<User, "id">, entrada: unknown): Pr
     if (!aula) return { ok: false, erro: `O dia ${data.split("-").reverse().join("/")} ficou sem nenhum bloco.` };
     linhas.push({ data, ...legadoDaAula(aula), aula, criado_por: user.id, atualizado_em: new Date().toISOString() });
   }
-  if (linhas.length === 0) return { ok: false, erro: "Nenhum dia pra salvar: cole a semana com as datas (dd/mm/aaaa)." };
+  if (linhas.length === 0) return { ok: false, erro: "Nenhum dia para salvar: cole a semana com as datas (dd/mm/aaaa)." };
   const db = supa();
   const { error } = await db.from("treino_do_dia").upsert(linhas, { onConflict: "data" });
   if (!error) return { ok: true, salvos: linhas.map((l) => String(l.data)), semAula: false };
@@ -207,7 +207,7 @@ export async function postarResultado(user: Pick<User, "id">, data: string, entr
   if (!v.ok) return v;
   const titulo = `${bloco.titulo} · ${fmtResultado(v.valor)}`.slice(0, 120);
   // duração: a que o aluno digitou (h:mm); sem ela, o tempo do For Time ou o
-  // cap pra quem ficou no cap; AMRAP/força sem duração digitada ficam sem
+  // cap para quem ficou no cap; AMRAP/força sem duração digitada ficam sem
   const dig = duracaoDeTexto(entrada.duracao);
   if (dig != null && Number.isNaN(dig)) return { ok: false, erro: "Duração: use h:mm (ex.: 0:45)." };
   const duracao_s = dig ?? v.valor.tempo_s ?? (v.valor.no_cap ? cap : null);
@@ -310,7 +310,7 @@ export async function gravarLetreiro(cfg: ConfigLetreiro): Promise<{ erro?: stri
 }
 
 // Eventos de verdade (evento ATHX/HYROX e prova oficial) de hoje em diante,
-// pro letreiro. Prova do Clube (treino de aluno) e TESTE ficam de fora.
+// para o letreiro. Prova do Clube (treino de aluno) e TESTE ficam de fora.
 export async function proximosEventosLetreiro(hoje: string): Promise<EventoLetreiro[]> {
   try {
     const { data, error } = await supa().from("race_provas").select("nome, data, tipo").gte("data", hoje).in("tipo", ["evento", "oficial"]).order("data").limit(10);

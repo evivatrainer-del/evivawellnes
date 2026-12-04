@@ -1,5 +1,5 @@
 // MÓDULO COMPARTILHADO (academia-modulos/tvbox) — não editar no site.
-// Formatação de tempo pro módulo /prova. Tudo em milissegundos.
+// Formatação de tempo para o módulo /prova. Tudo em milissegundos.
 
 const dois = (n: number) => String(n).padStart(2, "0");
 
@@ -13,8 +13,8 @@ export function fmtTempo(ms: number | null | undefined): string {
   return h > 0 ? `${h}:${dois(m)}:${dois(seg)}` : `${m}:${dois(seg)}`;
 }
 
-// Time cap compacto pros rótulos: minuto cheio vira "40'" (ou "40 min" com
-// sufixo), fora disso "1:30" — nunca arredonda 90 s pra "2'".
+// Time cap compacto para os rótulos: minuto cheio vira "40'" (ou "40 min" com
+// sufixo), fora disso "1:30" — nunca arredonda 90 s para "2'".
 export function fmtCap(s: number, sufixoMinuto = "'"): string {
   const t = Math.max(0, Math.floor(s));
   if (t % 60 === 0) return `${t / 60}${sufixoMinuto}`;
@@ -28,7 +28,7 @@ export function fmtPace(msPorKm: number | null | undefined): string {
   return `${Math.floor(s / 60)}:${dois(s % 60)}/km`;
 }
 
-// "+0:42" (diferença pro líder)
+// "+0:42" (diferença para o líder)
 export function fmtDelta(ms: number): string {
   return `+${fmtTempo(ms)}`;
 }

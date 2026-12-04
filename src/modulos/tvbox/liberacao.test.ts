@@ -6,7 +6,7 @@ import { diaLiberado, ultimoDiaLiberado } from "./liberacao";
 // 08/11/2026 em Brasília (UTC−3)
 const brt = (hhmm: string, dia = "2026-11-08") => Date.parse(`${dia}T${hhmm}:00-03:00`);
 
-describe("liberação do treino pro aluno", () => {
+describe("liberação do treino para o aluno", () => {
   it("antes das 20:00 só até hoje; das 20:00 em diante, amanhã também", () => {
     assert.equal(ultimoDiaLiberado(brt("19:59")), "2026-11-08");
     assert.equal(ultimoDiaLiberado(brt("20:00")), "2026-11-09");

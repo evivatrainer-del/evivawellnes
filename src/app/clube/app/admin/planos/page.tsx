@@ -36,7 +36,7 @@ export default async function PlanosAdminPage({
     <div className="md:mx-[calc(50%-50vw)] md:w-screen md:px-6">
       <div className="mx-auto max-w-5xl">
         <Link href="/clube/app/admin" className="text-sm text-gray-500 transition hover:text-gray-300">
-          &larr; Voltar pro admin
+          &larr; Voltar para o admin
         </Link>
         <h1 className="mt-2 font-nacelle text-3xl font-semibold text-gray-100">Planos individuais</h1>
         <p className="mt-1 text-sm text-gray-500">
@@ -81,7 +81,7 @@ export default async function PlanosAdminPage({
               />
             ) : (
               <div className="rounded-2xl border border-gray-800 p-6 text-sm text-gray-500">
-                Escolha uma aluna na lista pra escrever ou atualizar o plano dela.
+                Escolha uma aluna na lista para escrever ou atualizar o plano dela.
               </div>
             )}
           </div>

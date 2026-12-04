@@ -1,7 +1,7 @@
 // Dados da EVIVA Wellness.
 //
 // Campo vazio = dado que as fundadoras ainda não confirmaram. Nada vazio vai
-// pro ar: o rodapé, o JSON-LD e os botões de WhatsApp escondem o que não
+// para o ar: o rodapé, o JSON-LD e os botões de WhatsApp escondem o que não
 // existe em vez de publicar um contato inventado.
 //
 // A EVIVA é plataforma ONLINE: não tem endereço de atendimento nem grade de
@@ -45,7 +45,7 @@ export const ADMIN_EMAILS = [
 ];
 
 // Colunas do kanban de interessadas. A ordem aqui é a ordem na tela.
-// Os slugs vêm do padrão do CRM (o módulo conhece "veio"/"faltou" pra
+// Os slugs vêm do padrão do CRM (o módulo conhece "veio"/"faltou" para
 // reagendar); o que é da EVIVA são os títulos: aqui a etapa é a conversa de
 // avaliação online, não uma aula no box.
 export const STATUS_LEAD = [

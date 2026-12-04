@@ -185,7 +185,7 @@ export async function listarLeads(limite = 200): Promise<Lead[]> {
 
 // ---------- Funil do site ----------
 
-// Ordem canônica das telas do modal de agendamento. Serve pra achar a ÚLTIMA
+// Ordem canônica das telas do modal de agendamento. Serve para achar a ÚLTIMA
 // tela que uma sessão viu antes de desistir — os eventos chegam fora de ordem
 // garantida e nem toda trilha passa por todas (botão específico da grade pula
 // mod/hora; Musculação não pergunta hora; ficha só na /experimental).
@@ -286,7 +286,7 @@ export type Atleta = {
   criado_em: string;
 };
 
-// Lista pro admin destravar quem esqueceu a senha (sem trazer o hash junto)
+// Lista para o admin destravar quem esqueceu a senha (sem trazer o hash junto)
 export async function listarAtletas(): Promise<Atleta[]> {
   const { data, error } = await supa()
     .from("users")
@@ -337,7 +337,7 @@ export async function listarParq(limite = 500): Promise<ParqResposta[]> {
     .not("teste", "is", true) // linha de teste de produção fica fora do painel
     .order("criado_em", { ascending: false })
     .limit(limite);
-  // Migração 10 pode não ter rodado ainda: cai pro select antigo em vez de
+  // Migração 10 pode não ter rodado ainda: cai para o select antigo em vez de
   // deixar o painel vazio.
   if (error) {
     const antigo = await supa()

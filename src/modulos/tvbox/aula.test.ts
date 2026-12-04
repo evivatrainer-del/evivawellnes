@@ -251,7 +251,7 @@ describe("EMOM com estações (15/11/2026)", () => {
     assert.equal(formatoDoBloco(every), "EVERY 1:30 x 5");
     assert.deepEqual(estacoesDoBloco(every), []);
   });
-  it("minuto 4 volta pra estação A", () => {
+  it("minuto 4 volta para estação A", () => {
     assert.deepEqual([1, 2, 3, 4, 5, 6].map((s) => estacaoDaSerie(emom, s)), [0, 1, 2, 0, 1, 2]);
   });
   it("letra fora da sequência depois do EMOM é bloco novo", () => {

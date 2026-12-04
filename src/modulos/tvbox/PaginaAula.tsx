@@ -22,7 +22,7 @@ const turmaAgora = () => turmaDoMomento(SEMANA_TURMAS, Date.now());
 const liberadoAte = () => ultimoDiaLiberado(Date.now());
 const diaSemana = (d: string) => semana[new Date(`${d}T12:00:00Z`).getUTCDay()];
 
-// Treino do dia completo pro aluno: a aula postada pelo coach (blocos,
+// Treino do dia completo para o aluno: a aula postada pelo coach (blocos,
 // cargas), os dias da semana já postados e "Postar meu resultado" nos blocos
 // de WOD e força. ?data=AAAA-MM-DD · ?postar=<bloco> abre o formulário.
 export async function PaginaAula({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -121,7 +121,7 @@ export async function PaginaAula({ searchParams }: { searchParams: Promise<Recor
         {!liberado ? (
           <p className="rounded-xl border border-mod-linha bg-mod-painel px-4 py-3 text-sm text-neutral-400" data-fechado>
             {data === amanha
-              ? `O treino de amanhã aparece hoje às ${HORA_LIBERA_AMANHA}:00. Volta mais tarde pra se preparar.`
+              ? `O treino de amanhã aparece hoje às ${HORA_LIBERA_AMANHA}:00. Volta mais tarde para se preparar.`
               : `O treino desse dia aparece na véspera, às ${HORA_LIBERA_AMANHA}:00.`}
           </p>
         ) : !dia?.aula ? (
@@ -177,7 +177,7 @@ export async function PaginaAula({ searchParams }: { searchParams: Promise<Recor
           <p className="mt-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">Postar resultado fica liberado quando o SQL do módulo TV Box rodar no Supabase.</p>
         )}
         {dia && !dia.completo && coach && (
-          <p className="mt-3 text-xs text-neutral-500">Esse dia foi postado pela tela antiga (só o WOD). Pra ter a aula completa e a TV Box, poste a semana.</p>
+          <p className="mt-3 text-xs text-neutral-500">Esse dia foi postado pela tela antiga (só o WOD). Para ter a aula completa e a TV Box, poste a semana.</p>
         )}
       </div>
 

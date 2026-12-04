@@ -1,6 +1,6 @@
 // "Meu plano": o plano individual de cada aluna, escrito pela Lu e pela Karla
 // no admin. É o que faz a plataforma ser de treino PERSONALIZADO, e não só o
-// treino do dia igual pra todas (esse vem do módulo tvbox, "Postar a semana").
+// treino do dia igual para todas (esse vem do módulo tvbox, "Postar a semana").
 //
 // Texto livre com Markdown simples (títulos, listas, negrito). Só admin e
 // coach escrevem; a aluna só lê o dela. Tabela `planos` (supabase/planos.sql),
@@ -33,7 +33,7 @@ export async function datasDosPlanos(): Promise<Record<string, string>> {
 }
 
 // Markdown -> HTML sem HTML cru: quem escreve é admin, mas o plano é exibido
-// pra aluna, e tag colada sem querer não pode virar script na tela dela.
+// para aluna, e tag colada sem querer não pode virar script na tela dela.
 const md = new Marked({ gfm: true, breaks: true });
 md.use({ renderer: { html: () => "" } });
 

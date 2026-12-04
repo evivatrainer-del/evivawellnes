@@ -12,14 +12,14 @@ import { STUDIO } from "@/lib/config";
 
 const PLATAFORMA = [
   {
-    titulo: "Treino pensado pra você",
+    titulo: "Treino pensado para você",
     texto:
       "Antes do primeiro treino, uma anamnese completa: sua fase da vida, sua saúde, o que seu corpo faz hoje, sua rotina e seus objetivos. É dali que sai o seu treino.",
   },
   {
     titulo: "O seu treino na palma da mão",
     texto:
-      "A Lu e a Karla mandam os seus treinos pela plataforma, com as aulas em vídeo. Você abre no celular, vê o que é pra fazer hoje e conta como foi.",
+      "A Lu e a Karla mandam os seus treinos pela plataforma, com as aulas em vídeo. Você abre no celular, vê o que é para fazer hoje e conta como foi.",
   },
   {
     titulo: "Uma árvore que cresce com você",
@@ -67,7 +67,7 @@ export default function Home() {
                 <div className="mx-auto max-w-2xl">
                   <p className="mb-8 text-lg text-indigo-200/70 md:text-xl" data-aos="fade-up" data-aos-delay={200}>
                     Treinos personalizados e uma comunidade que acolhe, conecta e
-                    fortalece. Pra você evoluir com saúde, autonomia e confiança,
+                    fortalece. Para você evoluir com saúde, autonomia e confiança,
                     respeitando o seu momento de vida.
                   </p>
                   <div className="mx-auto max-w-xs sm:flex sm:max-w-none sm:justify-center">
@@ -83,7 +83,7 @@ export default function Home() {
                     </div>
                   </div>
                   <p className="mt-6 text-sm text-indigo-200/50" data-aos="fade-up" data-aos-delay={700}>
-                    A plataforma está chegando. Entre na lista e seja das primeiras.
+                    A plataforma está chegando. Entre na lista e seja uma das primeiras.
                   </p>
                 </div>
               </div>
@@ -101,7 +101,7 @@ export default function Home() {
                   Transformar a vida de mulheres através do movimento.
                 </p>
                 <p className="mt-6 text-lg text-indigo-200/65">
-                  Desenvolver capacidades físicas e mentais pra que você viva com
+                  Desenvolver capacidades físicas e mentais para que você viva com
                   mais saúde, autonomia, confiança e vitalidade. Não é só fazer
                   mulheres treinarem: é despertar o desejo de evoluir, superar os
                   próprios limites e descobrir novas possibilidades.
@@ -247,7 +247,7 @@ export default function Home() {
         <section>
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="border-t border-gray-800 py-14 text-center md:py-20">
-              <H2Grad>Seja das primeiras</H2Grad>
+              <H2Grad>Seja uma das primeiras</H2Grad>
               <p className="mx-auto mb-8 max-w-xl text-lg text-indigo-200/65">
                 Deixe seu contato e a Lu e a Karla falam com você antes da
                 abertura da plataforma. Leva menos de um minuto.

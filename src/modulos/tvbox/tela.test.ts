@@ -12,8 +12,8 @@ const iso = (t: number) => new Date(t).toISOString();
 const aula = parsearSemana("09/11/2026\nWarm Up: 2 Rounds\n10 Burpees\n\nA - Every 1:45 min x 3 Sets\n5 Clean\n\nWOD - AMRAP: 10 min\n10 Thrusters")[0].aula;
 const daAula06 = (extra: Partial<EstadoTv> = {}): EstadoTv => ({ ...estadoVazio("principal"), data: "2026-11-09", aula, parte: 2, modalidade: "Cross", horario: "06:00", atualizado_em: iso(brt("06:40")), ...extra });
 
-describe("TV Box: o estado do coach vale só pra turma em que ele mexeu", () => {
-  it("passou pra turma das 07:00 com o relógio parado: volta pro começo, turma automática", () => {
+describe("TV Box: o estado do coach vale só para turma em que ele mexeu", () => {
+  it("passou para turma das 07:00 com o relógio parado: volta para o começo, turma automática", () => {
     const e = daAula06({ corrida: { inicio_em: iso(brt("06:30")), pausado_em: null, pausa_ms: 0, ajuste_s: 0 } }); // AMRAP 10 acabou 06:40
     assert.equal(turmaVirou(e, brt("07:05"), SEMANA_EXEMPLO), true);
     const v = vistaDaTv(e, null, brt("07:05"), SEMANA_EXEMPLO);

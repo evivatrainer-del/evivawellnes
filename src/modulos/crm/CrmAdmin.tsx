@@ -1,6 +1,6 @@
 // MÓDULO COMPARTILHADO (academia-modulos/crm) — não editar no site.
 // CRM do admin (servidor): carrega leads (TODOS), prazos, coaches e datas
-// fechadas e entrega pro kanban. A página de admin do site só põe
+// fechadas e entrega para o kanban. A página de admin do site só põe
 // <CrmAdmin leads={...} agora={...} /> no lugar.
 
 import { CRM_TEXTOS, exibirInteresse, GRADE_EXPERIMENTAL, listarCoachesCrm, listarFechadasCrm, MARCA, STATUS_CRM, UI } from "@/modulos/ponte";

@@ -26,11 +26,11 @@ test("validação: ignora linha vazia, exige nome e WhatsApp, barra repetido e o
   assert.equal(validarAmigos([], "").ok, false);
 });
 
-test("mensagem pro amigo", () => {
-  const m = mensagemParaAmigo("João Guilherme", "Bruno Hadley", MARCA);
-  assert.match(m, /Te indiquei pra Academia Teste,/);
-  assert.match(m, /^Fala, João!/);
-  assert.match(m, /indicação do Bruno/);
+test("mensagem para a amiga (texto da EVIVA)", () => {
+  const m = mensagemParaAmigo("Joana Silva", "Ana Paula", MARCA);
+  assert.match(m, /Te indiquei para a Academia Teste,/);
+  assert.match(m, /^Oi, Joana!/);
+  assert.match(m, /indicação da Ana/);
   assert.match(linkWhats("62999990001", m), /^https:\/\/wa\.me\/5562999990001\?text=/);
 });
 

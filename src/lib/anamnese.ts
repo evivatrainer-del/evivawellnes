@@ -1,7 +1,7 @@
 // ANAMNESE EVIVA — fonte única das perguntas e do perfil que sai delas.
 //
 // A aluna responde ao entrar no Clube; a Lu e a Karla leem o PERFIL (não as 60
-// respostas cruas) pra montar o treino. Mudar pergunta = mudar AQUI: a tela da
+// respostas cruas) para montar o treino. Mudar pergunta = mudar AQUI: a tela da
 // aluna, a ficha no admin e o cálculo do perfil leem este arquivo.
 //
 // Desenho (03/12/2026), em 7 blocos, do mais fácil ao mais íntimo:
@@ -59,7 +59,7 @@ export const BLOCOS: Bloco[] = [
       {
         id: "peso",
         texto: "Seu peso aproximado",
-        ajuda: "Opcional. Serve só pra acompanhar a evolução, se você quiser.",
+        ajuda: "Opcional. Serve só para acompanhar a evolução, se você quiser.",
         tipo: "numero",
         unidade: "kg",
         min: 30,
@@ -150,7 +150,7 @@ export const BLOCOS: Bloco[] = [
         opcoes: op(
           ["nenhum", "Nenhuma delas"],
           ["calores", "Ondas de calor ou suor noturno"],
-          ["sono", "Dificuldade pra dormir ou acordo de madrugada"],
+          ["sono", "Dificuldade para dormir ou acordo de madrugada"],
           ["humor", "Mudanças de humor, irritação ou choro fácil"],
           ["articulacoes", "Dores nas articulações"],
           ["cansaco", "Cansaço que não passa"],
@@ -166,7 +166,7 @@ export const BLOCOS: Bloco[] = [
   {
     id: "saude",
     titulo: "Saúde",
-    intro: "Pra gente cuidar de você com segurança. Tudo isso fica só com a Lu e a Karla.",
+    intro: "Para gente cuidar de você com segurança. Tudo isso fica só com a Lu e a Karla.",
     perguntas: [
       {
         id: "condicoes",
@@ -224,7 +224,7 @@ export const BLOCOS: Bloco[] = [
       {
         id: "assoalho",
         texto: "Ao tossir, pular, correr ou levantar peso, você tem escape de urina ou sensação de peso na região íntima?",
-        ajuda: "É muito comum e quase ninguém fala. Dá pra treinar sem piorar, e às vezes até melhorar.",
+        ajuda: "É muito comum e quase ninguém fala. Dá para treinar sem piorar, e às vezes até melhorar.",
         tipo: "unica",
         opcoes: op(["nao", "Não"], ["as_vezes", "Às vezes"], ["frequente", "Com frequência"], ["prefiro_nao", "Prefiro não responder"]),
       },
@@ -244,7 +244,7 @@ export const BLOCOS: Bloco[] = [
           ["pouco", "Pouco ativa: me mexo de vez em quando, sem rotina"],
           ["ativa", "Ativa: treino 2 a 3 vezes por semana"],
           ["muito", "Muito ativa: treino 4 ou mais vezes por semana"],
-          ["atleta", "Competidora: treino pra provas ou competições"],
+          ["atleta", "Competidora: treino para provas ou competições"],
         ),
       },
       {
@@ -505,7 +505,7 @@ export const BLOCOS: Bloco[] = [
       },
       {
         id: "recado",
-        texto: "Quer contar mais alguma coisa pra Lu e a Karla?",
+        texto: "Quer contar mais alguma coisa para Lu e a Karla?",
         tipo: "texto",
         opcional: true,
       },
@@ -564,7 +564,7 @@ export const FASES: Record<FaseVida, string> = {
 export type Perfil = {
   idade: number | null;
   nivel: Nivel;
-  pontosNivel: number; // 0..100, só pra ordenar
+  pontosNivel: number; // 0..100, só para ordenar
   fase: FaseVida;
   mobilidade: "restrita" | "funcional" | "livre";
   recuperacao: "baixa" | "media" | "boa";

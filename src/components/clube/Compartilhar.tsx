@@ -5,14 +5,14 @@
 // com prévia ao vivo:
 //
 //   a) Adesivo (sem fundo): PNG transparente com os itens + logo da EVIVA,
-//      texto branco com sombra/contorno — pra colar em cima da própria foto
+//      texto branco com sombra/contorno — para colar em cima da própria foto
 //      no Stories. "Copiar adesivo" (clipboard, image/png) → abre o Stories,
 //      tira a foto e cola. "Compartilhar" (navigator.share com arquivo) abre
 //      a folha do celular, onde o Instagram aparece. "Salvar imagem" baixa.
 //   b) Imagem pronta (Stories): 1080x1920 com o fundo da marca. Mesmos
 //      botões, menos o copiar (imagem inteira não é adesivo).
 //
-// Deep link direto pro Stories (instagram-stories://) só existe em app
+// Deep link direto para o Stories (instagram-stories://) só existe em app
 // nativo; na web o caminho é a folha de compartilhamento ou colar o adesivo.
 //
 // USO (quem monta os dados: página do atleta, fim do treino no Clube, análise):
@@ -31,7 +31,7 @@
 //     kcal: 612, fc_max: 182,       // do relógio (null sem relógio)
 //     extras: [{ rotulo: "Roxzone est.", valor: "3:12" }], // opcional, chips desligados por padrão
 //     selos: ["Melhor tempo do dia"],                       // opcional, faixa acima do número
-//     peito: 12,                                            // opcional, só pro nome do arquivo
+//     peito: 12,                                            // opcional, só para o nome do arquivo
 //   };
 //   <CompartilharResultado dados={dados} />
 //
@@ -39,7 +39,7 @@
 // texto, layout, desenho) vive em src/lib/prova/compartilhar.ts, com testes.
 //
 // Em desenvolvimento, window.__evivaCompartilhar.gerar(formato, ids?)
-// devolve o PNG em data URL (pro QA headless olhar o arquivo de verdade).
+// devolve o PNG em data URL (para o QA headless olhar o arquivo de verdade).
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -299,7 +299,7 @@ export function CompartilharResultado({ dados: dadosProp, rotulo = "Compartilhar
   }
 
   // Foto do aluno como fundo da imagem pronta. O iPhone entrega HEIC como
-  // JPEG pro <input accept="image/*">; se mesmo assim não abrir, avisa.
+  // JPEG para o <input accept="image/*">; se mesmo assim não abrir, avisa.
   async function escolherFoto(arq: File | undefined) {
     if (!arq) return;
     const url = URL.createObjectURL(arq);
@@ -312,12 +312,12 @@ export function CompartilharResultado({ dados: dadosProp, rotulo = "Compartilhar
       mudar("fundo", "foto");
     } catch {
       URL.revokeObjectURL(url);
-      mostrarAviso("Não deu pra abrir essa foto aqui. Tente um print ou outra foto.", 6000);
+      mostrarAviso("Não deu para abrir essa foto aqui. Tente um print ou outra foto.", 6000);
     }
   }
 
   function salvarFavorito() {
-    mostrarAviso(gravarFavorito(op) ? "Estilo salvo. Da próxima vez já abre assim." : "Não deu pra guardar neste navegador.", 4000);
+    mostrarAviso(gravarFavorito(op) ? "Estilo salvo. Da próxima vez já abre assim." : "Não deu para guardar neste navegador.", 4000);
   }
 
   const indiceModelo = modeloDe(op);
@@ -342,7 +342,7 @@ export function CompartilharResultado({ dados: dadosProp, rotulo = "Compartilhar
       await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
       mostrarAviso("Adesivo copiado. Abra o Stories, tire sua foto e cole.", 6000);
     } catch {
-      mostrarAviso("Não deu pra copiar aqui. Use Salvar e cole do rolo da câmera.", 6000);
+      mostrarAviso("Não deu para copiar aqui. Use Salvar e cole do rolo da câmera.", 6000);
     } finally {
       setOcupado(false);
     }
@@ -367,7 +367,7 @@ export function CompartilharResultado({ dados: dadosProp, rotulo = "Compartilhar
       await navigator.clipboard.writeText(legenda);
       mostrarAviso("Legenda copiada. Cole no Instagram.", 5000);
     } catch {
-      mostrarAviso("Não deu pra copiar aqui. Segure o texto da legenda e copie.", 6000);
+      mostrarAviso("Não deu para copiar aqui. Segure o texto da legenda e copie.", 6000);
     }
   }
 
@@ -375,7 +375,7 @@ export function CompartilharResultado({ dados: dadosProp, rotulo = "Compartilhar
     const f = arquivo();
     if (!f) return;
     baixar(f, f.name);
-    mostrarAviso(formato === "adesivo" ? "Salvo. No Stories, use o adesivo de foto pra colar por cima." : "Salvo. Suba no Stories direto da galeria.", 6000);
+    mostrarAviso(formato === "adesivo" ? "Salvo. No Stories, use o adesivo de foto para colar por cima." : "Salvo. Suba no Stories direto da galeria.", 6000);
   }
 
   const classeBotao =
@@ -434,7 +434,7 @@ export function CompartilharResultado({ dados: dadosProp, rotulo = "Compartilhar
                 ))}
               </div>
 
-              {/* prévia num quadro de Stories, com setas pros modelos prontos */}
+              {/* prévia num quadro de Stories, com setas para os modelos prontos */}
               <div className="mt-3 flex items-center justify-center gap-2">
                 <button type="button" onClick={() => setOp((o) => aplicarModelo(o, (indiceModelo < 0 ? 0 : indiceModelo) - 1))} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-xl text-neutral-200 hover:border-brand" aria-label="Modelo anterior">
                   &lsaquo;
@@ -442,7 +442,7 @@ export function CompartilharResultado({ dados: dadosProp, rotulo = "Compartilhar
                 <div className="w-[52%] max-w-[220px]">
                   <div
                     className="relative flex aspect-[9/16] items-center justify-center overflow-hidden rounded-xl border border-line bg-black"
-                    // adesivo: fundo que imita uma foto (escura ou clara, conforme a cor do texto) só pra mostrar que é transparente
+                    // adesivo: fundo que imita uma foto (escura ou clara, conforme a cor do texto) só para mostrar que é transparente
                     style={
                       formato === "adesivo"
                         ? { background: op.tinta === "escuro" ? "linear-gradient(160deg, #e9e4dc 0%, #c9c2b6 50%, #f3efe8 100%)" : "linear-gradient(160deg, #6b7c8c 0%, #2b3640 45%, #8a6f4e 100%)" }
@@ -466,7 +466,7 @@ export function CompartilharResultado({ dados: dadosProp, rotulo = "Compartilhar
                 {indiceModelo >= 0 ? `${indiceModelo + 1} / ${MODELOS.length} · ${MODELOS[indiceModelo].nome}` : "Personalizado"}
               </p>
               <p className="text-center text-[11px] text-neutral-500">
-                {formato === "adesivo" ? "Fundo só de exemplo: o adesivo sai transparente." : op.fundo === "foto" ? "Sua foto com os números por cima." : "Imagem 1080 x 1920 pronta pro Stories."}
+                {formato === "adesivo" ? "Fundo só de exemplo: o adesivo sai transparente." : op.fundo === "foto" ? "Sua foto com os números por cima." : "Imagem 1080 x 1920 pronta para o Stories."}
               </p>
 
               {/* tamanho: o ajuste mais usado fica sempre à vista */}

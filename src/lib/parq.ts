@@ -89,8 +89,8 @@ const CABECALHO = [
     .join(" — "),
 ].join("\n");
 
-// O texto integral do que está sendo assinado. Vai pra tela antes do aceite,
-// pro banco junto com a assinatura e pro comprovante — sempre o mesmo texto.
+// O texto integral do que está sendo assinado. Vai para tela antes do aceite,
+// para o banco junto com a assinatura e para o comprovante — sempre o mesmo texto.
 export function declaracaoParq(s: Signatario, respostas: RespostasParq): string {
   const positivo = ehParqPositivo(respostas);
   const atleta = `${s.nome}, nascida em ${dataBr(s.nascimento)}`;
@@ -123,7 +123,7 @@ export function declaracaoParq(s: Signatario, respostas: RespostasParq): string 
   return `${CABECALHO}\n\n${abertura}\n\n${corpo}`;
 }
 
-// String canônica que vai pro hash SHA-256. Cobre o QUE foi assinado —
+// String canônica que vai para o hash SHA-256. Cobre o QUE foi assinado —
 // identidade, perguntas com o texto integral, respostas e declaração. A
 // trilha do ATO (hora, IP, dispositivo) fica em colunas próprias: o hash
 // prova que o conteúdo não mudou, a trilha prova quem assinou e quando.

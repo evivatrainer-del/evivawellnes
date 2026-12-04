@@ -1,6 +1,6 @@
-// Tipos e helpers do blog que não tocam fs/marked — seguro pra importar em
+// Tipos e helpers do blog que não tocam fs/marked — seguro para importar em
 // Client Components (ex: BlogGrid.tsx). Lógica de leitura de arquivo fica em
-// lib/blog.ts, que reexporta tudo daqui pros Server Components.
+// lib/blog.ts, que reexporta tudo daqui para os Server Components.
 
 export const BLOG_CATEGORIAS = [
   "Treino & Metodologia",

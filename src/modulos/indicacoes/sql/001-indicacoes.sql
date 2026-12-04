@@ -13,7 +13,7 @@ create table if not exists indicacoes (
   telefone text not null,
   sobre text not null default '',
   lead_id uuid references leads(id) on delete set null,
-  -- false = o telefone já estava no CRM ou já é aluno: entra, mas não conta pro presente
+  -- false = o telefone já estava no CRM ou já é aluno: entra, mas não conta para o presente
   valida boolean not null default true,
   avisado_em timestamptz,
   criado_em timestamptz not null default now(),

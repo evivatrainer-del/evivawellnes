@@ -1,7 +1,7 @@
 "use client";
 
-// Coach monta o treino de UMA aluna (e, se quiser, manda o mesmo pra outras).
-// Texto livre (dá pra colar do WhatsApp/Notas): link do YouTube colado no
+// Coach monta o treino de UMA aluna (e, se quiser, manda o mesmo para outras).
+// Texto livre (dá para colar do WhatsApp/Notas): link do YouTube colado no
 // texto é reconhecido e vira player na tela da aluna. Vídeos do repertório
 // entram com um toque.
 
@@ -56,7 +56,7 @@ export function NovoTreino({
     iniciar(async () => {
       const r = await criarTreino({ alunas: [alunaId, ...outras], data, modalidade, titulo, conteudo, videos: escolhidos });
       if (r.erro) return setMsg({ erro: r.erro });
-      setMsg({ ok: r.criados && r.criados > 1 ? `Treino enviado pra ${r.criados} alunas.` : "Treino enviado. Ela já vê no app." });
+      setMsg({ ok: r.criados && r.criados > 1 ? `Treino enviado para ${r.criados} alunas.` : "Treino enviado. Ela já vê no app." });
       setTitulo("");
       setConteudo("");
       setEscolhidos([]);
@@ -150,10 +150,10 @@ export function NovoTreino({
         )}
       </div>
 
-      {/* mesmo treino pra outras */}
+      {/* mesmo treino para outras */}
       <div>
         <button type="button" onClick={() => setVerOutras((v) => !v)} className="cursor-pointer text-sm text-indigo-300">
-          {verOutras ? "−" : "+"} Mandar o mesmo treino pra outras alunas {outras.length > 0 && `(${outras.length})`}
+          {verOutras ? "−" : "+"} Mandar o mesmo treino para outras alunas {outras.length > 0 && `(${outras.length})`}
         </button>
         {verOutras && (
           <ul className="mt-2 grid max-h-48 grid-cols-1 gap-1 overflow-y-auto sm:grid-cols-2">

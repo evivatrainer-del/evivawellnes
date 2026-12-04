@@ -33,7 +33,7 @@ export function CriarSelecaoForm() {
       />
       <p className="-mt-1 text-xs text-gray-600">
         O prêmio quem define é o grupo: um café, um passeio, o que vocês
-        combinarem. Dá pra editar depois.
+        combinarem. Dá para editar depois.
       </p>
       <button type="submit" disabled={pending} className="btn-brand disabled:opacity-60">
         {pending ? "Criando..." : "Criar equipe e virar capitã"}

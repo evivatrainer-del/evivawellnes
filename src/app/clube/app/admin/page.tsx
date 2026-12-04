@@ -68,7 +68,7 @@ export default async function AdminPage() {
 
   const indicacoes = await resumoIndicacoes();
   return (
-    // O layout do Clube é max-w-2xl (feito pro app da aluna no celular). O
+    // O layout do Clube é max-w-2xl (feito para o app da aluna no celular). O
     // admin é tela de trabalho: no computador sai desse container e usa a
     // largura toda — senão o cabeçalho fica espremido e o kanban largo, sem
     // conversar um com o outro. No celular segue no fluxo normal.

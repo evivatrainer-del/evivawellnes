@@ -25,7 +25,7 @@ export function EditorPlano({ alunaId, alunaNome, inicial }: { alunaId: string; 
     <div>
       <p className="font-nacelle text-2xl font-semibold text-gray-100">{alunaNome}</p>
       <p className="mt-1 mb-3 text-xs text-gray-500">
-        Escreva do jeito que quiser. Dá pra usar <code>## Título</code>, listas com <code>-</code> e{" "}
+        Escreva do jeito que quiser. Dá para usar <code>## Título</code>, listas com <code>-</code> e{" "}
         <code>**negrito**</code>.
       </p>
       <textarea

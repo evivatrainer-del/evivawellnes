@@ -20,12 +20,12 @@ export const MARCA = { nome: "EVIVA", de: "da EVIVA" };
 
 export const ROTAS = {
   entrar: "/clube/entrar",
-  // "← Clube" das páginas de módulo: pra onde volta e o texto do link
+  // "← Clube" das páginas de módulo: para onde volta e o texto do link
   voltar: { href: "/clube/app", rotulo: "Clube" },
 };
 
 // Classe do botão principal NESTE site (componente cliente recebe por prop:
-// a ponte não pode ir pro navegador). "btn-brand" sozinho ou "btn btn-brand".
+// a ponte não pode ir para o navegador). "btn-brand" sozinho ou "btn btn-brand".
 export const UI = { botao: "btn-brand" };
 
 export const STATUS_LEAD_TITULOS: Record<string, string> = Object.fromEntries(STATUS_LEAD.map((c) => [c.status, c.titulo]));

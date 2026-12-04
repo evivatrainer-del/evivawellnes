@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 //
 // Três detalhes decidem se funciona no celular:
 //   - touch-action: none — senão o dedo rola a página em vez de desenhar
-//   - pointer events — um handler só pra dedo, caneta e mouse
+//   - pointer events — um handler só para dedo, caneta e mouse
 //   - buffer em pixels de dispositivo (devicePixelRatio) — senão o traço sai
 //     serrilhado em tela retina
 //

@@ -22,7 +22,7 @@ export default async function DesafiosPage() {
   return (
     <div className="md:mx-[calc(50%-50vw)] md:w-screen md:px-6">
       <div className="mx-auto max-w-5xl">
-        <Link href="/clube/app/admin" className="text-sm text-gray-500 hover:text-gray-300">&larr; Voltar pro admin</Link>
+        <Link href="/clube/app/admin" className="text-sm text-gray-500 hover:text-gray-300">&larr; Voltar para o admin</Link>
         <h1 className="mt-2 font-nacelle text-3xl font-semibold text-gray-100">Desafios e prêmios</h1>
         <p className="mt-1 mb-5 text-sm text-gray-500">Vocês escolhem se tem desafio, quanto tempo dura, quem ganha e qual é o prêmio. A árvore das alunas acompanha o desafio ativo.</p>
 

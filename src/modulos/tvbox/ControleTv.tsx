@@ -4,7 +4,7 @@
 
 // Controle da TV Box no celular do coach: escolhe o dia e a turma, anda pelos
 // blocos da aula e controla o relógio (play com 3-2-1, pausa, retomar, zerar,
-// +/- 1 min, cronômetro livre). Cada toque vai pra /clube/api/tvbox, que grava
+// +/- 1 min, cronômetro livre). Cada toque vai para /clube/api/tvbox, que grava
 // com a hora do servidor; a TV recebe pelo Realtime. Aqui o estado também
 // chega pelo Realtime (dois coaches com o controle aberto veem a mesma coisa).
 
@@ -46,7 +46,7 @@ export function ControleTv({ url, anon, tela, hoje, dias, aulaHoje, semana, domi
     }
   }
 
-  // primeira abertura no dia: a TV vai pro treino de hoje (padrão)
+  // primeira abertura no dia: a TV vai para o treino de hoje (padrão)
   const doCoachHoje = !!estado?.atualizado_em && relogioBrt(Date.parse(estado.atualizado_em)).data === hoje && !!estado.data;
   useEffect(() => {
     if (abriu.current || migracao !== true || !estado) return;

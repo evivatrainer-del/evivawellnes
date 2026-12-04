@@ -1,4 +1,4 @@
-// Rótulos e utilidades de exibição dos treinos (seguro pro navegador).
+// Rótulos e utilidades de exibição dos treinos (seguro para o navegador).
 export const MODALIDADES = [
   { v: "forca", r: "Força" },
   { v: "corrida", r: "Corrida" },

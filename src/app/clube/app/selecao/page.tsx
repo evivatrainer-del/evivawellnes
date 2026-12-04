@@ -41,7 +41,7 @@ export default async function SelecaoPage() {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
   const linkConvite = `${baseUrl}/clube/cadastro?convite=${time.convite}`;
   const zapText = encodeURIComponent(
-    `Vem pra minha equipe "${time.nome}" no Clube EVIVA! A gente registra cada treino e sobe junto no ranking de constância. Entra por aqui: ${linkConvite}`
+    `Vem para minha equipe "${time.nome}" no Clube EVIVA! A gente registra cada treino e sobe junto no ranking de constância. Entra por aqui: ${linkConvite}`
   );
 
   return (
@@ -57,7 +57,7 @@ export default async function SelecaoPage() {
         </p>
         <p className="display mt-1 text-4xl tracking-widest text-white">{time.convite}</p>
         <p className="mt-2 text-sm text-neutral-300">
-          Mande esse código (ou o link) pras amigas que você quer na equipe.
+          Mande esse código (ou o link) para as amigas que você quer na equipe.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a

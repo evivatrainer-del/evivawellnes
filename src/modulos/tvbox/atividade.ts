@@ -90,7 +90,7 @@ export function mascaraHoraMin(v: string): string {
   return d.length <= 2 ? d : `${Number(d.slice(0, -2))}:${d.slice(-2)}`;
 }
 
-// segundos → "h:mm" pro campo do formulário
+// segundos → "h:mm" para o campo do formulário
 export function duracaoParaTexto(s: number | null | undefined): string {
   if (s == null || s <= 0) return "";
   const min = Math.round(s / 60);
@@ -98,7 +98,7 @@ export function duracaoParaTexto(s: number | null | undefined): string {
 }
 
 // Valida tudo que chega. `hoje` em AAAA-MM-DD (BRT). Devolve o registro
-// pronto pro banco ou a mensagem de erro (uma só, a primeira que achar).
+// pronto para o banco ou a mensagem de erro (uma só, a primeira que achar).
 export function validarAtividade(e: EntradaAtividade, hoje: string): { ok: true; valor: AtividadeValida } | { ok: false; erro: string } {
   const tipo = String(e.tipo ?? "").trim().toLowerCase();
   if (!TIPOS.includes(tipo)) return { ok: false, erro: "Escolha o tipo de treino." };
@@ -109,7 +109,7 @@ export function validarAtividade(e: EntradaAtividade, hoje: string): { ok: true;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || Number.isNaN(Date.parse(`${data}T00:00:00Z`))) return { ok: false, erro: "Data inválida." };
   const dif = diasEntre(data, hoje);
   if (dif > 0) return { ok: false, erro: "A data não pode ser no futuro." };
-  if (dif < -60) return { ok: false, erro: "Só dá pra registrar treino dos últimos 60 dias." };
+  if (dif < -60) return { ok: false, erro: "Só dá para registrar treino dos últimos 60 dias." };
 
   const titulo = String(e.titulo ?? "").trim().slice(0, 120) || null;
   const obs = String(e.obs ?? "").trim().slice(0, 500) || null;

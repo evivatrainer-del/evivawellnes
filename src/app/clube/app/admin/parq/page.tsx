@@ -6,7 +6,7 @@ import { listarParq } from "@/lib/db";
 import { ParqPainel } from "@/components/clube/ParqPainel";
 
 // Página própria (não inline no admin principal) -- com a régua mandando
-// pra base toda, isso pode chegar a centenas de respostas; separado
+// para base toda, isso pode chegar a centenas de respostas; separado
 // mantém o dashboard principal leve.
 export const dynamic = "force-dynamic";
 
@@ -20,7 +20,7 @@ export default async function ParqAdminPage() {
   return (
     <div>
       <Link href="/clube/app/admin" className="text-sm text-gray-500 transition hover:text-gray-300">
-        &larr; Voltar pro admin
+        &larr; Voltar para o admin
       </Link>
       <h1 className="mt-2 font-nacelle text-2xl font-semibold text-gray-100">PARQ</h1>
       <p className="mt-1 text-sm text-gray-500">

@@ -7,7 +7,7 @@
     aqui indigo É o rosé da EVIVA (#845B69, cor do material delas), e a escala
     inteira foi reescrita sem nenhum componente precisar saber.
 
-    Fundo escuro em AMEIXA (o #443441 do logo, puxado pro escuro), não preto:
+    Fundo escuro em AMEIXA (o #443441 do logo, puxado para o escuro), não preto:
     a marca é rosé e ameixa, e preto puro esfria tudo. Por isso as escalas
     gray/neutral também foram reescritas, levemente quentes.
 
@@ -30,7 +30,7 @@
   --color-brand-forte: #845b69;
 
   /*
-    Segundo acento: verde sálvia, da roupa de treino das fundadoras. Serve pra
+    Segundo acento: verde sálvia, da roupa de treino das fundadoras. Serve para
     "confirmado / conquista / positivo". Texto sobre ele é escuro.
   */
   --color-verde: #9cc5ae;
@@ -337,4 +337,9 @@ body {
 #nl-badge-frame,
 iframe[title="Powered by Netlify"] {
   display: none !important;
+}
+
+@keyframes subir {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }

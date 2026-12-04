@@ -1,5 +1,5 @@
 // MÓDULO COMPARTILHADO (academia-modulos/tvbox) — não editar no site.
-// Diferença entre o relógio do servidor e o do aparelho (ms), pra telas ao
+// Diferença entre o relógio do servidor e o do aparelho (ms), para telas ao
 // vivo (prova, TV Box) mostrarem a mesma hora em qualquer celular/TV.
 // Três amostras em /clube/api/tvbox (GET), vale a de menor ida-e-volta; para cedo
 // se uma amostra vier rápida. Quem chama decide o que fazer com amostra lenta

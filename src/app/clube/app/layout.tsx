@@ -5,6 +5,7 @@ import { usuarioAtual } from "@/lib/auth";
 import { sair } from "@/lib/actions";
 import { ADMIN_EMAILS } from "@/lib/config";
 import { ClubNav } from "@/components/clube/ClubNav";
+import { AvisoInstalar } from "@/components/clube/AvisoInstalar";
 
 export default async function ClubAppLayout({
   children,
@@ -49,6 +50,7 @@ export default async function ClubAppLayout({
         </div>
       </header>
       <main className="flex-1 px-4 pb-28 pt-6">{children}</main>
+      <AvisoInstalar />
       <ClubNav />
     </div>
   );

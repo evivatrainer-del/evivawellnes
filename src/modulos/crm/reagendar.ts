@@ -3,12 +3,12 @@
 // Reagendar aula experimental no CRM (pedido do Bruno, 11/11/2026): quem
 // marcou e não foi não vira coluna nova. O card ganha a DATA NOVA no
 // `interesse` (no mesmo formato do site: o aviso do grupo do CorePV e o
-// painel do coach leem a data daí), volta pra Confirmado, a observação ganha
+// painel do coach leem a data daí), volta para Confirmado, a observação ganha
 // uma linha do que aconteceu e o card mostra "2ª tentativa", "3ª"... Na 2ª
 // falta o CRM sugere Perdido (não move sozinho). Puro: servidor, tela e testes.
 //
 // A GRADE é de cada academia e chega pela ponte (`GRADE_EXPERIMENTAL`), em
-// formato serializável (vai pro navegador como prop):
+// formato serializável (vai para o navegador como prop):
 //   { modalidades: [{ nome, apelidos?, dias: { "1": ["06:00", ...], "6": [] } }],
 //     especiais?: [{ modalidade, dia, aviso, sufixo, whats }] }
 // Dia da semana 0 = domingo … 6 = sábado. Lista vazia = horário livre
@@ -55,7 +55,7 @@ const temAula = (g: GradeExperimental, nome: string, iso: string) => !!modalidad
 
 export type OpcaoDia = { data: string; rotulo: string; fechada: string | null };
 
-// Antecedência mínima pra remarcar pra HOJE (mesma regra do agendamento).
+// Antecedência mínima para remarcar para HOJE (mesma regra do agendamento).
 export const ANTECEDENCIA_MIN = 60;
 const minutos = (h: string) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
 // Minutos do relógio de Brasília agora (0..1439).
@@ -65,7 +65,7 @@ export function minutoBrt(agoraMs: number): number {
 }
 
 // Próximos dias de aula da modalidade (a partir de hoje), com as datas
-// fechadas do admin marcadas (aparecem riscadas, não dá pra escolher).
+// fechadas do admin marcadas (aparecem riscadas, não dá para escolher).
 // `minAgora` (minutos de Brasília): hoje só entra se ainda sobrar horário.
 export function diasParaReagendar(g: GradeExperimental, nome: string, hoje: string, fechadas: Fechada[], quantos = 10, minAgora?: number): OpcaoDia[] {
   const out: OpcaoDia[] = [];
@@ -102,7 +102,7 @@ export function interesseReagendado(g: GradeExperimental, nome: string, data: st
   return `${partes}${esp ? ` (${esp.sufixo})` : ""} (${tentativa}ª tentativa)`;
 }
 
-// "Qui, 05/11 19:30" a partir do interesse antigo, pro histórico.
+// "Qui, 05/11 19:30" a partir do interesse antigo, para o histórico.
 export function resumoDoInteresse(interesse: string | null | undefined): string {
   const t = (interesse ?? "").replace(TENTATIVA, "").replace(/\s*\([^)]*\)\s*$/, "");
   const dia = /\b\d{1,2}\/\d{1,2}\b/.exec(t)?.[0];
@@ -125,7 +125,7 @@ export function validarReagendamento(g: GradeExperimental, p: PedidoReagendar, h
   if (!modalidade(g, p.modalidade)) return "Escolhe a modalidade.";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.data)) return "Escolhe o dia.";
   if (p.data < hoje) return "Esse dia já passou.";
-  if (p.data > somar(hoje, 60)) return "Reagenda pra no máximo 60 dias.";
+  if (p.data > somar(hoje, 60)) return "Reagenda para no máximo 60 dias.";
   if (!temAula(g, p.modalidade, p.data)) return `Não tem ${p.modalidade} nesse dia da semana.`;
   const f = fechadas.find((x) => x.data === p.data);
   if (f) return `Dia fechado: ${f.motivo}.`;
@@ -139,7 +139,7 @@ export function mensagemWhatsReagendada(g: GradeExperimental, marca: string, nom
   const primeiro = (nome || "").trim().split(/\s+/)[0] || "atleta";
   const quando = `${rotuloDiaCurto(data).toLowerCase()}${hora ? ` às ${hora}` : ""}`;
   const esp = regraEspecial(g, mod, data);
-  return `Fala, ${primeiro}! Aqui é ${marca}. Remarquei tua aula experimental de ${mod} pra ${quando}.${esp ? ` ${esp.whats}` : ""} Te esperamos, qualquer coisa me chama aqui.`;
+  return `Fala, ${primeiro}! Aqui é ${marca}. Remarquei tua aula experimental de ${mod} para ${quando}.${esp ? ` ${esp.whats}` : ""} Te esperamos, qualquer coisa me chama aqui.`;
 }
 
 // Taxa de falta das experimentais: faltou ÷ (faltou + quem veio).

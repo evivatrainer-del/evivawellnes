@@ -106,7 +106,7 @@ describe("ações do coach", () => {
     assert.equal(e.aula, nova);
     // outro dia na TV: não mexe
     assert.equal(aplicarAcao(naParte, { tipo: "atualizar_aula", data: "2026-11-10", aula: nova }, s(30)), naParte);
-    // aula nova menor: a parte cai pra última que existe
+    // aula nova menor: a parte cai para última que existe
     const curta = parsearSemana("09/11/2026\nWOD - AMRAP: 12 min\n12 Thrusters")[0].aula;
     assert.equal(aplicarAcao(naParte, { tipo: "atualizar_aula", data: "2026-11-09", aula: curta }, s(30)).parte, 0);
   });
@@ -235,7 +235,7 @@ describe("Rest encadeado: WOD 1 → Rest → WOD 2 sozinhos (15/11/2026)", async
     const p = { ...base, corrida: { ...base.corrida, pausado_em: new Date(T0 + 5 * min).toISOString() } };
     assert.equal(estadoEncadeado(p, T0 + 30 * min).parte, 0);
   });
-  it("coach pula pro Rest: o descanso já começa e emenda no WOD 2", () => {
+  it("coach pula para o Rest: o descanso já começa e emenda no WOD 2", () => {
     const r = aplicarAcao(base, { tipo: "proximo" }, T0 + 10 * min);
     assert.equal(r.parte, 1);
     assert.equal(r.corrida?.inicio_em, new Date(T0 + 10 * min).toISOString());

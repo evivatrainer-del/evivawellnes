@@ -65,7 +65,7 @@ export default async function PerfilPage() {
   const { atual, melhor } = sequencias(datas);
   const setDatas = new Set(datas);
 
-  // calendário das últimas 4 semanas (28 dias), do mais antigo pro mais novo
+  // calendário das últimas 4 semanas (28 dias), do mais antigo para o mais novo
   const calendario = Array.from({ length: 28 }, (_, i) => {
     const dia = diaLocal(27 - i);
     return { dia, cuidou: setDatas.has(dia), treinou: diasTreino.has(dia), hoje: dia === diaLocal(0) };

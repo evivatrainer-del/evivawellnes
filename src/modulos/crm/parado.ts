@@ -17,7 +17,7 @@ type LeadMin = { status?: string | null; criado_em: string; mexido_em?: string |
 const DIA = 86_400_000;
 
 // Qualquer coisa → três prazos inteiros, crescentes, entre 1 e 365. Se não
-// der pra montar isso, volta o padrão (o selo nunca some por config ruim).
+// der para montar isso, volta o padrão (o selo nunca some por config ruim).
 export function lerPrazos(v: unknown): Prazos {
   if (!Array.isArray(v) || v.length !== 3) return [...PRAZOS_PADRAO];
   const n = v.map((x) => Math.round(Number(x)));
@@ -26,7 +26,7 @@ export function lerPrazos(v: unknown): Prazos {
   return n as Prazos;
 }
 
-// Validação do formulário do admin, com mensagem pra quem digitou.
+// Validação do formulário do admin, com mensagem para quem digitou.
 export function validarPrazos(v: unknown[]): { ok: true; prazos: Prazos } | { ok: false; erro: string } {
   const n = v.map((x) => Number(String(x ?? "").trim()));
   if (n.length !== 3 || n.some((x) => !Number.isInteger(x))) return { ok: false, erro: "Preenche os três prazos com números inteiros de dias." };

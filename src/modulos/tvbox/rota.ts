@@ -19,7 +19,7 @@ const erro = (msg: string, status = 400) => Response.json({ erro: msg }, { statu
 
 export async function POST(req: Request) {
   const user = await usuarioAtual();
-  if (!user) return erro("Entre no Clube pra continuar.", 401);
+  if (!user) return erro("Entre no Clube para continuar.", 401);
   if (!ehCoach(user)) return erro("Só coach controla a TV.", 403);
 
   let corpo: { tela?: unknown; acao?: unknown; dia?: unknown; ler?: unknown };
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
   return Response.json({ ok: true, estado: novo, agora });
 }
 
-// Hora do servidor, pra TV e o celular do coach corrigirem o próprio relógio.
+// Hora do servidor, para TV e o celular do coach corrigirem o próprio relógio.
 export async function GET() {
   return Response.json({ agora: Date.now() }, { headers: { "cache-control": "no-store" } });
 }

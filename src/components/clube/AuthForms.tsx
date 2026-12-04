@@ -40,7 +40,7 @@ export function CadastroForm({ convite }: { convite?: string }) {
       <input
         name="convite"
         defaultValue={convite ?? ""}
-        placeholder="Código de convite (se uma amiga te chamou pra equipe dela)"
+        placeholder="Código de convite (se uma amiga te chamou para equipe dela)"
         className="field uppercase"
       />
       <fieldset className="rounded border border-line bg-panel p-4">

@@ -32,7 +32,7 @@ export function IndicacoesAdmin({ cfg, linhas, migracao, ganhosPorUsuario, liber
       <div className="rounded-xl border border-mod-linha p-3">
         <label className="flex min-h-10 items-center gap-2 text-sm text-neutral-300">
           <input type="checkbox" checked={ligado} onChange={(e) => setLigado(e.target.checked)} className="h-5 w-5 accent-[var(--color-brand)]" />
-          Indicações ligadas (botão “Indique um amigo e ganhe” no Clube)
+          Indicações ligadas (botão “Indique uma amiga e ganhe” no Clube)
         </label>
         <label className="mt-2 block text-xs text-neutral-500">
           Presente (o que o aluno ganha)
@@ -52,10 +52,10 @@ export function IndicacoesAdmin({ cfg, linhas, migracao, ganhosPorUsuario, liber
         </label>
         {cfg.estoque !== null && (
           <p className="mt-1 text-xs text-neutral-400">
-            {liberados} de {cfg.estoque} brinde(s) já liberado(s) · {Math.max(0, cfg.estoque - liberados) > 0 ? `restam ${Math.max(0, cfg.estoque - liberados)}` : "esgotado"}. Vale pros primeiros a indicar e avisar o amigo.
+            {liberados} de {cfg.estoque} brinde(s) já liberado(s) · {Math.max(0, cfg.estoque - liberados) > 0 ? `restam ${Math.max(0, cfg.estoque - liberados)}` : "esgotado"}. Vale para os primeiros a indicar e avisar a amiga.
           </p>
         )}
-        <p className="mt-2 text-xs text-neutral-600">Conta só amigo novo (que não estava no CRM nem é aluno) e que o aluno avisou pelo WhatsApp.</p>
+        <p className="mt-2 text-xs text-neutral-600">Conta só amiga nova (que não estava no CRM nem é aluna) e que a aluna avisou pelo WhatsApp.</p>
         <div className="mt-3 flex items-center gap-3">
           <button
             type="button"

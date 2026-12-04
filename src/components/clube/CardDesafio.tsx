@@ -1,6 +1,6 @@
 import { classificacao, regraEmTexto, type Desafio } from "@/lib/desafios";
 
-// Card do desafio pra aluna: prêmio, regra e quanto falta pra ganhar.
+// Card do desafio para aluna: prêmio, regra e quanto falta para ganhar.
 export async function CardDesafio({ desafio, userId, hoje }: { desafio: Desafio | null; userId: string; hoje: string }) {
   if (!desafio) return null;
   const tabela = await classificacao(desafio);
@@ -33,7 +33,7 @@ export async function CardDesafio({ desafio, userId, hoje }: { desafio: Desafio 
       )}
       {desafio.regra === "ranking" && (
         <p className="mt-2 text-xs text-gray-300">
-          {pos ? `Você está em ${pos}º, com ${dias} dias cuidados.` : "Cuide da sua árvore hoje pra entrar no ranking."}
+          {pos ? `Você está em ${pos}º, com ${dias} dias cuidados.` : "Cuide da sua árvore hoje para entrar no ranking."}
           {pos && desafio.top_n && pos <= desafio.top_n ? " Hoje, você está no prêmio!" : ""}
         </p>
       )}

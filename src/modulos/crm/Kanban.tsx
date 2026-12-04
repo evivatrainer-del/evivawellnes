@@ -46,7 +46,7 @@ function zapCoach(c: CoachCrm, l: LeadCrm, abertura: string) {
   return zap(c.whatsapp, linhas.join("\n"));
 }
 
-// Card compacto -- só o essencial pra escanear a coluna rápido. Detalhe e
+// Card compacto -- só o essencial para escanear a coluna rápido. Detalhe e
 // ações vivem no modal (abre no clique).
 function Card({
   l,
@@ -267,7 +267,7 @@ function ModalLead({
 
         {ctx.coaches.length > 0 && (
           <p className="mt-3 flex flex-wrap items-center gap-1.5 text-sm text-neutral-500">
-            Enviar pro coach:
+            Enviar para a coach:
             {ctx.coaches.map((c) => (
               <a
                 key={c.id}
@@ -407,7 +407,7 @@ export function KanbanCrm({
   }
 
   function excluir(id: string) {
-    if (!window.confirm("Excluir esse lead? Não dá pra desfazer.")) return;
+    if (!window.confirm("Excluir esse lead? Não dá para desfazer.")) return;
     setLeads((ls) => ls.filter((l) => l.id !== id));
     void excluirLeadAction(id).then((r) => r.erro && setAviso(r.erro));
     setAbertoId(null);
@@ -426,7 +426,7 @@ export function KanbanCrm({
   return (
     <div data-crm>
       <p className="mb-3 text-xs text-neutral-600">
-        Arrasta o card pra outra coluna (no computador) ou clica pra abrir e usar os botões (funciona em qualquer aparelho). Selo de parado conta desde a
+        Arrasta o card para outra coluna (no computador) ou clica para abrir e usar os botões (funciona em qualquer aparelho). Selo de parado conta desde a
         última mudança de coluna ou observação.
       </p>
 

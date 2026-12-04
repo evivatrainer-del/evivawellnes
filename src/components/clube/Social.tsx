@@ -32,7 +32,7 @@ export function Curtir({
   );
 }
 
-// Compartilhar: no celular abre a folha nativa (dá pra mandar direto pro
+// Compartilhar: no celular abre a folha nativa (dá para mandar direto para o
 // story do Instagram); no desktop copia o link.
 export function Compartilhar({ foto, titulo }: { foto: string; titulo: string }) {
   const [feito, setFeito] = useState(false);
@@ -76,7 +76,7 @@ export function Compartilhar({ foto, titulo }: { foto: string; titulo: string })
   );
 }
 
-// Excluir o próprio check-in (aí dá pra marcar de novo no mesmo dia)
+// Excluir o próprio check-in (aí dá para marcar de novo no mesmo dia)
 export function Excluir({ checkinId }: { checkinId: string }) {
   const [pending, startTransition] = useTransition();
   return (

@@ -49,7 +49,7 @@ export async function anamnesesPorAluna(): Promise<Record<string, { concluida: b
 // ----------------------------------------------------------------- hábitos --
 // Marca sem desmarcar (quando ela conclui um treino ou posta foto do treino).
 // Fica FORA do arquivo de server actions de propósito: recebe userId, e uma
-// action exportada assim poderia ser chamada do navegador pra qualquer aluna.
+// action exportada assim poderia ser chamada do navegador para qualquer aluna.
 export async function marcarHabitoInterno(userId: string, tipo: string) {
   await supa().from("habitos").upsert({ user_id: userId, data: hojeBrt(), tipo }, { onConflict: "user_id,data,tipo", ignoreDuplicates: true });
 }

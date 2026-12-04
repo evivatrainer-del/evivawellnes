@@ -38,7 +38,7 @@ export async function gravarReagendamento(id: string, dados: { interesse: string
   return !error;
 }
 
-// TODOS os leads, do mais novo pro mais antigo (os sites tinham teto de 200 ou
+// TODOS os leads, do mais novo para o mais antigo (os sites tinham teto de 200 ou
 // 300 e o kanban parecia "perder" lead). O Supabase devolve no máximo 1000 por
 // chamada, então pagina.
 export async function listarTodosLeads<T = Record<string, unknown>>(): Promise<T[]> {

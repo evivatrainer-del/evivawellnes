@@ -56,7 +56,7 @@ export function CheckinForm() {
             <img src={preview} alt="Prévia do check-in" className="h-full w-full object-cover" />
           ) : (
             <span className="px-6 text-center text-neutral-500">
-              Toca aqui pra tirar a foto ou escolher da galeria
+              Toca aqui para tirar a foto ou escolher da galeria
             </span>
           )}
         </div>

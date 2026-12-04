@@ -84,7 +84,7 @@ async function telefonesConhecidos(): Promise<Set<string>> {
 
 // Grava os amigos: cada um NOVO vira lead no CRM (origem "indicacao", com quem
 // indicou e o "sobre" na observação). Quem já estava no CRM / já é aluno entra
-// como indicação não-válida (não conta pro presente e não duplica o lead).
+// como indicação não-válida (não conta para o presente e não duplica o lead).
 // Amigo que o próprio aluno já tinha indicado antes é pulado.
 export async function registrarIndicacoes(indicador: { id: string; nome: string }, amigos: AmigoValido[]): Promise<{ erro?: string; novas?: Indicacao[] }> {
   const db = supa();

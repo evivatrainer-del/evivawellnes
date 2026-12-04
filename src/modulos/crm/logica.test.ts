@@ -31,7 +31,7 @@ test("selo de parado: amarelo, laranja, vermelho e sem selo no fim de linha", ()
   assert.equal(diasParado(lead(40, { mexido_em: new Date(agora - 2 * DIA).toISOString() }), agora), 2);
 });
 
-test("prazos: config ruim volta pro padrão; validação explica o erro", () => {
+test("prazos: config ruim volta para o padrão; validação explica o erro", () => {
   assert.deepEqual(lerPrazos([7, 14, 21]), [7, 14, 21]);
   assert.deepEqual(lerPrazos([30, 20, 10]), [10, 20, 30]);
   assert.deepEqual(lerPrazos("x"), [10, 20, 30]);
@@ -117,7 +117,7 @@ test("observação guarda o histórico no fim, teto 300", () => {
 
 test("mensagem de WhatsApp com a marca e a regra especial", () => {
   const m = mensagemWhatsReagendada(G, "a Academia X", "Maria Souza", "Força", "2026-11-14", "09:00");
-  assert.match(m, /^Fala, Maria! Aqui é a Academia X\. Remarquei tua aula experimental de Força pra sáb, 14\/11 às 09:00\. No sábado a experimental é paga\./);
+  assert.match(m, /^Fala, Maria! Aqui é a Academia X\. Remarquei tua aula experimental de Força para sáb, 14\/11 às 09:00\. No sábado a experimental é paga\./);
 });
 
 test("taxa de falta", () => {

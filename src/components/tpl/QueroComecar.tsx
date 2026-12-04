@@ -68,7 +68,7 @@ export function QueroComecar({
   const [etapa, setEtapa] = useState<Etapa>("faixa");
   // promessa do insert do lead — as telas seguintes atualizam esse registro
   const leadSalvo = useRef<Promise<string | null> | null>(null);
-  // identidade anônima de UMA abertura do modal, pros eventos do funil
+  // identidade anônima de UMA abertura do modal, para os eventos do funil
   const sessaoRef = useRef("");
 
   const essenciais: Etapa[] = ["faixa", "nome", "tel", "email"];
@@ -94,7 +94,7 @@ export function QueroComecar({
       setar: setNome,
       tipo: "text",
       placeholder: "Seu nome",
-      valida: (v) => (v.trim().length >= 2 ? "" : "Conta pra gente o seu nome."),
+      valida: (v) => (v.trim().length >= 2 ? "" : "Conta para gente o seu nome."),
     },
     tel: {
       pergunta: `Prazer${nome ? `, ${nome.split(" ")[0]}` : ""}! Qual o seu WhatsApp?`,
@@ -107,7 +107,7 @@ export function QueroComecar({
     },
     email: {
       pergunta: "E o seu e-mail?",
-      ajuda: "Pra você receber as novidades da plataforma em primeira mão.",
+      ajuda: "Para você receber as novidades da plataforma em primeira mão.",
       valor: email,
       setar: setEmail,
       tipo: "email",
@@ -181,7 +181,7 @@ export function QueroComecar({
     registrarEventoFunil({ sessao: sessaoRef.current, evento: "abriu", etapa: "faixa", origem });
   };
 
-  // Sem WhatsApp oficial configurado, o fim leva pro Instagram — o lead já
+  // Sem WhatsApp oficial configurado, o fim leva para o Instagram — o lead já
   // está salvo no kanban de qualquer jeito.
   const zap = temWhatsapp()
     ? whatsappLink(
@@ -270,7 +270,7 @@ export function QueroComecar({
                         Que bom ter você aqui.
                       </p>
                       <p className="mb-4 text-sm text-indigo-200/65">
-                        Pra começar: em que fase da vida você está?
+                        Para começar: em que fase da vida você está?
                       </p>
                       <div className="grid grid-cols-2 gap-2">
                         {FAIXAS.map((f) => (

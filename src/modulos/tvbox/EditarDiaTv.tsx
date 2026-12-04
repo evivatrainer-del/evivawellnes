@@ -56,7 +56,7 @@ export function EditarDiaTv({ data, aula }: { data: string; aula: Aula }) {
           fechar
         </button>
       </div>
-      <p className="mb-3 text-xs text-neutral-500">Toque em Ajustar no bloco, mude e toque em Ok. Depois salve: vale pra TV e pro Clube de todos os alunos.</p>
+      <p className="mb-3 text-xs text-neutral-500">Toque em Ajustar no bloco, mude e toque em Ok. Depois salve: vale para TV e para o Clube de todos os alunos.</p>
       <div className="flex flex-col gap-2">
         {blocos.map((b, k) => (
           <EditorBloco key={`${k}-${blocos.length}`} b={b} onChange={(nb) => mudar(k, nb)} onRemover={() => remover(k)} />

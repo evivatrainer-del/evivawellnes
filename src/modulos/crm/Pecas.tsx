@@ -38,7 +38,7 @@ const chip = (ativo: boolean) =>
 const botaoSec =
   "min-h-10 cursor-pointer rounded-full border border-brand/60 bg-brand/15 px-4 text-xs font-semibold text-brand hover:bg-brand/25 disabled:cursor-default disabled:border-mod-linha disabled:bg-transparent disabled:text-neutral-600";
 
-// Nível do selo, pra borda vermelha do card no 3º nível.
+// Nível do selo, para borda vermelha do card no 3º nível.
 export const nivelDoCard = (l: LeadSelo, agora: number, prazos: Prazos) => nivelParado(l, agora, prazos);
 
 // Selos do card: indicação, Nª tentativa, +N dias parado, sem observação.
@@ -136,7 +136,7 @@ function PrazosSelos({ prazos, migracao }: { prazos: Prazos; migracao: boolean }
           <button disabled={salvando} className={botaoSec}>
             {salvando ? "Salvando..." : "Salvar prazos"}
           </button>
-          <p className="basis-full text-neutral-600">Conta desde a última mudança de coluna ou observação. Vale pra todo o CRM na hora.</p>
+          <p className="basis-full text-neutral-600">Conta desde a última mudança de coluna ou observação. Vale para todo o CRM na hora.</p>
           {!migracao && <p className="basis-full text-amber-300">Falta rodar o SQL do módulo CRM no Supabase (src/modulos/crm/sql/001-crm.sql). Até lá vale 10 · 20 · 30 e o tempo conta da chegada.</p>}
           {erro && <p className="basis-full text-red-400">{erro}</p>}
         </form>
@@ -212,7 +212,7 @@ export function VerMais({ total, aberta, onTrocar, status }: { total: number; ab
   );
 }
 
-// "Já faltou N vezes. Mover pra Perdido?" (não move sozinho).
+// "Já faltou N vezes. Mover para Perdido?" (não move sozinho).
 export function SugerePerdido({ l, onPerdido }: { l: LeadSelo; onPerdido: () => void }) {
   const n = tentativaDo(l.interesse);
   if (l.status !== "faltou" || n < 2) return null;
@@ -220,7 +220,7 @@ export function SugerePerdido({ l, onPerdido }: { l: LeadSelo; onPerdido: () => 
     <div className="mt-4 rounded-xl border border-red-500/40 bg-red-500/5 p-3 text-sm text-red-200" data-sugere-perdido>
       Já faltou {n} vezes.{" "}
       <button type="button" onClick={onPerdido} className="cursor-pointer font-semibold underline">
-        Mover pra Perdido?
+        Mover para Perdido?
       </button>
     </div>
   );
@@ -236,7 +236,7 @@ const hojeBrt = () => new Date().toLocaleDateString("en-CA", { timeZone: "Americ
 const zap = (tel: string, texto: string) => `https://wa.me/55${tel.replace(/\D/g, "").replace(/^55/, "")}?text=${encodeURIComponent(texto)}`;
 
 // Reagendar: dia e horário da grade da modalidade, datas fechadas riscadas.
-// Salvou: card volta pra Confirmado com a data nova e aparece o WhatsApp
+// Salvou: card volta para Confirmado com a data nova e aparece o WhatsApp
 // pronto confirmando.
 export function Reagendar({
   l,
@@ -271,12 +271,12 @@ export function Reagendar({
     return (
       <div className="mt-4 rounded-xl border border-brand/40 bg-brand/5 p-3 text-sm text-neutral-300" data-reagendado>
         <p>
-          Reagendado pra{" "}
+          Reagendado para{" "}
           <span className="font-semibold text-neutral-100">
             {feito.data.slice(8, 10)}/{feito.data.slice(5, 7)}
             {feito.hora ? ` às ${feito.hora}` : ""}
           </span>
-          . O card voltou pra Confirmado.
+          . O card voltou para Confirmado.
         </p>
         <a href={zap(l.telefone, mensagemWhatsReagendada(grade, marca, l.nome, feito.modalidade, feito.data, feito.hora))} target="_blank" rel="noopener noreferrer" className={`${botao} mt-2 inline-flex text-sm`}>
           Avisar no WhatsApp

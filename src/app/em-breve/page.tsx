@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-// Pra onde o proxy manda quem tenta abrir o Clube enquanto CLUBE_ATIVO != 1.
+// Para onde o proxy manda quem tenta abrir o Clube enquanto CLUBE_ATIVO != 1.
 export default function EmBrevePage() {
   return (
     <>

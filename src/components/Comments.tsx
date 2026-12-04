@@ -1,6 +1,6 @@
 import Script from "next/script";
 
-// Widget de comentários (Cusdis) — sem login pra comentar, sem cookies,
+// Widget de comentários (Cusdis) — sem login para comentar, sem cookies,
 // moderação manual no painel. Some sozinho se a env var não estiver setada
 // (setup em CLAUDE.md, seção "Comentários do blog").
 export function Comments({

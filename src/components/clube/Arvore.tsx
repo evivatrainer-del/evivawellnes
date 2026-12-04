@@ -68,7 +68,7 @@ function estrutura(seed: number) {
     const abertura = 0.3 + R() * 0.16;
     for (let i = 0; i < filhos; i++) {
       const base = filhos === 2 ? (i === 0 ? -abertura : abertura) : (i - 1) * abertura * 1.1;
-      // galhos tendem pro alto: puxa o ângulo de volta pra vertical
+      // galhos tendem para o alto: puxa o ângulo de volta para vertical
       const novo = ang + base + (R() - 0.5) * 0.25;
       const pra_cima = novo + (-Math.PI / 2 - novo) * 0.22;
       galho(x2, y2, pra_cima, len * (0.72 + R() * 0.1), w2, d + 1);

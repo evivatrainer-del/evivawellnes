@@ -42,9 +42,9 @@ function zapCoach(c: Coach, l: Lead) {
   return `https://wa.me/55${c.whatsapp.replace(/^55/, "")}?text=${encodeURIComponent(linhas.join("\n"))}`;
 }
 
-// Card compacto -- só o essencial pra escanear a coluna rápido. Detalhe
+// Card compacto -- só o essencial para escanear a coluna rápido. Detalhe
 // completo e ações vivem no modal (abre no clique), não no próprio card:
-// um <details> expandindo dentro da coluna vazava largura pro lado.
+// um <details> expandindo dentro da coluna vazava largura para o lado.
 function Card({
   l,
   umDia,
@@ -218,7 +218,7 @@ function ModalLead({
   const [estado, setEstado] = useState<"parado" | "salvando" | "salvo">("parado");
   const [erro, setErro] = useState("");
   // "sujo" sai do que está no banco, não de um flag local: se o salvamento
-  // falhar, o botão volta a pedir pra salvar em vez de mentir "Salvo ✓".
+  // falhar, o botão volta a pedir para salvar em vez de mentir "Salvo ✓".
   const sujo = observacao.trim() !== (l.observacao ?? "").trim();
 
   async function salvarObservacao(): Promise<boolean> {
@@ -287,7 +287,7 @@ function ModalLead({
 
         {coaches.length > 0 && (
           <p className="mt-3 flex flex-wrap items-center gap-1.5 text-sm text-gray-500">
-            Enviar pro coach:
+            Enviar para o coach:
             {coaches.map((c) => (
               <a
                 key={c.id}
@@ -380,7 +380,7 @@ export function LeadsKanban({ leads: leadsIniciais, coaches }: { leads: Lead[]; 
 
   // sincroniza sem efeito: se a página recebeu uma lista nova (revalidatePath
   // depois de mover/excluir), adota ela -- sem isso, o estado local ficava
-  // preso na primeira leitura pra sempre.
+  // preso na primeira leitura para sempre.
   if (leadsIniciais !== leadsAnteriores) {
     setLeadsAnteriores(leadsIniciais);
     setLeads(leadsIniciais);
@@ -423,7 +423,7 @@ export function LeadsKanban({ leads: leadsIniciais, coaches }: { leads: Lead[]; 
   }
 
   function excluir(id: string) {
-    if (!window.confirm("Excluir esse lead? Não dá pra desfazer.")) return;
+    if (!window.confirm("Excluir esse lead? Não dá para desfazer.")) return;
     setLeads((ls) => ls.filter((l) => l.id !== id));
     void excluirLead(id);
     setAbertoId(null);
@@ -439,12 +439,12 @@ export function LeadsKanban({ leads: leadsIniciais, coaches }: { leads: Lead[]; 
   return (
     <div>
       <p className="mb-3 text-xs text-gray-600">
-        Arrasta o card pra outra coluna (no computador) ou clica pra abrir e usar os botões (funciona em qualquer aparelho).
-        No card aberto dá pra completar a ficha da aluna (CPF, nascimento, email e CEP).
+        Arrasta o card para outra coluna (no computador) ou clica para abrir e usar os botões (funciona em qualquer aparelho).
+        No card aberto dá para completar a ficha da aluna (CPF, nascimento, email e CEP).
       </p>
 
       {/* Desktop/tablet: 7 colunas lado a lado, com arrastar. São colunas
-          demais pra um grid -- rola na horizontal, largura fixa por coluna */}
+          demais para um grid -- rola na horizontal, largura fixa por coluna */}
       <div className="hidden gap-3 overflow-x-auto pb-2 md:flex">
         {COLUNAS.map((col) => {
           const doColuna = porColuna(col.status);

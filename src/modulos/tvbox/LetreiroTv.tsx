@@ -2,7 +2,7 @@
 
 // MÓDULO COMPARTILHADO (academia-modulos/tvbox) — não editar no site.
 
-// Faixa do letreiro na TV Box: texto correndo da direita pra esquerda numa
+// Faixa do letreiro na TV Box: texto correndo da direita para esquerda numa
 // barra fina embaixo da aula. Os avisos do admin vêm da linha "letreiro" de
 // tvbox_estado (chave pública, de novo a cada minuto); os eventos vêm do
 // servidor quando a TV abre (ela recarrega sozinha na virada do dia).

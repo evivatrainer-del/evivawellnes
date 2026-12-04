@@ -1,12 +1,12 @@
 // MÓDULO COMPARTILHADO (academia-modulos/indicacoes). Não editar dentro do
 // site: a cópia é sobrescrita a cada atualização. Mudança vai no repositório
-// central e desce pra todas as academias que têm o módulo ligado.
+// central e desce para todas as academias que têm o módulo ligado.
 //
-// Indique um amigo e ganhe (pedido do Bruno, 11/11/2026). Regras puras, sem
+// Indique uma amiga e ganhe (pedido do Bruno, 11/11/2026). Regras puras, sem
 // marca nenhuma (o nome da academia chega pela ponte do site):
-// validação dos amigos, mensagem pronta pro WhatsApp do amigo, conta de
+// validação dos amigos, mensagem pronta para o WhatsApp da amiga, conta de
 // presentes e config do admin. O fluxo: aluno preenche (nome, WhatsApp,
-// "fale sobre esse amigo") → cada amigo vira lead no CRM → aluno AVISA cada
+// "fale sobre essa amiga") → cada amigo vira lead no CRM → aluno AVISA cada
 // amigo pelo WhatsApp (etapa obrigatória) → presente liberado.
 
 export type ConfigIndicacao = {
@@ -14,7 +14,7 @@ export type ConfigIndicacao = {
   presente: string; // o que ganha (vazio = "presente surpresa")
   como_retirar: string;
   a_cada: number; // amigos avisados (válidos) por presente
-  // quantos brindes existem no total (null = sem limite). Vale pros PRIMEIROS a
+  // quantos brindes existem no total (null = sem limite). Vale para os PRIMEIROS a
   // liberar (indicou + avisou), na ordem do aviso. Acabou: indicação continua,
   // presente não.
   estoque: number | null;
@@ -63,7 +63,7 @@ export const nomeDoPresente = (c: ConfigIndicacao, marca: MarcaIndicacao) => c.p
 // amigo vira lead com origem "indicacao", e o CorePV monta a mensagem dele
 // lendo a observação "Indicado por <nome completo>: <sobre>" e, de reserva, o
 // interesse "Indicação de <primeiro nome>". Mudar estes formatos quebra a
-// mensagem do amigo do outro lado, em silêncio. O teste guarda.
+// mensagem da amiga do outro lado, em silêncio. O teste guarda.
 export const ORIGEM_INDICACAO = "indicacao";
 export const observacaoDaIndicacao = (indicador: string, sobre: string) =>
   `Indicado por ${indicador}${sobre ? `: ${sobre}` : ""}`.slice(0, 300);
@@ -79,7 +79,7 @@ export function telefoneBr(v: string): string | null {
   return d;
 }
 
-// Chave pra comparar telefones (últimos 8 dígitos + DDD): pega o mesmo número
+// Chave para comparar telefones (últimos 8 dígitos + DDD): pega o mesmo número
 // com ou sem o 9 da frente e com ou sem 55.
 export function chaveTelefone(v: string): string {
   const d = String(v ?? "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
@@ -101,27 +101,27 @@ export function validarAmigos(lista: AmigoEntrada[], meuWhatsapp: string): { ok:
     const sobre = texto(a?.sobre, SOBRE_MAX);
     if (!nome && !telBruto && !sobre) continue;
     const n = i + 1;
-    if (!nome) return { ok: false, erro: `Falta o nome do amigo ${n}.` };
+    if (!nome) return { ok: false, erro: `Falta o nome da amiga ${n}.` };
     const telefone = telefoneBr(telBruto);
     if (!telefone) return { ok: false, erro: `O WhatsApp de ${nome} não parece certo. Coloca com DDD.` };
     const k = chaveTelefone(telefone);
-    if (eu && k === eu) return { ok: false, erro: "Esse WhatsApp é o seu. Indica um amigo." };
+    if (eu && k === eu) return { ok: false, erro: "Esse WhatsApp é o seu. Indica uma amiga." };
     if (vistos.has(k)) return { ok: false, erro: `${nome} está repetido na lista.` };
     vistos.add(k);
     amigos.push({ nome, telefone, sobre });
   }
-  if (!amigos.length) return { ok: false, erro: "Preenche pelo menos um amigo (nome e WhatsApp)." };
+  if (!amigos.length) return { ok: false, erro: "Preenche pelo menos uma amiga (nome e WhatsApp)." };
   return { ok: true, amigos };
 }
 
 const primeiro = (n: string) => (n || "").trim().split(/\s+/)[0] || "";
 
-// Mensagem que o ALUNO manda pro amigo, do WhatsApp dele.
+// Mensagem que o ALUNO manda para a amiga, do WhatsApp dele.
 export function mensagemParaAmigo(amigo: string, quemIndicou: string, marca: MarcaIndicacao): string {
   return (
-    `Fala, ${primeiro(amigo)}! Te indiquei pra ${marca.nome}, onde eu treino. ` +
-    `O pessoal de lá vai te chamar aqui no WhatsApp pra marcar uma aula experimental, sem compromisso. ` +
-    `Quando chamarem, pode falar que foi indicação ${quemIndicou ? `do ${primeiro(quemIndicou)}` : "minha"}. Bora treinar junto?`
+    `Oi, ${primeiro(amigo)}! Te indiquei para a ${marca.nome}, a plataforma onde eu treino. ` +
+    `A Lu e a Karla vão te chamar aqui no WhatsApp para te contar como funciona, sem compromisso. ` +
+    `Quando chamarem, pode falar que foi indicação ${quemIndicou ? `da ${primeiro(quemIndicou)}` : "minha"}. Bora treinar juntas?`
   );
 }
 

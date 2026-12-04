@@ -44,7 +44,7 @@ export async function cadastrar(_prev: FormResult, formData: FormData): Promise<
   const jaTreina = formData.get("ja_treina") === "sim";
   const convite = String(formData.get("convite") ?? "").trim().toUpperCase();
 
-  if (nome.length < 2) return { erro: "Conta pra gente o seu nome." };
+  if (nome.length < 2) return { erro: "Conta para gente o seu nome." };
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { erro: "Esse email não parece válido." };
   if (whatsapp.length < 10) return { erro: "Coloca seu WhatsApp com DDD." };
   if (senha.length < 6) return { erro: "A senha precisa de pelo menos 6 caracteres." };
@@ -98,9 +98,9 @@ export async function sair() {
 // ---------- Senha ----------
 // O Clube não tem "esqueci minha senha" por email (exigiria serviço de envio).
 // O destravamento é pelo admin: gera uma senha temporária, o consultor passa
-// pro atleta, e o atleta troca aqui no perfil quando quiser.
+// para o atleta, e o atleta troca aqui no perfil quando quiser.
 
-// 8 caracteres do alfabeto sem ambiguidade (nada de O/0, I/1) — é senha pra
+// 8 caracteres do alfabeto sem ambiguidade (nada de O/0, I/1) — é senha para
 // ser ditada no WhatsApp sem o atleta errar.
 function gerarSenhaTemporaria() {
   return Array.from(crypto.randomBytes(8))
@@ -153,11 +153,11 @@ export async function trocarMinhaSenha(
 export async function criarSelecao(_prev: FormResult, formData: FormData): Promise<FormResult> {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
-  if (user.team_id) return { erro: "Você já tem equipe. Fala com a gente pra trocar." };
+  if (user.team_id) return { erro: "Você já tem equipe. Fala com a gente para trocar." };
 
   const nome = String(formData.get("nome") ?? "").trim();
   const premio = String(formData.get("premio") ?? "").trim().slice(0, 200);
-  if (nome.length < 3) return { erro: "Dá um nome pra sua equipe (3 letras ou mais)." };
+  if (nome.length < 3) return { erro: "Dá um nome para sua equipe (3 letras ou mais)." };
 
   // convite é único — em caso de colisão, tenta outro código
   for (let tentativa = 0; tentativa < 5; tentativa++) {
@@ -239,7 +239,7 @@ export async function fazerCheckin(_prev: FormResult, formData: FormData): Promi
   const tipo = formData.get("tipo") === "studio" ? "studio" : "fora";
   const foto = formData.get("foto");
 
-  if (titulo.length < 2) return { erro: "Conta pra gente o que foi o treino de hoje." };
+  if (titulo.length < 2) return { erro: "Conta para gente o que foi o treino de hoje." };
   if (!(foto instanceof File) || foto.size === 0) {
     return { erro: "O check-in só vale com foto. Manda aquela suada." };
   }
@@ -258,7 +258,7 @@ export async function fazerCheckin(_prev: FormResult, formData: FormData): Promi
     .gte("criado_em", inicioDoDia);
   if ((count ?? 0) > 0) return { erro: "Você já garantiu o ponto de hoje. Amanhã tem mais." };
 
-  // sobe a foto pro Storage (bucket público "checkins")
+  // sobe a foto para o Storage (bucket público "checkins")
   const nomeArquivo = `${crypto.randomUUID()}${ext}`;
   const upload = await supa()
     .storage.from("checkins")
@@ -352,7 +352,7 @@ export async function salvarLead(dados: {
     cep: dados.cep,
   });
 
-  // melhor perder o registro do que travar o caminho pro WhatsApp
+  // melhor perder o registro do que travar o caminho para o WhatsApp
   try {
     const inserir = (linha: Record<string, unknown>) =>
       supa().from("leads").insert(linha).select("id").single();
@@ -372,7 +372,7 @@ export async function salvarLead(dados: {
   }
 }
 
-// Normaliza CPF/nascimento/CEP pro banco: só dígitos no CPF e no CEP, data em
+// Normaliza CPF/nascimento/CEP para o banco: só dígitos no CPF e no CEP, data em
 // ISO ou null (coluna `date` não aceita string vazia). Campo não informado
 // simplesmente não entra no update/insert.
 function fichaLimpa(dados: {
@@ -445,12 +445,12 @@ export async function moverStatusLead(id: string, status: string, observacao?: s
 }
 
 // Editar a observação sem mudar o status (anotar algo a qualquer momento).
-// Devolve erro em vez de engolir: falha silenciosa aqui aparecia pro consultor
+// Devolve erro em vez de engolir: falha silenciosa aqui aparecia para o consultor
 // como "escrevi e sumiu" -- o revalidate trazia de volta a versão sem a nota.
 export async function salvarObservacaoLead(id: string, observacao: string): Promise<{ erro?: string }> {
   const user = await usuarioAtual();
   if (!user || !ADMIN_EMAILS.includes(user.email)) {
-    return { erro: "Sessão expirada. Entra de novo pra salvar." };
+    return { erro: "Sessão expirada. Entra de novo para salvar." };
   }
   try {
     const { error } = await supa()
@@ -565,7 +565,7 @@ export async function registrarEventoFunil(dados: {
 
 // ---------- Coaches (admin) ----------
 // Cadastro do WhatsApp dos coaches: hoje alimenta o botão de envio manual
-// no admin; é a base pra automatizar o repasse do lead via API depois.
+// no admin; é a base para automatizar o repasse do lead via API depois.
 
 export async function adicionarCoach(_prev: FormResult, formData: FormData): Promise<FormResult> {
   const user = await usuarioAtual();
@@ -613,9 +613,9 @@ export async function fistbump(checkinId: string) {
 
 // ---------- PARQ do aluno já matriculado (régua parq_pendente do CorePV) ----------
 // Registro NOSSO — a API da Pacto é só leitura, então isso não assina o PARQ
-// lá; o CorePV cruza matrícula/telefone com essa tabela pra parar de cobrar
+// lá; o CorePV cruza matrícula/telefone com essa tabela para parar de cobrar
 // quem já respondeu, e a recepção anexa o comprovante no cadastro citando o
-// protocolo (ver supabase/atualizacao-10.sql pro desenho da assinatura).
+// protocolo (ver supabase/atualizacao-10.sql para o desenho da assinatura).
 
 // Protocolo do documento: FLK-<AAMM>-<4 dígitos>. Curto de propósito, o Igor
 // vai ler e digitar isso. Não é segredo nem autenticação — quem abre o
@@ -652,7 +652,7 @@ export async function assinarParq(dados: {
   assinaturaPng: string;
   aceite: boolean;
 }): Promise<ResultadoParq> {
-  // Revalida tudo aqui: o cliente valida pra dar feedback, o servidor valida
+  // Revalida tudo aqui: o cliente valida para dar feedback, o servidor valida
   // porque é ele que assina.
   const nome = dados.nome.trim().slice(0, 120);
   const telefone = dados.telefone.replace(/\D/g, "").slice(0, 15);
@@ -742,7 +742,7 @@ export async function assinarParq(dados: {
     responsavel_parentesco: responsavel?.parentesco ?? null,
     // Não existe banco de staging: teste de ponta a ponta grava em produção.
     // Nome começando com TESTE marca a linha, que sai do painel e escapa da
-    // trava de imutabilidade pra poder ser apagada depois.
+    // trava de imutabilidade para poder ser apagada depois.
     teste: /^teste\b/i.test(nome),
   };
 
@@ -764,13 +764,13 @@ export async function assinarParq(dados: {
     }
     // 23505 = unique_violation. Qualquer outro erro não melhora com retry.
     if (error?.code !== "23505") {
-      return { ok: false, erro: "Não deu pra registrar agora. Tenta de novo em instantes." };
+      return { ok: false, erro: "Não deu para registrar agora. Tenta de novo em instantes." };
     }
   }
-  return { ok: false, erro: "Não deu pra gerar o protocolo. Fala com a equipe EVIVA." };
+  return { ok: false, erro: "Não deu para gerar o protocolo. Fala com a equipe EVIVA." };
 }
 
-// Degradação: grava só o que a tabela tinha antes da migração 10, pra não
+// Degradação: grava só o que a tabela tinha antes da migração 10, para não
 // jogar fora as respostas do atleta. A recepção confirma a assinatura depois.
 async function salvarParqSemAssinatura(linha: {
   matricula: string | null;
@@ -795,7 +795,7 @@ async function salvarParqSemAssinatura(linha: {
     .select("id")
     .single();
   if (error || !data) {
-    return { ok: false, erro: "Não deu pra registrar agora. Tenta de novo em instantes." };
+    return { ok: false, erro: "Não deu para registrar agora. Tenta de novo em instantes." };
   }
   revalidatePath("/clube/app/admin/parq");
   return { ok: true, id: data.id as string, protocolo: "", semAssinatura: true };

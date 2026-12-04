@@ -100,7 +100,7 @@ export function Jardim({ atual, completo, hoje, compacto = false }: { atual: TJa
         onClick={() => setPrevia((p) => !p)}
         className="mt-3 w-full cursor-pointer rounded-xl border border-indigo-400/50 bg-indigo-500/10 py-3 text-sm font-semibold text-indigo-200 transition hover:bg-indigo-500/20"
       >
-        {previa ? "Voltar pra minha árvore de hoje" : "Veja como sua árvore pode ficar"}
+        {previa ? "Voltar para minha árvore de hoje" : "Veja como sua árvore pode ficar"}
       </button>
     </div>
   );

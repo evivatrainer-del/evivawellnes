@@ -121,7 +121,7 @@ export function FormAnamnese({ nome, inicial, jaConcluida }: { nome: string; ini
           <p className="mt-1 text-sm text-neutral-400">São 7 perguntas e a sua assinatura. É o que garante que você pode treinar com segurança.</p>
           <Link href="/parq" className="btn-brand mt-3 w-full">Assinar meu PARQ -&gt;</Link>
         </div>
-        <Link href="/clube/app" className="btn-ghost mt-3 w-full">Ir pro meu dia</Link>
+        <Link href="/clube/app" className="btn-ghost mt-3 w-full">Ir para o meu dia</Link>
       </div>
     );
   }

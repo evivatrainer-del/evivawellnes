@@ -77,7 +77,7 @@ export default function PrivacidadePage() {
       <p className="mt-6 text-sm leading-relaxed text-neutral-400">
         Esta política explica quais dados pessoais a {STUDIO.nome} coleta neste
         site, por que coleta, com quem compartilha e o que você pode exigir da
-        gente. Está escrita pra ser entendida sem advogado do lado. Se ficar
+        gente. Está escrita para ser entendida sem advogado do lado. Se ficar
         alguma dúvida, fala com a gente — o contato está no fim da página.
       </p>
 
@@ -95,10 +95,10 @@ export default function PrivacidadePage() {
       <Secao titulo="O que coletamos, e por quê">
         <p>
           Só pedimos dado que tem uso concreto. Nada aqui é vendido, e nada é
-          usado pra finalidade diferente da que está nesta tabela.
+          usado para finalidade diferente da que está nesta tabela.
         </p>
         <Tabela
-          cabecalho={["Situação", "Dados", "Pra quê"]}
+          cabecalho={["Situação", "Dados", "Para quê"]}
           linhas={[
             [
               "Você preenche o “Quero fazer parte” ou fala com a gente pelo site",
@@ -117,7 +117,7 @@ export default function PrivacidadePage() {
             ],
             [
               "Você cria conta no Clube EVIVA",
-              "Nome, e-mail, WhatsApp e senha (guardada criptografada, nem nós conseguimos ler). Depois: seus registros de treino com foto, sua equipe, comentários e interações no feed, e o plano individual que a equipe EVIVA escreve pra você.",
+              "Nome, e-mail, WhatsApp e senha (guardada criptografada, nem nós conseguimos ler). Depois: seus registros de treino com foto, sua equipe, comentários e interações no feed, e o plano individual que a equipe EVIVA escreve para você.",
               "Manter sua conta, seu plano, o ranking e o feed da comunidade funcionando.",
             ],
             [
@@ -145,7 +145,7 @@ export default function PrivacidadePage() {
           </li>
           <li>
             Quem vê essas respostas é só quem cuida do seu treino: a Lu e a
-            Karla e as coaches da EVIVA. Não vai pra marketing e não sai da
+            Karla e as coaches da EVIVA. Não vai para marketing e não sai da
             plataforma.
           </li>
           <li>
@@ -163,7 +163,7 @@ export default function PrivacidadePage() {
 
       <Secao titulo="Com quem compartilhamos">
         <p>
-          Não vendemos dado pessoal e não passamos seus dados pra terceiro usar
+          Não vendemos dado pessoal e não passamos seus dados para terceiro usar
           por conta própria. Compartilhamos só com quem opera a estrutura do
           site, e apenas no necessário:
         </p>
@@ -223,7 +223,7 @@ export default function PrivacidadePage() {
           </li>
         </ul>
         <p>
-          Pra exercer qualquer um deles, manda um e-mail pra{" "}
+          Para exercer qualquer um deles, manda um e-mail para{" "}
           <a href={`mailto:${STUDIO.email}`} className="text-[#dcb3c0] underline">
             {STUDIO.email}
           </a>
@@ -261,7 +261,7 @@ export default function PrivacidadePage() {
           <>
             <p>
               Existe um cookie técnico de sessão, criado só quando você entra
-              na sua conta do Clube, que serve pra te manter logado. Sem ele o
+              na sua conta do Clube, que serve para te manter logado. Sem ele o
               login não funciona.
             </p>
             <p>
@@ -276,7 +276,7 @@ export default function PrivacidadePage() {
           <p>
             Não usamos cookie de publicidade nem rastreamento de terceiro no
             site. Existe um cookie técnico de sessão, criado só quando você
-            entra na sua conta do Clube, que serve pra te manter logado. Sem
+            entra na sua conta do Clube, que serve para te manter logado. Sem
             ele o login não funciona.
           </p>
         )}
@@ -300,7 +300,7 @@ export default function PrivacidadePage() {
       </div>
 
       <Link href="/" className="mt-8 inline-block text-sm text-neutral-500 underline">
-        Voltar pro site
+        Voltar para o site
       </Link>
     </main>
   );

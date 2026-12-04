@@ -28,7 +28,7 @@ export function LetreiroAdmin({ cfg, eventos, hoje }: { cfg: ConfigLetreiro; eve
     >
       <p className="text-sm text-neutral-500">
         Faixa que passa embaixo da TV Box, sem cobrir a aula. Um aviso por linha (até {AVISOS_MAX}, {AVISO_MAX} letras cada). Os eventos
-        cadastrados com data daqui pra frente entram sozinhos no começo. A TV pega a mudança em até 1 minuto.
+        cadastrados com data daqui para frente entram sozinhos no começo. A TV pega a mudança em até 1 minuto.
       </p>
       <label className="mt-3 flex min-h-11 items-center gap-2 text-sm text-neutral-300">
         <input type="checkbox" name="ligado" checked={ligado} onChange={(e) => setLigado(e.target.checked)} className="h-5 w-5 accent-brand" />

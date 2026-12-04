@@ -69,7 +69,7 @@ export default async function InicioPage() {
           <p className="mt-1 text-sm text-neutral-400">
             {proximo
               ? `Hoje é dia de descanso ativo. Próximo treino: ${dataCurta(proximo.data)}, ${proximo.titulo}.`
-              : "Ainda não tem treino pra hoje. Quando a Lu e a Karla mandarem, ele aparece aqui."}
+              : "Ainda não tem treino para hoje. Quando a Lu e a Karla mandarem, ele aparece aqui."}
           </p>
         ) : (
           <ul className="mt-2 flex flex-col gap-2">
@@ -77,7 +77,7 @@ export default async function InicioPage() {
               <li key={t.id}>
                 <Link href={`/clube/app/treinos/${t.id}`} className="flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-3 transition hover:border-indigo-400/60">
                   <span className="min-w-0">
-                    <span className="block text-[11px] uppercase tracking-widest text-neutral-500">{rotuloModalidade(t.modalidade)} · só pra você</span>
+                    <span className="block text-[11px] uppercase tracking-widest text-neutral-500">{rotuloModalidade(t.modalidade)} · só para você</span>
                     <span className="block truncate font-semibold text-gray-100">{t.titulo}</span>
                   </span>
                   <span className={`shrink-0 text-xs font-semibold ${t.concluido_em ? "text-verde" : "text-indigo-300"}`}>

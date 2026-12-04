@@ -22,10 +22,10 @@ export default async function AlunasPage() {
   return (
     <div className="md:mx-[calc(50%-50vw)] md:w-screen md:px-6">
       <div className="mx-auto max-w-5xl">
-        <Link href="/clube/app/admin" className="text-sm text-gray-500 hover:text-gray-300">&larr; Voltar pro admin</Link>
+        <Link href="/clube/app/admin" className="text-sm text-gray-500 hover:text-gray-300">&larr; Voltar para o admin</Link>
         <h1 className="mt-2 font-nacelle text-3xl font-semibold text-gray-100">Alunas</h1>
         <p className="mt-1 mb-5 text-sm text-gray-500">
-          {alunas.length} no Clube · {alunas.filter((a) => anam[a.id]?.concluida).length} com anamnese. Toque numa aluna pra ver o perfil e mandar treino.
+          {alunas.length} no Clube · {alunas.filter((a) => anam[a.id]?.concluida).length} com anamnese. Toque numa aluna para ver o perfil e mandar treino.
         </p>
         <div className="mb-4 flex flex-wrap gap-2">
           <Link href="/clube/app/admin/videos" className="btn-ghost btn-sm">Repertório de vídeos</Link>

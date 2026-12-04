@@ -109,7 +109,7 @@ export function montarJardim(dias: string[], habitos: { data: string; tipo: stri
     if (corrida > 0 && corrida % 7 === 0) borboletas++;
   }
 
-  // sequência atual: conta pra trás a partir de hoje (hoje ainda vazio não quebra)
+  // sequência atual: conta para trás a partir de hoje (hoje ainda vazio não quebra)
   let sequencia = 0;
   const passados = canteiros.filter((c) => !c.futuro);
   for (let i = passados.length - 1; i >= 0; i--) {

@@ -1,6 +1,6 @@
 // MÓDULO COMPARTILHADO (academia-modulos/tvbox) — não editar no site.
 // Regra do dono (08/11/2026): o aluno vê o treino de hoje e dos dias que já
-// passaram; o de AMANHÃ aparece às 20:00 (Brasília) da véspera, pra ele se
+// passaram; o de AMANHÃ aparece às 20:00 (Brasília) da véspera, para ele se
 // preparar. Dias depois de amanhã ficam escondidos. Coach e admin veem tudo
 // (eles postam a semana inteira no fim de semana). Função pura: quem chama
 // passa o relógio (servidor) e se a pessoa é coach.

@@ -124,7 +124,7 @@ export function lerTimer(timer: Timer | null | undefined, c: Corrida | null | un
   return out;
 }
 
-// "07:42"; regressivo arredonda pra cima (mostra 00:01 até acabar), progressivo pra baixo
+// "07:42"; regressivo arredonda para cima (mostra 00:01 até acabar), progressivo para baixo
 export function fmtRelogio(msTotal: number, regressivo: boolean): string {
   const s = Math.max(0, regressivo ? Math.ceil(msTotal / 1000 - 1e-9) : Math.floor(msTotal / 1000));
   const h = Math.floor(s / 3600);
@@ -222,7 +222,7 @@ export function aplicarAcao(e: EstadoTv, a: Acao, agora: number): EstadoTv {
   const irPara = (p: number): EstadoTv => {
     const parte = Math.max(0, Math.min(Math.max(0, n - 1), p));
     if (parte === e.parte && !e.corrida && !e.livre) return e;
-    // ir pra um Rest já começa o descanso (sem 3-2-1); ele emenda na parte seguinte
+    // ir para um Rest já começa o descanso (sem 3-2-1); ele emenda na parte seguinte
     if (e.aula && parte !== e.parte && parteEhRest(e.aula, parte)) return { ...e, ...carimbo, parte, livre: false, corrida: { inicio_em: isoDe(agora), pausado_em: null, pausa_ms: 0, ajuste_s: 0 } };
     return { ...e, ...carimbo, parte, corrida: null, livre: false };
   };

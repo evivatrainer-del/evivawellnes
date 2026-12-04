@@ -13,7 +13,7 @@ const fmt = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
 
 // Coach posta a semana inteira (migração 28): cola o texto, confere a
 // prévia dia a dia e salva. ?semana=AAAA-MM-DD reabre os dias já salvos
-// daquela semana pra editar.
+// daquela semana para editar.
 export async function PaginaSemana({ searchParams }: { searchParams: Promise<{ semana?: string }> }) {
   if (!moduloLigado("tvbox")) notFound();
   const user = await usuarioAtual();
@@ -25,7 +25,7 @@ export async function PaginaSemana({ searchParams }: { searchParams: Promise<{ s
   const [migracao, postados] = await Promise.all([temMigracao28(), diasPostados(somarDias(esta, -7), somarDias(esta, 20))]);
   const alvo = semana && /^\d{4}-\d{2}-\d{2}$/.test(semana) ? segundaDa(semana) : null;
   const inicial = alvo ? postados.filter((d) => d.completo && d.aula && d.data >= alvo && d.data <= somarDias(alvo, 6)).map((d) => ({ data: d.data, aula: d.aula! })) : [];
-  // semanas com algo postado, pra reabrir
+  // semanas com algo postado, para reabrir
   const semanas = [...new Set(postados.map((d) => segundaDa(d.data)))].sort();
 
   return (
@@ -38,12 +38,12 @@ export async function PaginaSemana({ searchParams }: { searchParams: Promise<{ s
       </p>
       <h1 className="display mt-1 text-3xl text-white">Treino da comunidade</h1>
       <p className="mt-2 mb-5 text-sm text-neutral-400">
-        O treino que vale pra todas as alunas. Cole o texto da semana como vocês mandam no grupo, com cada dia começando pela data (dd/mm/aaaa). Cada aluna vê o treino do dia no Clube. O treino individual de cada uma é em Admin → Alunas.
+        O treino que vale para todas as alunas. Cole o texto da semana como vocês mandam no grupo, com cada dia começando pela data (dd/mm/aaaa). Cada aluna vê o treino do dia no Clube. O treino individual de cada uma é em Admin → Alunas.
       </p>
 
       {!migracao && (
         <p className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
-          Falta rodar o SQL do treino da comunidade no Supabase (src/modulos/tvbox/sql/001-tvbox.sql). Dá pra ler e conferir a semana, mas ainda não dá pra salvar.
+          Falta rodar o SQL do treino da comunidade no Supabase (src/modulos/tvbox/sql/001-tvbox.sql). Dá para ler e conferir a semana, mas ainda não dá para salvar.
         </p>
       )}
 

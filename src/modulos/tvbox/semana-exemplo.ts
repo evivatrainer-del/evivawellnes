@@ -1,5 +1,5 @@
 // MÓDULO COMPARTILHADO (academia-modulos/tvbox) — não editar no site.
-// Grade de EXEMPLO só pros testes do módulo (nenhuma academia real).
+// Grade de EXEMPLO só para os testes do módulo (nenhuma academia real).
 import type { SemanaTurmas, TurmaGrade } from "./grade";
 
 const MANHA = ["06:00", "07:00", "08:00", "09:00", "12:15"];

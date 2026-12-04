@@ -23,9 +23,9 @@ export type VistaTv = {
 
 const diaBrt = (t: number) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date(t));
 
-// O que o coach deixou na TV vale só pra TURMA em que ele mexeu (pedido do
+// O que o coach deixou na TV vale só para TURMA em que ele mexeu (pedido do
 // dono, 09/11/2026: "o coach dá play na aula, mas lá fica aparecendo o tempo
-// todo"). Quando o relógio passa pra próxima turma da grade, a TV volta pro
+// todo"). Quando o relógio passa para próxima turma da grade, a TV volta para o
 // começo da aula: primeiro bloco, sem cronômetro, turma automática no topo.
 // O treino do dia (inclusive o editado pelo coach) continua. Relógio rodando,
 // em contagem ou pausado NÃO vira: aula que passa do horário não perde o WOD.

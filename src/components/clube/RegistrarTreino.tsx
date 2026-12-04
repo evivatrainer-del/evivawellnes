@@ -1,9 +1,9 @@
 "use client";
 
-// Formulário de registro de treino (mobile primeiro). Serve pros dois casos:
+// Formulário de registro de treino (mobile primeiro). Serve para os dois casos:
 // concluir um treino que a Lu e a Karla mandaram (treinoId) e registrar um
 // treino livre. Campos controlados: erro de validação não apaga o que ela
-// digitou. Depois de salvar, vai pra tela do resultado com o adesivo.
+// digitou. Depois de salvar, vai para tela do resultado com o adesivo.
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";

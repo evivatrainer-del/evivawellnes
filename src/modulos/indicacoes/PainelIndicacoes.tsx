@@ -25,7 +25,7 @@ export async function PainelIndicacoes() {
   );
 }
 
-// Pro rótulo do botão no admin: presentes esperando entrega e total de indicações.
+// Para o rótulo do botão no admin: presentes esperando entrega e total de indicações.
 export async function resumoIndicacoes(): Promise<{ aEntregar: number; total: number }> {
   if (!moduloLigado("indicacoes")) return { aEntregar: 0, total: 0 };
   const cfg = await lerConfigIndicacaoDb();

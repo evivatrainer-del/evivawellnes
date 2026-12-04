@@ -2,7 +2,7 @@ import type { FunilDoSite } from "@/lib/db";
 
 // O funil do agendamento, lido dos eventos anônimos do site (eventos_funil).
 //
-// Existe pra responder a pergunta que acesso sem lead deixa aberta: o
+// Existe para responder a pergunta que acesso sem lead deixa aberta: o
 // problema é o modal não ser aberto, ou uma tela específica espantando
 // gente? Aqui as duas hipóteses viram número, sempre do momento (a página do
 // admin é force-dynamic).

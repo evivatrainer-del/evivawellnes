@@ -473,7 +473,7 @@ export function wodPrincipal(aula: Pick<Aula, "blocos">): BlocoAula | null {
 }
 
 // Preenche titulo/formato/blocos/time_cap_s do treino_do_dia a partir do WOD
-// principal, pra o "Fazer sozinho" e o ranking do dia seguirem funcionando.
+// principal, para o "Fazer sozinho" e o ranking do dia seguirem funcionando.
 export function legadoDaAula(aula: Aula): { titulo: string; formato: Formato; blocos: Bloco[]; time_cap_s: number | null } {
   const w = wodPrincipal(aula);
   if (!w) return { titulo: (aula.rotulo || "Treino do dia").slice(0, 80), formato: "fortime", blocos: [], time_cap_s: null };
@@ -535,7 +535,7 @@ export function sanitizarAula(v: unknown): Aula | null {
     const titulo = txt(b.titulo, 60) || "Bloco";
     const linhas = (Array.isArray(b.linhas) ? b.linhas : []).slice(0, 40).map((l) => txt(l, 160));
     const notas = (Array.isArray(b.notas) ? b.notas : []).slice(0, 12).map((l) => txt(l, 300)).filter(Boolean);
-    // id que já veio (dia salvo e editado) fica: resultado postado aponta pra ele
+    // id que já veio (dia salvo e editado) fica: resultado postado aponta para ele
     const idVeio = typeof b.id === "string" && new RegExp(`^${tipo}-\\d{1,2}$`).test(b.id) ? b.id : "";
     blocos.push({
       id: idVeio,
@@ -552,7 +552,7 @@ export function sanitizarAula(v: unknown): Aula | null {
   }
   if (blocos.length === 0) return null;
   // Sem id (bloco novo/colado): tipo-posição. Antes TODOS eram renumerados, e
-  // remover um bloco no "Editar o treino deste dia" mudava wod-4 pra wod-3: o
+  // remover um bloco no "Editar o treino deste dia" mudava wod-4 para wod-3: o
   // resultado já postado sumia do aluno e o próximo post duplicava.
   const usados = new Set(blocos.map((b) => b.id).filter(Boolean));
   if (usados.size !== blocos.filter((b) => b.id).length) {
@@ -587,7 +587,7 @@ export function blocoComTexto<T extends Pick<BlocoAula, "linhas" | "notas">>(b: 
 }
 
 // Dia postado pela tela antiga (sem `aula`): vira uma aula de um bloco só,
-// pra TV e o Clube mostrarem igual.
+// para TV e o Clube mostrarem igual.
 export function aulaDoLegado(t: { titulo: string; formato: Formato; blocos: Bloco[]; time_cap_s: number | null; obs?: string | null }): Aula | null {
   if (!t.titulo && t.blocos.length === 0) return null;
   const timer: Timer | null = t.formato === "amrap" && t.time_cap_s ? { tipo: "amrap", duracao_s: t.time_cap_s } : t.formato === "fortime" ? { tipo: "fortime", duracao_s: t.time_cap_s } : null;

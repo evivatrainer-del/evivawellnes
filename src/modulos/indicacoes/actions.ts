@@ -1,7 +1,7 @@
 "use server";
 
 // MÓDULO COMPARTILHADO (academia-modulos/indicacoes) — não editar no site.
-// Ações do "Indique um amigo e ganhe".
+// Ações do "Indique uma amiga e ganhe".
 
 import { revalidatePath } from "next/cache";
 import { ehAdmin, usuarioAtual } from "@/modulos/ponte";
@@ -10,7 +10,7 @@ import { ajustarEntregues, gravarConfigIndicacao, lerConfigIndicacaoDb, marcarAv
 
 export async function indicarAmigosAction(lista: AmigoEntrada[]): Promise<{ erro?: string; novas?: Indicacao[]; repetidos?: number }> {
   const user = await usuarioAtual();
-  if (!user) return { erro: "Entre no Clube pra indicar." };
+  if (!user) return { erro: "Entre no Clube para indicar." };
   const cfg = await lerConfigIndicacaoDb();
   if (!cfg.ligado) return { erro: "As indicações estão pausadas no momento." };
   const v = validarAmigos(Array.isArray(lista) ? lista : [], user.whatsapp);
@@ -36,7 +36,7 @@ export async function salvarConfigIndicacaoAction(dados: { ligado: boolean; pres
   const n = Math.round(Number(dados?.a_cada));
   if (!Number.isFinite(n) || n < 1 || n > 10) return { erro: "Amigos por presente: de 1 a 10." };
   const est = String(dados?.estoque ?? "").trim();
-  if (est && !/^\d{1,5}$/.test(est)) return { erro: "Limite de brindes: um número inteiro, ou vazio pra sem limite." };
+  if (est && !/^\d{1,5}$/.test(est)) return { erro: "Limite de brindes: um número inteiro, ou vazio para sem limite." };
   const r = await gravarConfigIndicacao(lerConfigIndicacao({ ...dados, a_cada: n }));
   if (!r.erro) {
     revalidatePath("/clube/app/admin");

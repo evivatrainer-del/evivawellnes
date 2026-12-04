@@ -1,4 +1,4 @@
-// "Compartilhar no Instagram": adesivo transparente (overlay pra colar na
+// "Compartilhar no Instagram": adesivo transparente (overlay para colar na
 // foto do Stories) e imagem pronta 1080x1920. Tudo aqui é puro: monta a
 // lista de itens que a pessoa pode ligar/desligar, o texto que acompanha,
 // o layout e o desenho em canvas. O componente (components/prova/
@@ -37,7 +37,7 @@ export type DadosCompartilhar = {
   // selos ("Melhor tempo do dia", "100 Wall Balls unbroken"): sempre entram
   // quando existem, como faixa pequena acima do herói
   selos?: string[];
-  peito?: number | null; // número de peito (só pro nome do arquivo)
+  peito?: number | null; // número de peito (só para o nome do arquivo)
 };
 
 export type FormatoImagem = "adesivo" | "story";
@@ -128,7 +128,7 @@ export function fmtDuracao(s: number): string {
   return min < 60 ? `${min} min` : `${Math.floor(min / 60)}h${String(min % 60).padStart(2, "0")}`;
 }
 
-// Legenda pronta pra copiar (botão "Copiar legenda" da folha): a frase do
+// Legenda pronta para copiar (botão "Copiar legenda" da folha): a frase do
 // resultado, uma linha com os números do relógio que estão ligados e a marca.
 // Sem emoji, tom de atleta.
 export function legendaCompartilhar(d: DadosCompartilhar, ligados: Set<string>): string {
@@ -168,7 +168,7 @@ export function nomeArquivoCompartilhar(d: DadosCompartilhar, formato: FormatoIm
 
 // ---------------------------------------------------------------------
 // Layout. Medidas em px do canvas (largura fixa 1080 nos dois formatos).
-// Tudo que precisa de ctx.measureText recebe um `medir` injetável, pra
+// Tudo que precisa de ctx.measureText recebe um `medir` injetável, para
 // rodar em teste sem canvas.
 // ---------------------------------------------------------------------
 
@@ -232,7 +232,7 @@ export function fluirMetricas(
 }
 
 // ---- Adesivo (transparente) ------------------------------------------
-// Largura fixa 1080; a altura é o que o conteúdo pedir (+ margem pra sombra).
+// Largura fixa 1080; a altura é o que o conteúdo pedir (+ margem para sombra).
 // Coluna alinhada à esquerda, estilo overlay de app de corrida: logo em cima,
 // rótulo pequeno, número grande, linha(s) de métricas, nome embaixo.
 export const ADESIVO_MARGEM = 48;
@@ -334,7 +334,7 @@ export function layoutStory(itens: ItemCompartilhar[], selos: string[], medir: M
   }
   const inicioConteudo = y;
 
-  // mede o conteúdo numa passada "virtual" pra centralizar o que sobra
+  // mede o conteúdo numa passada "virtual" para centralizar o que sobra
   const heroi = itens.find((i) => i.heroi);
   const nome = itens.find((i) => i.id === "nome");
   const treino = itens.find((i) => i.id === "treino");
@@ -590,7 +590,7 @@ export function desenharLayout(ctx: Ctx, layout: Layout, modo: FormatoImagem, f:
   semSombra(ctx);
 }
 
-// Tudo junto: itens ligados → layout → desenho. Devolve o layout (pra quem
+// Tudo junto: itens ligados → layout → desenho. Devolve o layout (para quem
 // precisar do tamanho).
 export function desenharCompartilhar(
   ctx: Ctx,

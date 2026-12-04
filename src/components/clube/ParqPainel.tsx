@@ -37,7 +37,7 @@ function Card({ p }: { p: ParqResposta }) {
               )}
               <span className="ml-2 text-xs text-gray-600 group-open:hidden">ver respostas ›</span>
             </p>
-            {/* Protocolo é o que a recepção cita no cadastro e usa pra anexar
+            {/* Protocolo é o que a recepção cita no cadastro e usa para anexar
                 o comprovante na Pacto. Registro sem assinatura é de antes da
                 migração 10 — vale como resposta, não como documento. */}
             {p.protocolo ? (

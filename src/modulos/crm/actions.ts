@@ -34,7 +34,7 @@ export async function salvarPrazosCrmAction(valores: string[]): Promise<{ erro?:
 
 export type LeadReagendado = { interesse: string; status: string; observacao: string; mexido_em: string };
 
-// Data nova no interesse (no formato do site), volta pra Confirmado,
+// Data nova no interesse (no formato do site), volta para Confirmado,
 // histórico no fim da observação, tentativa +1.
 export async function reagendarLeadAction(id: string, modalidade: string, data: string, hora: string | null): Promise<{ erro?: string; lead?: LeadReagendado }> {
   const user = await usuarioAtual();

@@ -18,7 +18,7 @@ export function DesafioForm({ hoje }: { hoje: string }) {
   return (
     <div className="flex flex-col gap-3">
       <input className="field" placeholder="Nome do desafio (ex: 21 dias de constância)" value={v.nome} onChange={set("nome")} />
-      <textarea className="field" rows={2} placeholder="Descrição curta pras alunas (opcional)" value={v.descricao} onChange={set("descricao")} />
+      <textarea className="field" rows={2} placeholder="Descrição curta para as alunas (opcional)" value={v.descricao} onChange={set("descricao")} />
       <div className="grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1"><span className={rot}>Começa</span><input type="date" className="field" value={v.inicio} onChange={set("inicio")} /></label>
         <label className="flex flex-col gap-1"><span className={rot}>Termina</span><input type="date" className="field" value={v.fim} onChange={set("fim")} /></label>

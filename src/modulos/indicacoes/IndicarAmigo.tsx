@@ -1,7 +1,7 @@
 "use client";
 
 // MÓDULO COMPARTILHADO (academia-modulos/indicacoes) — não editar no site.
-// Fluxo do "Indique um amigo e ganhe": 1) amigos (nome, WhatsApp, fale sobre
+// Fluxo do "Indique uma amiga e ganhe": 1) amigos (nome, WhatsApp, fale sobre
 // ele), 3 por vez; 2) avisar cada um pelo WhatsApp (mensagem pronta, sai do
 // WhatsApp do próprio aluno) — o presente só libera depois disso; 3) presente.
 
@@ -52,7 +52,7 @@ export function IndicarAmigo({ botao, marca, meuNome, lista, presente, comoRetir
       {pendentes.length > 0 && (
         <section className="rounded-2xl border border-brand/50 bg-brand/5 p-4" data-avisar>
           <p className="text-xs font-semibold uppercase tracking-widest text-brand">Falta um passo</p>
-          <h2 className="mt-1 text-lg font-bold text-white">Avise {pendentes.length === 1 ? "seu amigo" : "seus amigos"} no WhatsApp</h2>
+          <h2 className="mt-1 text-lg font-bold text-white">Avise {pendentes.length === 1 ? "sua amiga" : "suas amigas"} no WhatsApp</h2>
           <p className="mt-1 text-sm text-neutral-400">A mensagem já está pronta e sai do seu WhatsApp. Assim ele já sabe que a gente vai chamar. O presente libera depois do aviso.</p>
           <ul className="mt-3 flex flex-col gap-2">
             {pendentes.map((i) => (
@@ -87,18 +87,18 @@ export function IndicarAmigo({ botao, marca, meuNome, lista, presente, comoRetir
           <h2 className="display mt-1 text-2xl text-white">{presente}</h2>
           {aRetirarAgora > 1 && <p className="mt-1 text-sm font-semibold text-white">{aRetirarAgora} para retirar</p>}
           <p className="mt-2 text-sm text-neutral-300">{comoRetirar}</p>
-          <p className="mt-3 text-xs text-neutral-500">Indicação de {meuNome}. Valeu por trazer gente boa pra treinar com a gente.</p>
+          <p className="mt-3 text-xs text-neutral-500">Indicação de {meuNome}. Valeu por trazer gente boa para treinar com a gente.</p>
         </section>
       )}
       {pendentes.length === 0 && esgotouPraMim && aRetirarAgora === 0 && (
         <p className="rounded-xl border border-mod-linha bg-mod-painel px-4 py-3 text-sm text-neutral-400" data-esgotado>
-          Os brindes acabaram antes da sua indicação. Valeu demais por trazer seu amigo: a indicação continua valendo pra ele.
+          Os brindes acabaram antes da sua indicação. Valeu demais por trazer sua amiga: a indicação continua valendo para ela.
         </p>
       )}
       {pendentes.length === 0 && lista.length > 0 && aRetirarAgora === 0 && !esgotouPraMim && (
         <p className="rounded-xl border border-mod-linha bg-mod-painel px-4 py-3 text-sm text-neutral-400">
           {conta.entregues > 0 && ganhosAgora <= conta.entregues ? `Você já retirou ${conta.entregues === 1 ? "seu presente" : `${conta.entregues} presentes`}. ` : ""}
-          {aCada > 1 || conta.entregues > 0 ? `Falta${faltam === 1 ? "" : "m"} ${faltam} amigo${faltam === 1 ? "" : "s"} pro próximo presente.` : "Indica mais um amigo pra ganhar de novo."}
+          {aCada > 1 || conta.entregues > 0 ? `Falta${faltam === 1 ? "" : "m"} ${faltam} amiga${faltam === 1 ? "" : "s"} para o próximo presente.` : "Indica mais uma amiga para ganhar de novo."}
         </p>
       )}
 
@@ -111,7 +111,7 @@ export function IndicarAmigo({ botao, marca, meuNome, lista, presente, comoRetir
           <div className="mt-3 flex flex-col gap-4">
             {amigos.map((a, i) => (
               <div key={i} className="rounded-2xl border border-mod-linha bg-mod-painel p-4">
-                <p className="text-xs font-semibold uppercase tracking-widest text-neutral-500">Amigo {i + 1}</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-neutral-500">Amiga {i + 1}</p>
                 <label className="mt-2 block text-sm text-neutral-400">
                   Nome
                   <input value={a.nome} onChange={(e) => mudar(i, "nome", e.target.value)} className={campo} autoComplete="off" maxLength={80} />
@@ -121,7 +121,7 @@ export function IndicarAmigo({ botao, marca, meuNome, lista, presente, comoRetir
                   <input value={a.telefone} onChange={(e) => mudar(i, "telefone", mascaraTel(e.target.value))} inputMode="tel" placeholder="(62) 99999-9999" className={campo} autoComplete="off" />
                 </label>
                 <label className="mt-3 block text-sm text-neutral-400">
-                  Fale sobre esse amigo
+                  Fale sobre essa amiga
                   <textarea
                     value={a.sobre}
                     onChange={(e) => mudar(i, "sobre", e.target.value)}
@@ -136,7 +136,7 @@ export function IndicarAmigo({ botao, marca, meuNome, lista, presente, comoRetir
           </div>
           {amigos.length < MAX_POR_ENVIO && (
             <button type="button" onClick={() => setAmigos((a) => [...a, ...Array.from({ length: POR_VEZ }, vazio)].slice(0, MAX_POR_ENVIO))} className="mt-3 flex min-h-11 w-full items-center justify-center text-sm font-semibold text-brand">
-              + Adicionar mais {POR_VEZ} amigos
+              + Adicionar mais {POR_VEZ} amigas
             </button>
           )}
           {erro && <p className="mt-3 text-sm text-red-400">{erro}</p>}
@@ -153,9 +153,9 @@ export function IndicarAmigo({ botao, marca, meuNome, lista, presente, comoRetir
                 const naoValem = novas.filter((n) => !n.valida).length;
                 setAviso(
                   [
-                    novas.length ? `${novas.length === 1 ? "Amigo indicado" : `${novas.length} amigos indicados`}. Agora é só avisar no WhatsApp.` : "",
-                    naoValem ? `${naoValem === 1 ? "Um deles já estava" : `${naoValem} deles já estavam`} com a gente, então não ${naoValem === 1 ? "conta" : "contam"} pro presente.` : "",
-                    r.repetidos ? `${r.repetidos === 1 ? "Um amigo você já tinha" : `${r.repetidos} amigos você já tinha`} indicado antes.` : "",
+                    novas.length ? `${novas.length === 1 ? "Amiga indicada" : `${novas.length} amigas indicadas`}. Agora é só avisar no WhatsApp.` : "",
+                    naoValem ? `${naoValem === 1 ? "Um deles já estava" : `${naoValem} deles já estavam`} com a gente, então não ${naoValem === 1 ? "conta" : "contam"} para o presente.` : "",
+                    r.repetidos ? `${r.repetidos === 1 ? "Uma amiga você já tinha" : `${r.repetidos} amigas você já tinha`} indicado antes.` : "",
                   ]
                     .filter(Boolean)
                     .join(" "),
@@ -170,7 +170,7 @@ export function IndicarAmigo({ botao, marca, meuNome, lista, presente, comoRetir
           >
             {enviando ? "Enviando..." : "Indicar"}
           </button>
-          <p className="mt-2 text-center text-xs text-neutral-500">Ao indicar, você confirma que seu amigo topa receber uma mensagem {marca.de}.</p>
+          <p className="mt-2 text-center text-xs text-neutral-500">Ao indicar, você confirma que sua amiga topa receber uma mensagem {marca.de}.</p>
         </section>
       ) : (
         <button type="button" onClick={() => setFormAberto(true)} className="flex min-h-12 w-full items-center justify-center rounded-full border border-mod-linha text-sm font-semibold text-white hover:border-brand" data-indicar-mais>

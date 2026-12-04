@@ -74,7 +74,7 @@ describe("destaque", () => {
     const k = itensComDestaque(itens(), "kcal");
     assert.deepEqual(k.filter((i) => i.heroi).map((i) => i.id), ["kcal"]);
   });
-  it("destaque desligado ou inexistente volta pro automático", () => {
+  it("destaque desligado ou inexistente volta para o automático", () => {
     assert.equal(itensComDestaque(itens(), "pace").find((i) => i.heroi)?.id, "tempo");
   });
 });

@@ -8,7 +8,7 @@ export type LeadCrm = {
   telefone: string;
   email?: string | null;
   interesse?: string | null;
-  // texto do interesse pra MOSTRAR (o site pode reescrever "Hoje 10/08" →
+  // texto do interesse para MOSTRAR (o site pode reescrever "Hoje 10/08" →
   // "Qui 10/08"); vazio = mostra o interesse
   interesse_exibir?: string | null;
   origem?: string | null;
@@ -34,11 +34,11 @@ export type FichaCrm = { cpf: string; dataNascimento: string; email: string; cep
 // {primeiro} = primeiro nome, {interesse} = aula marcada (ou "sem preferência").
 export type TextosCrm = {
   lead: string;
-  // primeira linha da mensagem pro coach ("Aula experimental confirmada:")
+  // primeira linha da mensagem para o coach ("Aula experimental confirmada:")
   coach: string;
 };
 
-// O que a ponte de cada site entrega pras ações do CRM. Cada site mantém as
+// O que a ponte de cada site entrega para as ações do CRM. Cada site mantém as
 // próprias regras e efeitos (ex.: Matriculou → aluno).
 export type AcoesCrmSite = {
   mover: (id: string, status: string, observacao?: string) => Promise<{ erro?: string } | void>;

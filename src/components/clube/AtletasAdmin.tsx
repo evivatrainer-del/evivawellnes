@@ -6,7 +6,7 @@ import type { Atleta } from "@/lib/db";
 
 // Destravar atleta que esqueceu a senha. O Clube não tem recuperação por
 // email (exigiria serviço de envio), então o caminho é esse: o admin gera uma
-// senha temporária, passa pro atleta, e o atleta troca no perfil dele.
+// senha temporária, passa para o atleta, e o atleta troca no perfil dele.
 // A senha aparece UMA vez na tela — não fica salva em lugar nenhum legível.
 export function AtletasAdmin({ atletas }: { atletas: Atleta[] }) {
   const [busca, setBusca] = useState("");
@@ -20,7 +20,7 @@ export function AtletasAdmin({ atletas }: { atletas: Atleta[] }) {
   );
 
   async function resetar(a: Atleta) {
-    if (!window.confirm(`Gerar senha nova pra ${a.nome}? A senha atual dela para de funcionar na hora.`)) return;
+    if (!window.confirm(`Gerar senha nova para ${a.nome}? A senha atual dela para de funcionar na hora.`)) return;
     setCarregando(a.id);
     setErro("");
     setGerada(null);
@@ -41,7 +41,7 @@ export function AtletasAdmin({ atletas }: { atletas: Atleta[] }) {
     <div>
       <div>
         <p className="text-sm text-gray-500">
-          Aluna esqueceu a senha? Gere uma temporária aqui e mande pra ela — ela
+          Aluna esqueceu a senha? Gere uma temporária aqui e mande para ela — ela
           troca por uma dele depois, em Perfil. A senha aparece uma vez só nesta tela.
         </p>
 

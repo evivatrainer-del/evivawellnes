@@ -34,7 +34,7 @@ export default async function TreinosPage() {
   const proximos = treinos.filter((t) => t.data > hoje).sort((a, b) => a.data.localeCompare(b.data));
   const anteriores = treinos.filter((t) => t.data < hoje);
   const secoes: [string, Treino[], string][] = [
-    ["Hoje", deHoje, "Nada pra hoje. Aproveite pra cuidar da mobilidade ou de uma caminhada."],
+    ["Hoje", deHoje, "Nada para hoje. Aproveite para cuidar da mobilidade ou de uma caminhada."],
     ["Próximos", proximos, "Os próximos treinos aparecem aqui assim que a Lu e a Karla mandarem."],
     ["Anteriores", anteriores, "Seu histórico de treinos vai aparecer aqui."],
   ];
@@ -44,7 +44,7 @@ export default async function TreinosPage() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="display text-4xl text-white">Meus treinos</h1>
-          <p className="mt-1 mb-5 text-sm text-neutral-400">Montados pra você, a partir da sua anamnese.</p>
+          <p className="mt-1 mb-5 text-sm text-neutral-400">Montados para você, a partir da sua anamnese.</p>
         </div>
         <Link href="/clube/app/registrar" className="btn-brand shrink-0 !px-3 !py-2 !text-xs">+ Registrar</Link>
       </div>
@@ -94,7 +94,7 @@ export default async function TreinosPage() {
         )}
       </section>
 
-      <Link href="/clube/app/treinar/aula" className="btn-ghost w-full">Treino da comunidade (pra todas)</Link>
+      <Link href="/clube/app/treinar/aula" className="btn-ghost w-full">Treino da comunidade (para todas)</Link>
     </div>
   );
 }

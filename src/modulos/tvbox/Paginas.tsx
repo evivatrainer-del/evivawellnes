@@ -1,5 +1,5 @@
 // MÓDULO COMPARTILHADO (academia-modulos/tvbox) — não editar no site.
-// Páginas da TV Box. Cada site só aponta a rota pra cá:
+// Páginas da TV Box. Cada site só aponta a rota para cá:
 //   src/app/tvbox/page.tsx           → PaginaTv
 //   src/app/tvbox/controle/page.tsx  → PaginaControle
 // Marca, cor, logo, domínio e grade vêm da ponte.
@@ -87,7 +87,7 @@ export async function PaginaControle({ searchParams }: { searchParams: Promise<{
         </Link>
         {" · "}
         <Link href="/clube/app" className="hover:text-neutral-400">
-          ir pro Clube
+          ir para o Clube
         </Link>
       </p>
     </main>

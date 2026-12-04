@@ -55,7 +55,7 @@ export function FormularioParq({
   };
 
   const confirmarDados = () => {
-    if (nome.trim().length < 2) { setErro("Conta pra gente o seu nome."); return; }
+    if (nome.trim().length < 2) { setErro("Conta para gente o seu nome."); return; }
     if (soDigitos(telefone).length < 10) { setErro("Coloca o WhatsApp com DDD."); return; }
     setErro("");
     setEtapa("perguntas");
@@ -275,7 +275,7 @@ export function FormularioParq({
 
           {erro && <p className="mt-2 text-sm text-red-400">{erro}</p>}
           <button onClick={confirmarIdentidade} className="btn-brand mt-5 w-full">
-            Ir pra assinatura -&gt;
+            Ir para assinatura -&gt;
           </button>
         </motion.div>
       ) : etapa === "assinatura" ? (
@@ -328,8 +328,8 @@ export function FormularioParq({
               sensível pela LGPD, então o aviso fica aqui e não só no rodapé. */}
           <p className="mt-2 text-center text-[11px] leading-relaxed text-gray-600">
             Assinatura eletrônica na forma da Lei 14.063/2020. Suas respostas de
-            saúde são usadas só pra avaliar sua prontidão pra treino e ficam
-            visíveis apenas pra equipe técnica —{" "}
+            saúde são usadas só para avaliar sua prontidão para treino e ficam
+            visíveis apenas para equipe técnica —{" "}
             <Link href="/privacidade" target="_blank" className="underline hover:text-gray-400">
               como tratamos seus dados
             </Link>
@@ -366,7 +366,7 @@ export function FormularioParq({
           ) : (
             <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-300">
               Suas respostas ficaram registradas, mas a assinatura não pôde ser
-              arquivada agora. A equipe EVIVA vai te chamar pra confirmar.
+              arquivada agora. A equipe EVIVA vai te chamar para confirmar.
             </p>
           )}
 
@@ -378,7 +378,7 @@ export function FormularioParq({
           ) : (
             <p className="mt-3 text-sm text-indigo-200/65">
               Tudo certo com o seu PARQ. Agora é com a gente: a Lu e a Karla
-              usam essas respostas pra montar o seu treino.
+              usam essas respostas para montar o seu treino.
             </p>
           )}
 

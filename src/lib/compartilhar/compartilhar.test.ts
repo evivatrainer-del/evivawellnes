@@ -245,7 +245,7 @@ describe("layoutStory", () => {
     assert.ok(l.blocos.some((b) => b.tipo === "texto" && b.texto === "@evivawellness"));
   });
 
-  it("com pouco conteúdo o herói fica mais pro meio do que colado no logo", () => {
+  it("com pouco conteúdo o herói fica mais para o meio do que colado no logo", () => {
     const itens = itensDisponiveis(hyrox);
     const l = layoutStory(itensLigados(itens, new Set(["tempo"])), [], medir, FONTES_PADRAO, logo);
     const heroi = l.blocos.find((b) => b.tipo === "heroi")!;

@@ -93,7 +93,7 @@ export function useEstadoTv(url: string, anon: string, tela: string) {
 
   const agora = useCallback(() => Date.now() + offset.current, []);
   // o controle aplica a resposta da rota na hora (sem esperar o Realtime) e
-  // usa a hora do servidor que veio junto pra acertar o relógio
+  // usa a hora do servidor que veio junto para acertar o relógio
   const aplicar = useCallback((e: EstadoTv, agoraServidor?: number) => {
     setEstado(e);
     setMigracao(true);

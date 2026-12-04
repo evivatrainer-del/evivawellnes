@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
-// Botão no cabeçalho do admin que abre um painel por cima da tela. Serve pro
+// Botão no cabeçalho do admin que abre um painel por cima da tela. Serve para o
 // que é ajuste pontual (coaches, senha de atleta): fica à mão, mas não ocupa
 // espaço permanente na tela — o kanban é que tem que respirar.
 export function PainelAdmin({

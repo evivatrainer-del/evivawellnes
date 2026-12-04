@@ -23,8 +23,8 @@ export default async function ParqPage({
       </Link>
       <h1 className="display text-3xl text-white">Sua ficha de saúde (PARQ)</h1>
       <p className="mt-2 mb-8 text-neutral-400">
-        7 perguntas rápidas de prontidão pra treino, e no fim sua assinatura —
-        é rapidinho e é importante pra sua segurança.
+        7 perguntas rápidas de prontidão para treino, e no fim sua assinatura —
+        é rapidinho e é importante para sua segurança.
       </p>
       <FormularioParq
         matricula={matricula}

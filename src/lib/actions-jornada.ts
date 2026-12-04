@@ -20,7 +20,7 @@ const ehEquipe = (u: User | null) => !!u && (ADMIN_EMAILS.includes(u.email) || (
 // se nenhuma pergunta obrigatória visível ficou sem resposta.
 export async function salvarAnamnese(respostas: Respostas, concluir: boolean): Promise<{ erro?: string; ok?: boolean }> {
   const user = await usuarioAtual();
-  if (!user) return { erro: "Entre de novo pra salvar." };
+  if (!user) return { erro: "Entre de novo para salvar." };
 
   // só guarda o que é pergunta conhecida (nada de campo arbitrário no banco)
   const ids = new Set(TODAS.map((p) => p.id));
@@ -111,7 +111,7 @@ export async function criarTreino(t: NovoTreino): Promise<{ erro?: string; ok?: 
   if (!ehEquipe(user)) return { erro: "Sem permissão." };
   if (!t.alunas.length) return { erro: "Escolha pelo menos uma aluna." };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(t.data)) return { erro: "Escolha a data do treino." };
-  if (t.titulo.trim().length < 2) return { erro: "Dê um título pro treino." };
+  if (t.titulo.trim().length < 2) return { erro: "Dê um título para o treino." };
   const videos = [...new Set(t.videos.filter((v) => /^[A-Za-z0-9_-]{11}$/.test(v)))].slice(0, 12);
   const linhas = t.alunas.slice(0, 200).map((user_id) => ({
     user_id,
@@ -191,7 +191,7 @@ export async function salvarDesafio(d: {
 }): Promise<{ erro?: string; ok?: boolean }> {
   const user = await usuarioAtual();
   if (!user || !ADMIN_EMAILS.includes(user.email)) return { erro: "Só admins criam desafio." };
-  if (d.nome.trim().length < 3) return { erro: "Dê um nome pro desafio." };
+  if (d.nome.trim().length < 3) return { erro: "Dê um nome para o desafio." };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.inicio) || !/^\d{4}-\d{2}-\d{2}$/.test(d.fim) || d.fim < d.inicio) return { erro: "Confira as datas de início e fim." };
   const regra = ["meta", "ranking", "sem_premio"].includes(d.regra) ? d.regra : "meta";
   const meta = Number(d.meta_dias);

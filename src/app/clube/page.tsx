@@ -14,9 +14,9 @@ const PASSOS = [
       "Ao entrar, você responde sobre você, sua fase da vida, sua saúde, seu corpo e seus objetivos. É assim que a Lu e a Karla sabem de onde você parte.",
   },
   {
-    titulo: "Treinos feitos pra você",
+    titulo: "Treinos feitos para você",
     texto:
-      "Seus treinos chegam no app no dia certo, com as aulas em vídeo. Corrida pra quem quer correr, força pra quem quer força. Terminou, marca como feito.",
+      "Seus treinos chegam no app no dia certo, com as aulas em vídeo. Corrida para quem quer correr, força para quem quer força. Terminou, marca como feito.",
   },
   {
     titulo: "Cultive a sua árvore",

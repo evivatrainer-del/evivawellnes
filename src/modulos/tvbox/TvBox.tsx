@@ -130,7 +130,7 @@ export function TvBox({ url, anon, tela, aulaHoje, dataHoje, letreiro, eventos, 
   }, [pref, liberado]);
   useSonsTv(l, pref === "1" && liberado && somLiberado(), `${v.parte}|${estado?.corrida?.inicio_em ?? ""}|${estado?.livre ? 1 : 0}`);
 
-  // virou o dia: recarrega pra pegar a aula nova (só com rede)
+  // virou o dia: recarrega para pegar a aula nova (só com rede)
   useEffect(() => {
     const id = setInterval(() => {
       if (hojeBrt(agora()) !== dataHoje && navigator.onLine) window.location.reload();

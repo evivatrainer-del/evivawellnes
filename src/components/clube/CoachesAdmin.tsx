@@ -17,7 +17,7 @@ export function CoachesAdmin({ coaches }: { coaches: Coach[] }) {
       <div>
         <p className="text-sm text-gray-500">
           Cadastra o WhatsApp de cada coach: em cada lead aparece um botão
-          que abre a mensagem pronta com os dados da aluna pra coach dela.
+          que abre a mensagem pronta com os dados da aluna para coach dela.
         </p>
         <form action={action} className="mt-3 flex flex-col gap-2 sm:flex-row">
           <input name="nome" placeholder="Nome do coach" className="field" required />

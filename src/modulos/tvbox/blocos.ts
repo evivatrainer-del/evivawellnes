@@ -9,12 +9,12 @@
 // terminou é classificado por feitos + extra.
 //
 // Ordem livre (migração 23, race_provas.ordem_livre também nos formatos de
-// bloco): box cheio, cada atleta vai pra estação que estiver livre. O round r
+// bloco): box cheio, cada atleta vai para estação que estiver livre. O round r
 // continua sendo as conclusões seq ((r-1)·N, r·N], mas cada conclusão diz QUAL
 // bloco fechou (race_progresso.bloco, índice 0-based) e o round só fecha quando
 // os N blocos apareceram, em qualquer ordem. Onde o atleta está agora vem de
 // race_atletas.bloco_atual ("ir"); sem ele, está "escolhendo". O placar é o
-// mesmo (blocos completos); o extra vale pro bloco_atual.
+// mesmo (blocos completos); o extra vale para o bloco_atual.
 
 export type Formato = "hyrox" | "fortime" | "amrap";
 
@@ -43,7 +43,7 @@ export type SituacaoBlocos = {
   rounds: number; // AMRAP: rounds completos
   noRound: number; // blocos completos no round atual
   // índice 0-based do bloco em andamento (null se finalizado). Ordem livre:
-  // a estação pra onde o atleta foi (bloco_atual), ou null = escolhendo.
+  // a estação para onde o atleta foi (bloco_atual), ou null = escolhendo.
   blocoAtual: number | null;
   extra: number | null; // metros/reps no bloco incompleto
   total: number | null; // For Time finalizado: ms; AMRAP: = time cap
@@ -211,7 +211,7 @@ export function blocoAtualLocal(
   return r ?? null;
 }
 
-// Fração do bloco incompleto (pra desempate entre quem parou no mesmo bloco).
+// Fração do bloco incompleto (para desempate entre quem parou no mesmo bloco).
 function fracao(s: SituacaoBlocos, blocos: Bloco[]): number {
   if (s.blocoAtual == null || s.extra == null) return 0;
   const b = blocos[s.blocoAtual];
@@ -301,7 +301,7 @@ export const MODELOS: Modelo[] = [
 ];
 
 // Treino livre: um bloco por linha. Reconhece "200m Run", "40 Wall Balls",
-// "60m Burpees", "1 mile Run" pra saber a unidade e a quantidade do extra.
+// "60m Burpees", "1 mile Run" para saber a unidade e a quantidade do extra.
 export function blocosDeTexto(texto: string): Bloco[] {
   return texto
     .split("\n")
