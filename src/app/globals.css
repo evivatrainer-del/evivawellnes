@@ -343,3 +343,21 @@ iframe[title="Powered by Netlify"] {
   from { transform: translateY(16px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
+
+/* Campo de data no iPhone: o Safari dá uma largura mínima própria ao
+   input[type=date] e ele invade a coluna do lado num grid de 2 colunas
+   (Dia × Duração no registro de treino). Respeita a coluna sempre. */
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  display: block;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+.grid > label,
+.grid > div {
+  min-width: 0;
+}

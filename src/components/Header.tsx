@@ -37,15 +37,17 @@ export function Header() {
           </nav>
 
           <ul className="flex flex-1 items-center justify-end gap-3">
-            <li className="hidden sm:block">
+            {/* No celular o canto direito é "Entrar" (quem já é do Clube vai direto
+                para o login); o "Quero fazer parte" fica no hero e no rodapé. */}
+            <li>
               <Link
                 href="/clube/entrar"
-                className="btn-sm relative border border-gray-700/60 bg-linear-to-b from-gray-800 to-gray-800/60 py-[5px] text-gray-300 transition hover:border-gray-600"
+                className="btn-sm relative border border-gray-700/60 bg-linear-to-b from-gray-800 to-gray-800/60 py-[5px] font-semibold text-gray-100 transition hover:border-gray-600 sm:font-normal sm:text-gray-300"
               >
                 Entrar
               </Link>
             </li>
-            <li>
+            <li className="hidden sm:block">
               <QueroComecar
                 origem="header"
                 className="btn-sm bg-linear-to-t from-indigo-600 to-indigo-500 py-[5px] font-semibold text-white shadow-[inset_0px_1px_0px_0px_--theme(--color-white/.16)]"
