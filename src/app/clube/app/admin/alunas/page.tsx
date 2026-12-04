@@ -5,6 +5,7 @@ import { listarAtletas } from "@/lib/db";
 import { anamnesesPorAluna, hojeBrt, somarDias, ultimoHabitoPorAluna } from "@/lib/jornada";
 import { FASES, NIVEIS } from "@/lib/anamnese";
 import { ehEquipe } from "@/lib/equipe";
+import { ADMIN_EMAILS } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,9 @@ export default async function AlunasPage() {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
   if (!ehEquipe(user)) redirect("/clube/app");
-  const [alunas, anam, ultimo] = await Promise.all([listarAtletas(), anamnesesPorAluna(), ultimoHabitoPorAluna()]);
+  const [todas, anam, ultimo] = await Promise.all([listarAtletas(), anamnesesPorAluna(), ultimoHabitoPorAluna()]);
+  // a equipe (admins) não é aluna
+  const alunas = todas.filter((a) => !ADMIN_EMAILS.includes(a.email));
   const hoje = hojeBrt();
   const sumida = (d?: string) => !d || d < somarDias(hoje, -3);
 

@@ -1,5 +1,5 @@
-// Postar a semana (módulo academia-modulos/tvbox): coach cola o texto da semana.
-import { PaginaSemana } from "@/modulos/tvbox/PaginaSemana";
+// Treino da comunidade (pra todas): cópia EVIVA da página do módulo tvbox.
+import { PaginaSemana } from "@/components/eviva/PaginaSemana";
 
 export const dynamic = "force-dynamic";
 export default PaginaSemana;

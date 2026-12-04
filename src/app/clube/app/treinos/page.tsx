@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/auth";
-import { hojeBrt, treinosDaAluna, type Treino } from "@/lib/jornada";
+import { hojeBrt, registrosDaAluna, treinosDaAluna, type Treino } from "@/lib/jornada";
+import { fmtDuracao, fmtKm, rotuloRegistro } from "@/lib/registro";
 import { planoDaAluna } from "@/lib/planos";
 import { dataCurta, rotuloModalidade } from "@/lib/treinos-ui";
 
@@ -28,7 +29,7 @@ export default async function TreinosPage() {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
   const hoje = hojeBrt();
-  const [treinos, plano] = await Promise.all([treinosDaAluna(user.id, 80), planoDaAluna(user.id)]);
+  const [treinos, plano, registros] = await Promise.all([treinosDaAluna(user.id, 80), planoDaAluna(user.id), registrosDaAluna(user.id, 20)]);
   const deHoje = treinos.filter((t) => t.data === hoje);
   const proximos = treinos.filter((t) => t.data > hoje).sort((a, b) => a.data.localeCompare(b.data));
   const anteriores = treinos.filter((t) => t.data < hoje);
@@ -40,8 +41,13 @@ export default async function TreinosPage() {
 
   return (
     <div>
-      <h1 className="display text-4xl text-white">Meus treinos</h1>
-      <p className="mt-1 mb-5 text-sm text-neutral-400">Montados pra você, a partir da sua anamnese.</p>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h1 className="display text-4xl text-white">Meus treinos</h1>
+          <p className="mt-1 mb-5 text-sm text-neutral-400">Montados pra você, a partir da sua anamnese.</p>
+        </div>
+        <Link href="/clube/app/registrar" className="btn-brand shrink-0 !px-3 !py-2 !text-xs">+ Registrar</Link>
+      </div>
 
       <Link href="/clube/app/plano" className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-indigo-400/50 bg-indigo-500/10 px-4 py-3">
         <span>
@@ -61,6 +67,32 @@ export default async function TreinosPage() {
           )}
         </section>
       ))}
+
+      <section className="mb-6">
+        <h2 className="display mb-2 text-2xl text-white">Meus registros</h2>
+        {registros.length === 0 ? (
+          <p className="rounded-xl border border-line px-4 py-3 text-sm text-neutral-500">
+            Cada treino concluído ou registrado aparece aqui, com tempo, distância, calorias e FC. Treinou por conta?{" "}
+            <Link href="/clube/app/registrar" className="text-indigo-300 underline">Registre</Link>.
+          </p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {registros.map((r) => (
+              <li key={r.id}>
+                <Link href={`/clube/app/registrar/${r.id}`} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-panel px-4 py-3">
+                  <span className="min-w-0">
+                    <span className="block text-[11px] uppercase tracking-widest text-neutral-500">{dataCurta(r.data)} · {rotuloRegistro(r.tipo)}</span>
+                    <span className="block truncate font-semibold text-gray-100">{r.titulo || rotuloRegistro(r.tipo)}</span>
+                  </span>
+                  <span className="shrink-0 text-right text-xs text-indigo-200 tabular-nums">
+                    {[r.distancia_m ? fmtKm(r.distancia_m) : null, r.duracao_s ? fmtDuracao(r.duracao_s) : null, r.kcal ? `${r.kcal} kcal` : null].filter(Boolean).slice(0, 2).join(" · ")}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <Link href="/clube/app/treinar/aula" className="btn-ghost w-full">Treino da comunidade (pra todas)</Link>
     </div>

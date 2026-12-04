@@ -111,3 +111,24 @@ export async function treinoPorId(id: string): Promise<Treino | null> {
   if (error) return null;
   return (data as Treino | null) ?? null;
 }
+
+// --------------------------------------------------------------- registros --
+import type { Registro } from "./registro";
+const COLUNAS_REGISTRO = "id, user_id, treino_id, tipo, data, titulo, duracao_s, distancia_m, kcal, fc_media, fc_max, obs, esforco, criado_em";
+
+export async function registrosDaAluna(userId: string, limite = 30): Promise<(Registro & { esforco: number | null })[]> {
+  const { data, error } = await supa().from("atividades").select(COLUNAS_REGISTRO).eq("user_id", userId).order("data", { ascending: false }).order("criado_em", { ascending: false }).limit(limite);
+  if (error) return [];
+  return (data ?? []) as (Registro & { esforco: number | null })[];
+}
+
+export async function registroPorId(id: string): Promise<(Registro & { esforco: number | null }) | null> {
+  const { data, error } = await supa().from("atividades").select(COLUNAS_REGISTRO).eq("id", id).maybeSingle();
+  if (error) return null;
+  return (data as (Registro & { esforco: number | null }) | null) ?? null;
+}
+
+export async function registroDoTreino(treinoId: string): Promise<{ id: string } | null> {
+  const { data } = await supa().from("atividades").select("id").eq("treino_id", treinoId).order("criado_em", { ascending: false }).limit(1).maybeSingle();
+  return (data as { id: string } | null) ?? null;
+}

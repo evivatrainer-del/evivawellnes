@@ -3,15 +3,17 @@ import { usuarioAtual } from "@/lib/auth";
 import { habitosNoPeriodo, hojeBrt, janelaDoJardim } from "@/lib/jornada";
 import { jardimCompleto, montarJardim } from "@/lib/jardim";
 import { Jardim } from "@/components/clube/Jardim";
+import { CardDesafio } from "@/components/clube/CardDesafio";
+import { desafioAtual } from "@/lib/desafios";
 
 export const dynamic = "force-dynamic";
 
 const REGRAS = [
-  ["Semente", "Cada hábito marcado no dia planta uma semente no canteiro daquele dia."],
-  ["Broto e folhas", "Com 2 hábitos o canteiro brota; com 3 ou 4, ganha folhas."],
-  ["Flor", "5 hábitos ou mais e o dia vira flor. Se você treinou, a flor é rosé."],
-  ["Árvore", "Cuidou do jardim em 5 dias ou mais da semana? Nasce uma árvore no bosque."],
-  ["Borboleta", "7 dias seguidos cuidando do jardim trazem uma borboleta."],
+  ["Folhas", "Cada hábito que você marca no dia faz brotar folhas novas. Quanto mais constância, mais cheia fica a copa."],
+  ["Crescimento", "A árvore cresce com a jornada inteira: de semente a muda, de árvore jovem a árvore florida."],
+  ["Flores", "Cada dia em que você treina abre uma flor rosé."],
+  ["Borboletas", "Cuidou da árvore em 5 dias ou mais da semana? Chega uma borboleta."],
+  ["Constância", "Um dia perfeito vale menos que uma semana inteira de pequenos cuidados."],
 ];
 
 export default async function JardimPage() {
@@ -26,12 +28,15 @@ export default async function JardimPage() {
   return (
     <div>
       <p className="text-xs font-semibold uppercase tracking-widest text-indigo-300">{janela.nome}</p>
-      <h1 className="display mt-1 text-4xl text-white">Meu jardim</h1>
+      <h1 className="display mt-1 text-4xl text-white">Minha árvore</h1>
       <p className="mt-1 mb-5 text-sm text-neutral-400">
-        Constância acima da perfeição: o jardim cresce com o que você faz todo dia, não com o dia perfeito.
+        Constância acima da perfeição: ela cresce com o que você faz todo dia, não com o dia perfeito.
       </p>
-      <Jardim atual={atual} completo={completo} />
-      <h2 className="display mt-8 mb-3 text-2xl text-white">Como o jardim cresce</h2>
+      <Jardim atual={atual} completo={completo} hoje={hoje} />
+      <div className="mt-5">
+        <CardDesafio desafio={await desafioAtual()} userId={user.id} hoje={hoje} />
+      </div>
+      <h2 className="display mt-8 mb-3 text-2xl text-white">Como a árvore cresce</h2>
       <ul className="flex flex-col gap-2">
         {REGRAS.map(([t, d]) => (
           <li key={t} className="rounded-xl border border-line bg-panel px-4 py-3">

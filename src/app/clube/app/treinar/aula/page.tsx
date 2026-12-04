@@ -1,5 +1,5 @@
-// Treino do dia completo pro aluno (módulo academia-modulos/tvbox).
-import { PaginaAula } from "@/modulos/tvbox/PaginaAula";
+// Treino do dia da comunidade pra aluna: cópia EVIVA da página do módulo tvbox.
+import { PaginaAula } from "@/components/eviva/PaginaAula";
 
 export const dynamic = "force-dynamic";
 export default PaginaAula;

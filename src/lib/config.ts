@@ -39,6 +39,8 @@ export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? "";
 // Emails com acesso ao Admin do Clube (leads, alunas, treinos, blog).
 export const ADMIN_EMAILS = [
   "evivatrainer@gmail.com",
+  "lu.tulasi@gmail.com", // Luciane Araujo
+  "karla.maf.representante@gmail.com", // Karla Ramos
   "brunohadleyguedes@gmail.com",
 ];
 

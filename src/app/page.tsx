@@ -22,9 +22,9 @@ const PLATAFORMA = [
       "A Lu e a Karla mandam os seus treinos pela plataforma, com as aulas em vídeo. Você abre no celular, vê o que é pra fazer hoje e conta como foi.",
   },
   {
-    titulo: "Um jardim que cresce com você",
+    titulo: "Uma árvore que cresce com você",
     texto:
-      "Treinou, comeu bem, meditou, se movimentou: cada hábito planta uma semente. Com constância, seu jardim floresce, e a gente acompanha cada passo de perto.",
+      "Treinou, comeu bem, meditou, se movimentou: cada hábito faz brotar folhas. Com constância, sua árvore cresce e floresce, e a gente acompanha cada passo de perto.",
   },
   {
     titulo: "Uma comunidade que fortalece",
@@ -232,7 +232,7 @@ export default function Home() {
                 <Pill>Clube {STUDIO.nome}</Pill>
                 <H2Grad>Ninguém evolui sozinha</H2Grad>
                 <p className="mb-8 text-lg text-indigo-200/65">
-                  No Clube, você cultiva o seu jardim, posta a foto do treino,
+                  No Clube, você cultiva a sua árvore, posta a foto do treino,
                   monta sua equipe com as amigas e acompanha o ranking de
                   constância. Aqui ganha quem aparece, não quem é heroína de um
                   dia só.

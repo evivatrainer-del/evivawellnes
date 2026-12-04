@@ -1,4 +1,13 @@
-// O JARDIM da aluna — regra de quanto cada dia faz o jardim crescer.
+// O JARDIM da aluna — regra de quanto a constância faz a árvore crescer.
+//
+// Desenho (03/12/2026, 2ª versão, pedido das fundadoras: "uma árvore de
+// verdade, não um canteiro por dia poluindo a tela"):
+//   - folhas e tamanho da árvore = hábitos marcados na jornada ÷ possíveis
+//   - flores = dias em que ela treinou
+//   - borboletas = semanas com 5+ dias cuidados
+//   - na tela, só a SEMANA ATUAL em 7 bolinhas (não o mês inteiro)
+// O canteiro por dia continua sendo calculado aqui (a semana e os números
+// saem dele), mas não é mais desenhado um por um.
 // Função pura (sem banco, sem relógio), usada pela tela da aluna, pelo admin
 // e pela prévia "veja como pode ficar".
 //
@@ -126,4 +135,36 @@ export function jardimCompleto(dias: string[], hoje: string): Jardim {
   const todos = dias.flatMap((data) => HABITOS.map((h) => ({ data, tipo: h.tipo })));
   const j = montarJardim(dias, todos, "9999-12-31");
   return { ...j, canteiros: j.canteiros.map((c) => ({ ...c, futuro: c.data > hoje, hoje: c.data === hoje })) };
+}
+
+export const ESTAGIOS = [
+  { min: 0, nome: "Semente" },
+  { min: 0.04, nome: "Broto" },
+  { min: 0.15, nome: "Muda" },
+  { min: 0.35, nome: "Árvore jovem" },
+  { min: 0.6, nome: "Árvore" },
+  { min: 0.85, nome: "Árvore florida" },
+] as const;
+
+export function estadoDaArvore(j: Jardim) {
+  const possiveis = Math.max(1, j.canteiros.length * HABITOS.length);
+  const progresso = Math.min(1, j.sementes / possiveis);
+  const diasTreino = j.canteiros.filter((c) => c.treinou).length;
+  const estagio = [...ESTAGIOS].reverse().find((e) => progresso >= e.min)!.nome;
+  return { progresso, flores: Math.min(1, diasTreino / Math.max(1, j.canteiros.length)), borboletas: j.arvores, estagio, diasTreino };
+}
+
+// A semana corrente (segunda a domingo) dentro da jornada
+export function semanaAtual(j: Jardim, hoje: string): Canteiro[] {
+  const t = new Date(`${hoje}T12:00:00Z`);
+  const dow = (t.getUTCDay() + 6) % 7;
+  const seg = new Date(t);
+  seg.setUTCDate(t.getUTCDate() - dow);
+  const dias = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(seg);
+    d.setUTCDate(seg.getUTCDate() + i);
+    return d.toISOString().slice(0, 10);
+  });
+  const mapa = new Map(j.canteiros.map((c) => [c.data, c]));
+  return dias.map((data) => mapa.get(data) ?? { data, qtd: 0, treinou: false, estagio: "terra", futuro: data > hoje, hoje: data === hoje });
 }

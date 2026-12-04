@@ -19,9 +19,9 @@ const PASSOS = [
       "Seus treinos chegam no app no dia certo, com as aulas em vídeo. Corrida pra quem quer correr, força pra quem quer força. Terminou, marca como feito.",
   },
   {
-    titulo: "Cultive o seu jardim",
+    titulo: "Cultive a sua árvore",
     texto:
-      "Treinou, comeu bem, bebeu água, meditou, fez o flow: cada hábito do dia planta uma semente. Com constância, brotam flores, árvores e borboletas.",
+      "Treinou, comeu bem, bebeu água, meditou, fez o flow: cada hábito do dia faz brotar folhas. Com constância, sua árvore cresce, floresce e atrai borboletas.",
   },
   {
     titulo: "Evolua com outras mulheres",
@@ -48,7 +48,7 @@ export default async function ClubePage() {
                 Clube <span className="text-brand">EVIVA</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-neutral-300">
-                Seus treinos, o seu jardim de constância e uma comunidade de
+                Seus treinos, a sua árvore de constância e uma comunidade de
                 mulheres que se inspiram e evoluem juntas. Tudo no celular.
               </p>
               <div className="mt-10 flex flex-wrap gap-4">

@@ -8,11 +8,11 @@ import { alternarHabito } from "@/lib/actions-jornada";
 import { HABITOS, estagioDoDia } from "@/lib/jardim";
 
 const FRASE: Record<string, string> = {
-  terra: "Seu canteiro de hoje está esperando a primeira semente.",
-  semente: "Uma semente plantada. Mais uma e ela brota.",
-  broto: "Brotou! Mais um hábito e vêm as folhas.",
-  folhas: "Folhas novas. Chegando em 5, hoje vira flor.",
-  flor: "Hoje deu flor. Que dia!",
+  terra: "Sua árvore está esperando o cuidado de hoje.",
+  semente: "Primeiras folhas do dia. Continue!",
+  broto: "Sua árvore está ganhando folhas hoje.",
+  folhas: "Dia bem cuidado. Sua árvore agradece.",
+  flor: "Que dia! Sua árvore está mais forte.",
 };
 
 export function HabitosHoje({ marcados }: { marcados: string[] }) {

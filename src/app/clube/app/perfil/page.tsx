@@ -3,6 +3,7 @@ import { usuarioAtual } from "@/lib/auth";
 import { desafioAtivo, timePorId, datasDeCheckin, pontosNoDesafio } from "@/lib/db";
 import Link from "next/link";
 import { TrocarSenha } from "@/components/clube/TrocarSenha";
+import { habitosNoPeriodo, hojeBrt, registrosDaAluna, somarDias } from "@/lib/jornada";
 
 export const dynamic = "force-dynamic";
 
@@ -46,11 +47,18 @@ export default async function PerfilPage() {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
 
-  const [desafio, time, datas] = await Promise.all([
+  const hoje = hojeBrt();
+  const [desafio, time, fotos, habitos, registros] = await Promise.all([
     desafioAtivo(),
     user.team_id ? timePorId(user.team_id) : Promise.resolve(null),
     datasDeCheckin(user.id),
+    habitosNoPeriodo(user.id, somarDias(hoje, -120), hoje),
+    registrosDaAluna(user.id, 200),
   ]);
+  // A sequência é de dias CUIDADOS (qualquer hábito da árvore ou foto postada),
+  // a mesma régua da árvore — não só das fotos.
+  const datas = [...new Set([...fotos, ...habitos.map((h) => h.data)])];
+  const diasTreino = new Set([...habitos.filter((h) => h.tipo === "treino").map((h) => h.data)]);
   const placar = desafio
     ? await pontosNoDesafio(user.id, desafio.id)
     : { pontos: 0, checkins: 0 };
@@ -60,7 +68,7 @@ export default async function PerfilPage() {
   // calendário das últimas 4 semanas (28 dias), do mais antigo pro mais novo
   const calendario = Array.from({ length: 28 }, (_, i) => {
     const dia = diaLocal(27 - i);
-    return { dia, treinou: setDatas.has(dia), hoje: dia === diaLocal(0) };
+    return { dia, cuidou: setDatas.has(dia), treinou: diasTreino.has(dia), hoje: dia === diaLocal(0) };
   });
 
   const desde = new Date(user.criado_em).toLocaleDateString("pt-BR", {
@@ -71,8 +79,8 @@ export default async function PerfilPage() {
   const STATS = [
     { rotulo: "Sequência atual", valor: atual, sufixo: atual === 1 ? "dia" : "dias" },
     { rotulo: "Melhor sequência", valor: melhor, sufixo: melhor === 1 ? "dia" : "dias" },
+    { rotulo: "Treinos registrados", valor: registros.length, sufixo: "" },
     { rotulo: "Pontos no desafio", valor: placar.pontos, sufixo: "pts" },
-    { rotulo: "Check-ins no desafio", valor: placar.checkins, sufixo: "" },
   ];
 
   return (
@@ -124,17 +132,19 @@ export default async function PerfilPage() {
                 title={c.dia.split("-").reverse().join("/")}
                 className={`aspect-square rounded-md ${
                   c.treinou
-                    ? "bg-indigo-500"
-                    : c.hoje
-                      ? "border border-indigo-500/60 bg-gray-900"
-                      : "bg-gray-900"
+                    ? "bg-[#c992a4]"
+                    : c.cuidou
+                      ? "bg-[#6a9a7b]"
+                      : c.hoje
+                        ? "border border-indigo-400/60 bg-gray-900"
+                        : "bg-gray-900"
                 }`}
               />
             ))}
           </div>
           <p className="mt-3 text-xs text-gray-600">
-            Cada quadrado é um dia — verde é dia de ponto marcado. Não deixa a
-            fila andar sem você.
+            Cada quadrado é um dia: rosé é dia de treino, verde é dia em que
+            você cuidou da sua árvore com outros hábitos.
           </p>
         </div>
       </div>

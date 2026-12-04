@@ -8,6 +8,8 @@ import { dataCurta, rotuloModalidade } from "@/lib/treinos-ui";
 import { HabitosHoje } from "@/components/clube/HabitosHoje";
 import { Jardim } from "@/components/clube/Jardim";
 import { aulaDoDia } from "@/modulos/tvbox/db";
+import { CardDesafio } from "@/components/clube/CardDesafio";
+import { desafioAtual } from "@/lib/desafios";
 
 export const dynamic = "force-dynamic";
 
@@ -20,11 +22,12 @@ export default async function InicioPage() {
 
   const hoje = hojeBrt();
   const janela = await janelaDoJardim();
-  const [anamnese, habitos, treinos, geral] = await Promise.all([
+  const [anamnese, habitos, treinos, geral, desafio] = await Promise.all([
     anamneseDe(user.id),
     habitosNoPeriodo(user.id, janela.dias[0], janela.dias[janela.dias.length - 1]),
     treinosDaAluna(user.id, 30),
     aulaDoDia(hoje).then((r) => r.dia).catch(() => null),
+    desafioAtual(),
   ]);
   const marcadosHoje = habitos.filter((h) => h.data === hoje).map((h) => h.tipo);
   const atual = montarJardim(janela.dias, habitos, hoje);
@@ -57,6 +60,8 @@ export default async function InicioPage() {
           <span className="btn-brand mt-3 w-full">{anamnese ? "Continuar de onde parei" : "Começar agora"} -&gt;</span>
         </Link>
       )}
+
+      <CardDesafio desafio={desafio} userId={user.id} hoje={hoje} />
 
       <section className={cartao}>
         <p className={rotulo}>Treino de hoje</p>
@@ -97,7 +102,7 @@ export default async function InicioPage() {
       </section>
 
       <section className={cartao}>
-        <p className={rotulo}>Cuide do seu jardim hoje</p>
+        <p className={rotulo}>Cuide da sua árvore hoje</p>
         <div className="mt-2">
           <HabitosHoje marcados={marcadosHoje} />
         </div>
@@ -106,9 +111,9 @@ export default async function InicioPage() {
       <section>
         <div className="mb-2 flex items-end justify-between">
           <p className={rotulo}>{janela.nome}</p>
-          <Link href="/clube/app/jardim" className="text-xs font-semibold text-indigo-300">Ver o jardim →</Link>
+          <Link href="/clube/app/jardim" className="text-xs font-semibold text-indigo-300">Ver a árvore →</Link>
         </div>
-        <Jardim atual={atual} completo={completo} compacto />
+        <Jardim atual={atual} completo={completo} hoje={hoje} compacto />
       </section>
     </div>
   );

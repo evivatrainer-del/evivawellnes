@@ -25,7 +25,8 @@ export default async function PlanosAdminPage({
   if (!ADMIN_EMAILS.includes(user.email) && !coach) redirect("/clube/app");
 
   const { aluna: alunaId } = await searchParams;
-  const [alunas, datas] = await Promise.all([listarAtletas(), datasDosPlanos()]);
+  const [todas, datas] = await Promise.all([listarAtletas(), datasDosPlanos()]);
+  const alunas = todas.filter((a) => !ADMIN_EMAILS.includes(a.email));
   const ordenadas = [...alunas].sort((a, b) => Number(!!datas[a.id]) - Number(!!datas[b.id]) || a.nome.localeCompare(b.nome));
   const aluna = alunaId ? alunas.find((a) => a.id === alunaId) : undefined;
   const plano = aluna ? await planoDaAluna(aluna.id) : null;

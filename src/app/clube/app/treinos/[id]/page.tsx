@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/auth";
-import { treinoPorId, videosPorYoutubeId } from "@/lib/jornada";
+import { hojeBrt, registroDoTreino, treinoPorId, videosPorYoutubeId } from "@/lib/jornada";
 import { planoEmHtml } from "@/lib/planos";
 import { dataCurta, rotuloModalidade } from "@/lib/treinos-ui";
 import { embed, idsNoTexto, semLinksYoutube } from "@/lib/youtube";
-import { ConcluirTreino } from "@/components/clube/ConcluirTreino";
+import { RegistrarTreino } from "@/components/clube/RegistrarTreino";
+import { tipoDaModalidade } from "@/lib/registro";
 import { ADMIN_EMAILS } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +23,7 @@ export default async function TreinoPage({ params }: { params: Promise<{ id: str
   const ids = [...new Set([...t.videos, ...idsNoTexto(t.conteudo)])];
   const info = await videosPorYoutubeId(ids);
   const texto = semLinksYoutube(t.conteudo);
+  const registro = t.concluido_em ? await registroDoTreino(t.id) : null;
 
   return (
     <div>
@@ -67,9 +69,17 @@ export default async function TreinoPage({ params }: { params: Promise<{ id: str
               {t.esforco ? `Esforço ${t.esforco}/10. ` : ""}
               {t.comentario ?? ""}
             </p>
+            {registro && (
+              <Link href={`/clube/app/registrar/${registro.id}`} className="btn-brand mt-3 w-full">
+                Ver resultado e compartilhar
+              </Link>
+            )}
           </div>
         ) : t.user_id === user.id ? (
-          <ConcluirTreino id={t.id} />
+          <div className="rounded-2xl border border-line bg-panel p-4">
+            <p className="mb-3 font-nacelle text-2xl font-semibold text-gray-100">Terminou? Registre</p>
+            <RegistrarTreino hoje={hojeBrt()} treinoId={t.id} tipoInicial={tipoDaModalidade(t.modalidade)} />
+          </div>
         ) : null}
       </div>
     </div>

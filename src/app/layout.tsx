@@ -7,7 +7,7 @@ import "./globals.css";
 // Serifada elegante nos títulos (conversa com o EVIVA do logo sem tentar
 // imitá-lo) + Montserrat no corpo (o "WELLNESS" do logo é dessa família).
 const cormorant = Cormorant_Garamond({
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-cormorant",

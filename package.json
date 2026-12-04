@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check:grade": "node scripts/check-grade.mjs",
-    "prebuild": "npm run check:grade"
+    "test": "tsx --test src/lib/compartilhar/*.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.2",

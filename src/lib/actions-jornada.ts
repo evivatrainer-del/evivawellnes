@@ -11,6 +11,7 @@ import { BLOCOS, TODAS, calcularPerfil, faltando, type Respostas } from "./anamn
 import { TIPOS_HABITO } from "./jardim";
 import { hojeBrt, marcarHabitoInterno, treinoPorId } from "./jornada";
 import { idDoYoutube } from "./youtube";
+import { habitoDoRegistro, validarRegistro } from "./registro";
 
 const ehEquipe = (u: User | null) => !!u && (ADMIN_EMAILS.includes(u.email) || (u as { coach?: boolean }).coach === true);
 
@@ -137,22 +138,94 @@ export async function apagarTreino(id: string): Promise<void> {
   revalidatePath("/clube/app", "layout");
 }
 
-export async function concluirTreino(id: string, esforco: number, comentario: string): Promise<{ erro?: string; ok?: boolean }> {
+// Registro de treino (livre, ou a conclusão de um treino prescrito quando
+// vem com treinoId). Rega a árvore com o hábito do tipo, se for de hoje.
+export async function registrarTreino(
+  campos: Record<string, string>,
+  treinoId: string | null,
+): Promise<{ erro?: string; id?: string }> {
   const user = await usuarioAtual();
   if (!user) return { erro: "Entre de novo." };
-  const t = await treinoPorId(id);
-  if (!t || t.user_id !== user.id) return { erro: "Treino não encontrado." };
-  const e = Math.round(Number(esforco));
-  const { error } = await supa()
-    .from("treinos")
-    .update({
-      concluido_em: new Date().toISOString(),
-      esforco: e >= 1 && e <= 10 ? e : null,
-      comentario: comentario.trim().slice(0, 1000) || null,
-    })
-    .eq("id", id);
-  if (error) return { erro: "Não consegui registrar agora." };
-  await marcarHabitoInterno(user.id, "treino");
+  const hoje = hojeBrt();
+  const v = validarRegistro(campos, hoje);
+  if (!v.ok) return { erro: v.erro };
+  const esf = Math.round(Number(campos.esforco));
+  const esforco = esf >= 1 && esf <= 10 ? esf : null;
+
+  let treino = null;
+  if (treinoId) {
+    treino = await treinoPorId(treinoId);
+    if (!treino || treino.user_id !== user.id) return { erro: "Treino não encontrado." };
+  }
+  const { data, error } = await supa()
+    .from("atividades")
+    .insert({ user_id: user.id, origem: treino ? "treino" : "manual", treino_id: treino?.id ?? null, esforco, ...v.e, titulo: v.e.titulo ?? treino?.titulo ?? null })
+    .select("id")
+    .single();
+  if (error || !data) {
+    console.error("[REGISTRO_FALHOU]", error?.message);
+    return { erro: "Não consegui salvar agora. Tenta de novo." };
+  }
+  if (treino) {
+    await supa().from("treinos").update({ concluido_em: new Date().toISOString(), esforco, comentario: v.e.obs }).eq("id", treino.id);
+  }
+  if (v.e.data === hoje) await marcarHabitoInterno(user.id, habitoDoRegistro(v.e.tipo));
   revalidatePath("/clube/app", "layout");
+  return { id: data.id as string };
+}
+
+// ---------------------------------------------------------------- desafios --
+// Só admin. Criar um desafio ativo desativa o anterior (a árvore da aluna
+// acompanha o desafio ativo).
+export async function salvarDesafio(d: {
+  id?: string;
+  nome: string;
+  descricao: string;
+  inicio: string;
+  fim: string;
+  premio: string;
+  regra: string;
+  meta_dias: string;
+  top_n: string;
+  ativar: boolean;
+}): Promise<{ erro?: string; ok?: boolean }> {
+  const user = await usuarioAtual();
+  if (!user || !ADMIN_EMAILS.includes(user.email)) return { erro: "Só admins criam desafio." };
+  if (d.nome.trim().length < 3) return { erro: "Dê um nome pro desafio." };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.inicio) || !/^\d{4}-\d{2}-\d{2}$/.test(d.fim) || d.fim < d.inicio) return { erro: "Confira as datas de início e fim." };
+  const regra = ["meta", "ranking", "sem_premio"].includes(d.regra) ? d.regra : "meta";
+  const meta = Number(d.meta_dias);
+  const top = Number(d.top_n);
+  const dias = Math.round((Date.parse(d.fim) - Date.parse(d.inicio)) / 86400000) + 1;
+  if (regra === "meta" && (!Number.isInteger(meta) || meta < 1 || meta > dias)) return { erro: `A meta precisa ser entre 1 e ${dias} dias.` };
+  if (regra === "ranking" && (!Number.isInteger(top) || top < 1 || top > 50)) return { erro: "Quantas ganham? (1 a 50)" };
+  if (regra !== "sem_premio" && !d.premio.trim()) return { erro: "Qual é o prêmio?" };
+  const linha = {
+    nome: d.nome.trim().slice(0, 80),
+    descricao: d.descricao.trim().slice(0, 600),
+    inicio: `${d.inicio}T00:00:00-03:00`,
+    fim: `${d.fim}T23:59:59-03:00`,
+    premio: regra === "sem_premio" ? null : d.premio.trim().slice(0, 160),
+    regra,
+    meta_dias: regra === "meta" ? meta : null,
+    top_n: regra === "ranking" ? top : null,
+  };
+  if (d.ativar) await supa().from("challenges").update({ ativo: false }).neq("id", d.id ?? "00000000-0000-0000-0000-000000000000");
+  const r = d.id
+    ? await supa().from("challenges").update({ ...linha, ...(d.ativar ? { ativo: true } : {}) }).eq("id", d.id)
+    : await supa().from("challenges").insert({ ...linha, ativo: d.ativar });
+  if (r.error) {
+    console.error("[DESAFIO_FALHOU]", r.error.message);
+    return { erro: "Não consegui salvar o desafio." };
+  }
+  revalidatePath("/clube", "layout");
   return { ok: true };
+}
+
+export async function ativarDesafio(id: string, ativo: boolean): Promise<void> {
+  const user = await usuarioAtual();
+  if (!user || !ADMIN_EMAILS.includes(user.email)) return;
+  if (ativo) await supa().from("challenges").update({ ativo: false }).neq("id", id);
+  await supa().from("challenges").update({ ativo }).eq("id", id);
+  revalidatePath("/clube", "layout");
 }

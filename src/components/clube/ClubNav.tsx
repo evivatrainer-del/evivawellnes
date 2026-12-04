@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 const ABAS = [
   { href: "/clube/app", rotulo: "Início" },
   { href: "/clube/app/treinos", rotulo: "Treinos" },
-  { href: "/clube/app/jardim", rotulo: "Jardim" },
+  { href: "/clube/app/jardim", rotulo: "Árvore" },
   { href: "/clube/app/comunidade", rotulo: "Comunidade" },
   { href: "/clube/app/perfil", rotulo: "Perfil" },
 ];

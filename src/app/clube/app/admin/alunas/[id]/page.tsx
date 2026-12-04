@@ -120,7 +120,7 @@ export default async function AlunaAdminPage({ params }: { params: Promise<{ id:
             {/* JARDIM */}
             <section>
               <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-indigo-300">Jardim · {janela.nome}</p>
-              <Jardim atual={montarJardim(janela.dias, habitos, hoje)} completo={jardimCompleto(janela.dias, hoje)} />
+              <Jardim atual={montarJardim(janela.dias, habitos, hoje)} completo={jardimCompleto(janela.dias, hoje)} hoje={hoje} />
             </section>
           </div>
 

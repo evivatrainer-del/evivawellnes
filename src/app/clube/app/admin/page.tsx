@@ -86,6 +86,9 @@ export default async function AdminPage() {
             <Link href="/clube/app/admin/alunas" className="btn btn-brand btn-sm">
               Alunas e treinos
             </Link>
+            <Link href="/clube/app/admin/desafios" className="btn btn-ghost btn-sm">
+              Desafios e prêmios
+            </Link>
             <Link href="/clube/app/admin/videos" className="btn btn-ghost btn-sm">
               Repertório de vídeos
             </Link>

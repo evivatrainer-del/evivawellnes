@@ -82,7 +82,7 @@ export const MARCA_TV = { nome: "EVIVA", cor: "#c992a4", logo: "/logo.png" };
 export const DOMINIO = "evivawellness.com.br";
 
 // Este site não tem registro livre de treino nem resultados do dia: só a presença
-export const LINKS_TREINO: { registrar?: string; resultadosDoDia?: string; presenca?: string } = { presenca: "/clube/app/checkin" };
+export const LINKS_TREINO: { registrar?: string; resultadosDoDia?: string; presenca?: string } = { registrar: "/clube/app/registrar", presenca: "/clube/app/checkin" };
 
 // O check-in deste site é o do desafio (com foto): resultado do WOD não vira check-in
 export const checkinDoTreino = async (_userId: string, _a: { id: string }): Promise<boolean> => false;
