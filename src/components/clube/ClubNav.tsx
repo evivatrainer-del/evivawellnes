@@ -5,10 +5,9 @@ import { usePathname } from "next/navigation";
 
 const ABAS = [
   { href: "/clube/app", rotulo: "Início" },
-  { href: "/clube/app/plano", rotulo: "Meu plano" },
-  { href: "/clube/app/checkin", rotulo: "Registrar" },
-  { href: "/clube/app/ranking", rotulo: "Ranking" },
-  { href: "/clube/app/selecao", rotulo: "Equipe" },
+  { href: "/clube/app/treinos", rotulo: "Treinos" },
+  { href: "/clube/app/jardim", rotulo: "Jardim" },
+  { href: "/clube/app/comunidade", rotulo: "Comunidade" },
   { href: "/clube/app/perfil", rotulo: "Perfil" },
 ];
 
@@ -18,7 +17,7 @@ export function ClubNav() {
     <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-800 bg-gray-950/95 backdrop-blur">
       <div className="mx-auto flex max-w-2xl">
         {ABAS.map((aba) => {
-          const ativa = pathname === aba.href;
+          const ativa = aba.href === "/clube/app" ? pathname === aba.href : pathname.startsWith(aba.href);
           return (
             <Link
               key={aba.href}

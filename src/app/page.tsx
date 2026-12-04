@@ -14,17 +14,17 @@ const PLATAFORMA = [
   {
     titulo: "Treino pensado pra você",
     texto:
-      "Seu objetivo, sua história e o seu momento de vida entram na conta. Antes de começar, você responde a ficha de saúde (PARQ) e a gente sabe de onde está partindo.",
+      "Antes do primeiro treino, uma anamnese completa: sua fase da vida, sua saúde, o que seu corpo faz hoje, sua rotina e seus objetivos. É dali que sai o seu treino.",
   },
   {
-    titulo: "O treino do dia na palma da mão",
+    titulo: "O seu treino na palma da mão",
     texto:
-      "A Lu e a Karla publicam os treinos da semana na plataforma. Você abre no celular, vê o que é pra fazer hoje e registra como foi.",
+      "A Lu e a Karla mandam os seus treinos pela plataforma, com as aulas em vídeo. Você abre no celular, vê o que é pra fazer hoje e conta como foi.",
   },
   {
-    titulo: "Acompanhamento de perto",
+    titulo: "Um jardim que cresce com você",
     texto:
-      "Cada treino registrado vira histórico. É assim que a gente acompanha a sua evolução, ajusta o caminho e percebe quando você precisa de um empurrão.",
+      "Treinou, comeu bem, meditou, se movimentou: cada hábito planta uma semente. Com constância, seu jardim floresce, e a gente acompanha cada passo de perto.",
   },
   {
     titulo: "Uma comunidade que fortalece",
@@ -57,7 +57,7 @@ export default function Home() {
             <div className="py-14 md:py-24">
               <div className="text-center">
                 <div className="pb-4" data-aos="fade-up">
-                  <Pill>Treinamento híbrido para mulheres 35+</Pill>
+                  <Pill>Treinamento híbrido para mulheres</Pill>
                 </div>
                 <H1Grad>
                   Corpo forte.
@@ -128,7 +128,7 @@ export default function Home() {
                     />
                   </div>
                   <figcaption className="mt-3 text-center text-sm text-indigo-200/60">
-                    Luciane Araujo (à esquerda) e Karla Ramos
+                    Luciane Araujo e Karla Ramos
                   </figcaption>
                 </figure>
 
@@ -232,9 +232,10 @@ export default function Home() {
                 <Pill>Clube {STUDIO.nome}</Pill>
                 <H2Grad>Ninguém evolui sozinha</H2Grad>
                 <p className="mb-8 text-lg text-indigo-200/65">
-                  No Clube, você registra cada treino com uma foto, monta sua
-                  equipe com as amigas e acompanha o ranking de constância. Aqui
-                  ganha quem aparece, não quem é heroína de um dia só.
+                  No Clube, você cultiva o seu jardim, posta a foto do treino,
+                  monta sua equipe com as amigas e acompanha o ranking de
+                  constância. Aqui ganha quem aparece, não quem é heroína de um
+                  dia só.
                 </p>
                 <BotaoSecundario href="/clube">Como funciona o Clube</BotaoSecundario>
               </div>

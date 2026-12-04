@@ -16,8 +16,8 @@ import { STUDIO, instagramLink, temWhatsapp, whatsappLink } from "@/lib/config";
 // cai no update.
 //
 // A fase da vida vem PRIMEIRO de propósito: é um toque só, sem digitar, e é
-// o dado que mais muda a conversa das coaches (o público da EVIVA é a mulher
-// de 35+). Ela vai no campo `interesse` do lead.
+// o dado que mais muda a conversa das coaches (a fase da vida muda o treino
+// da mulher). Ela vai no campo `interesse` do lead.
 //
 // Cada abertura do modal ganha uma `sessao` anônima (uuid, sem cookie) e vai
 // deixando eventos no funil: "abriu" (com a origem do botão), "etapa" a cada

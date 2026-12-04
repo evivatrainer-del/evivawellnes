@@ -1,167 +1,115 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/auth";
-import {
-  desafioAtivo,
-  feedDoDesafio,
-  rankingSelecoes,
-  comentariosDosCheckins,
-  checkinsDoUsuario,
-} from "@/lib/db";
-import { Curtir, Compartilhar, Comentarios, Excluir } from "@/components/clube/Social";
-import { BotaoIndicar } from "@/modulos/indicacoes/BotaoIndicar";
-import { HojeNoClube } from "@/modulos/tvbox/HojeNoClube";
+import { anamneseDe, habitosNoPeriodo, hojeBrt, janelaDoJardim, treinosDaAluna } from "@/lib/jornada";
+import { jardimCompleto, montarJardim } from "@/lib/jardim";
+import { NIVEIS } from "@/lib/anamnese";
+import { dataCurta, rotuloModalidade } from "@/lib/treinos-ui";
+import { HabitosHoje } from "@/components/clube/HabitosHoje";
+import { Jardim } from "@/components/clube/Jardim";
+import { aulaDoDia } from "@/modulos/tvbox/db";
 
 export const dynamic = "force-dynamic";
 
-function tempoAtras(iso: string) {
-  const data = new Date(iso.includes("T") ? iso : iso.replace(" ", "T") + "Z");
-  const min = Math.max(0, Math.floor((Date.now() - data.getTime()) / 60000));
-  if (min < 1) return "agora";
-  if (min < 60) return `${min}min`;
-  const h = Math.floor(min / 60);
-  if (h < 24) return `${h}h`;
-  return `${Math.floor(h / 24)}d`;
-}
+const cartao = "rounded-2xl border border-line bg-panel p-4";
+const rotulo = "text-xs font-semibold uppercase tracking-widest text-indigo-300";
 
-function Avatar({ nome, tamanho = "h-9 w-9 text-sm" }: { nome: string; tamanho?: string }) {
-  const iniciais = nome
-    .split(" ")
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join("")
-    .toUpperCase();
-  return (
-    <span
-      className={`flex ${tamanho} shrink-0 items-center justify-center rounded-full bg-gray-800 font-nacelle font-semibold text-indigo-300`}
-    >
-      {iniciais}
-    </span>
-  );
-}
-
-export default async function FeedPage() {
+export default async function InicioPage() {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
 
-  const desafio = await desafioAtivo();
-  const feed = desafio ? await feedDoDesafio(desafio.id, user.id) : [];
-  const selecoes = desafio ? await rankingSelecoes(desafio.id) : [];
-  const comentarios = await comentariosDosCheckins(feed.map((c) => c.id));
-  const meus = desafio ? await checkinsDoUsuario(user.id, desafio.id) : new Set<string>();
+  const hoje = hojeBrt();
+  const janela = await janelaDoJardim();
+  const [anamnese, habitos, treinos, geral] = await Promise.all([
+    anamneseDe(user.id),
+    habitosNoPeriodo(user.id, janela.dias[0], janela.dias[janela.dias.length - 1]),
+    treinosDaAluna(user.id, 30),
+    aulaDoDia(hoje).then((r) => r.dia).catch(() => null),
+  ]);
+  const marcadosHoje = habitos.filter((h) => h.data === hoje).map((h) => h.tipo);
+  const atual = montarJardim(janela.dias, habitos, hoje);
+  const completo = jardimCompleto(janela.dias, hoje);
+  const deHoje = treinos.filter((t) => t.data === hoje);
+  const proximo = treinos.filter((t) => t.data > hoje).sort((a, b) => a.data.localeCompare(b.data))[0];
+  const nivel = anamnese?.perfil?.nivel;
 
   return (
-    <div>
-      {/* equipes em bolinhas, estilo stories */}
-      {selecoes.length > 0 && (
-        <div className="no-scrollbar -mx-4 mb-5 flex gap-4 overflow-x-auto border-b border-gray-800 px-4 pb-4">
-          {selecoes.map((s, i) => (
-            <Link
-              key={s.id}
-              href="/clube/app/ranking"
-              className="flex w-16 shrink-0 flex-col items-center gap-1.5"
-            >
-              <span className="rounded-full bg-[conic-gradient(from_210deg,#c992a4,#dcb3c0,#9cc5ae,#c992a4)] p-[2.5px]">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-gray-950 bg-gray-900 font-nacelle text-sm font-semibold text-indigo-300">
-                  {i + 1}º
-                </span>
-              </span>
-              <span className="w-full truncate text-center text-[11px] text-gray-400">
-                {s.nome}
-              </span>
-            </Link>
-          ))}
-        </div>
+    <div className="flex flex-col gap-5">
+      <div>
+        <p className="text-sm text-neutral-400">Olá, {user.nome.split(" ")[0]}</p>
+        <h1 className="display text-4xl text-white">Seu dia</h1>
+        {nivel && (
+          <p className="mt-1 text-xs text-indigo-200/70">
+            Seu momento: <span className="font-semibold text-indigo-200">{NIVEIS[nivel].nome}</span>
+          </p>
+        )}
+      </div>
+
+      {!anamnese?.concluida && (
+        <Link href="/clube/app/anamnese" className="block rounded-2xl border border-indigo-400/60 bg-indigo-500/15 p-4">
+          <p className={rotulo}>Primeiro passo</p>
+          <p className="mt-1 font-nacelle text-2xl font-semibold text-gray-100">
+            {anamnese ? "Termine sua anamnese" : "Faça sua anamnese"}
+          </p>
+          <p className="mt-1 text-sm text-indigo-200/75">
+            Uns 8 minutos sobre você, sua fase da vida e seu corpo. É com ela que a Lu e a Karla montam o seu treino.
+          </p>
+          <span className="btn-brand mt-3 w-full">{anamnese ? "Continuar de onde parei" : "Começar agora"} -&gt;</span>
+        </Link>
       )}
 
-      <HojeNoClube user={user}>
-        <BotaoIndicar className="mt-2 flex min-h-12 w-full items-center justify-center rounded-xl border border-brand/50 bg-brand/10 text-sm font-semibold text-brand" />
-      </HojeNoClube>
+      <section className={cartao}>
+        <p className={rotulo}>Treino de hoje</p>
+        {deHoje.length === 0 && !geral ? (
+          <p className="mt-1 text-sm text-neutral-400">
+            {proximo
+              ? `Hoje é dia de descanso ativo. Próximo treino: ${dataCurta(proximo.data)}, ${proximo.titulo}.`
+              : "Ainda não tem treino pra hoje. Quando a Lu e a Karla mandarem, ele aparece aqui."}
+          </p>
+        ) : (
+          <ul className="mt-2 flex flex-col gap-2">
+            {deHoje.map((t) => (
+              <li key={t.id}>
+                <Link href={`/clube/app/treinos/${t.id}`} className="flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-3 transition hover:border-indigo-400/60">
+                  <span className="min-w-0">
+                    <span className="block text-[11px] uppercase tracking-widest text-neutral-500">{rotuloModalidade(t.modalidade)} · só pra você</span>
+                    <span className="block truncate font-semibold text-gray-100">{t.titulo}</span>
+                  </span>
+                  <span className={`shrink-0 text-xs font-semibold ${t.concluido_em ? "text-verde" : "text-indigo-300"}`}>
+                    {t.concluido_em ? "Feito ✓" : "Abrir →"}
+                  </span>
+                </Link>
+              </li>
+            ))}
+            {geral && (
+              <li>
+                <Link href="/clube/app/treinar/aula" className="flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-3 transition hover:border-indigo-400/60">
+                  <span className="min-w-0">
+                    <span className="block text-[11px] uppercase tracking-widest text-neutral-500">Treino da comunidade</span>
+                    <span className="block truncate font-semibold text-gray-100">{geral.titulo || "Treino do dia"}</span>
+                  </span>
+                  <span className="shrink-0 text-xs font-semibold text-indigo-300">Abrir →</span>
+                </Link>
+              </li>
+            )}
+          </ul>
+        )}
+      </section>
 
-      {desafio && (
-        <div className="mb-5 rounded-2xl bg-gray-800 p-px">
-          <div className="rounded-[inherit] bg-gray-950 p-4">
-            <p className="text-xs font-medium uppercase tracking-widest text-indigo-400">
-              Desafio em andamento
-            </p>
-            <p className="mt-1 font-nacelle text-lg font-semibold text-gray-100">
-              {desafio.nome}
-            </p>
-            <p className="mt-0.5 text-xs text-gray-500">
-              Até{" "}
-              {new Date(desafio.fim).toLocaleDateString("pt-BR", {
-                day: "2-digit",
-                month: "long",
-              })}
-            </p>
-          </div>
+      <section className={cartao}>
+        <p className={rotulo}>Cuide do seu jardim hoje</p>
+        <div className="mt-2">
+          <HabitosHoje marcados={marcadosHoje} />
         </div>
-      )}
+      </section>
 
-      {feed.length === 0 ? (
-        <div className="rounded-2xl bg-gray-800 p-px">
-          <div className="rounded-[inherit] bg-gray-950 p-8 text-center">
-            <p className="font-nacelle text-2xl font-semibold text-gray-100">
-              O feed começa com você
-            </p>
-            <p className="mt-2 text-indigo-200/65">
-              Ninguém registrou treino ainda. Treinou hoje? Então mostra.
-            </p>
-            <Link href="/clube/app/checkin" className="btn-brand mt-6">
-              Registrar meu primeiro treino
-            </Link>
-          </div>
+      <section>
+        <div className="mb-2 flex items-end justify-between">
+          <p className={rotulo}>{janela.nome}</p>
+          <Link href="/clube/app/jardim" className="text-xs font-semibold text-indigo-300">Ver o jardim →</Link>
         </div>
-      ) : (
-        <ul className="flex flex-col gap-6">
-          {feed.map((c) => (
-            <li key={c.id} className="overflow-hidden rounded-2xl bg-gray-800 p-px">
-              <article className="rounded-[inherit] bg-gray-950">
-                {/* cabeçalho estilo insta */}
-                <div className="flex items-center gap-3 px-4 py-3">
-                  <Avatar nome={c.atleta} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-gray-100">{c.atleta}</p>
-                    <p className="truncate text-xs text-gray-500">
-                      {c.selecao ?? "Sem equipe"} · {tempoAtras(c.criado_em)}
-                    </p>
-                  </div>
-                  <div className="flex flex-col items-end gap-0.5">
-                    <span className="font-nacelle text-lg font-semibold text-indigo-400">
-                      +{c.pontos}
-                    </span>
-                    {meus.has(c.id) && <Excluir checkinId={c.id} />}
-                  </div>
-                </div>
-
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.foto} alt={c.titulo} className="aspect-square w-full object-cover" />
-
-                <div className="px-4 py-3">
-                  <div className="flex items-center gap-5">
-                    <Curtir checkinId={c.id} bumps={c.bumps} euBumpei={c.eu_bumpei} />
-                    <Compartilhar foto={c.foto} titulo={c.titulo} />
-                    <span
-                      className={`ml-auto rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest ${
-                        c.tipo === "studio"
-                          ? "bg-indigo-500/15 text-indigo-300"
-                          : "bg-gray-800 text-gray-400"
-                      }`}
-                    >
-                      {c.tipo === "studio" ? "Treino EVIVA" : "Movimento livre"}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-gray-200">
-                    <span className="font-semibold text-gray-100">{c.atleta.split(" ")[0]}</span>{" "}
-                    {c.titulo}
-                  </p>
-                  <Comentarios checkinId={c.id} comentarios={comentarios[c.id] ?? []} />
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
-      )}
+        <Jardim atual={atual} completo={completo} compacto />
+      </section>
     </div>
   );
 }

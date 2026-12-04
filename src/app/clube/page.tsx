@@ -9,23 +9,23 @@ export const dynamic = "force-dynamic";
 
 const PASSOS = [
   {
-    titulo: "O treino do dia te espera",
+    titulo: "Comece pela anamnese",
     texto:
-      "A Lu e a Karla publicam os treinos da semana. Você abre o Clube no celular e já sabe o que fazer hoje. O seu plano individual também fica aqui.",
+      "Ao entrar, você responde sobre você, sua fase da vida, sua saúde, seu corpo e seus objetivos. É assim que a Lu e a Karla sabem de onde você parte.",
   },
   {
-    titulo: "Registre cada treino com foto",
-    texto: `Treinou, registrou: uma foto e uma frase. O treino da plataforma vale ${PONTOS.treinoNoStudio} pontos; movimento livre (corrida, bike, trilha, caminhada) vale ${PONTOS.treinoFora}. Um registro por dia, porque aqui ganha quem é constante.`,
+    titulo: "Treinos feitos pra você",
+    texto:
+      "Seus treinos chegam no app no dia certo, com as aulas em vídeo. Corrida pra quem quer correr, força pra quem quer força. Terminou, marca como feito.",
   },
   {
-    titulo: "Monte sua equipe",
+    titulo: "Cultive o seu jardim",
     texto:
-      "Crie uma equipe, receba um código de convite e chame as amigas. Cada treino registrado soma pra você e pra equipe, e o ranking mostra quem está aparecendo.",
+      "Treinou, comeu bem, bebeu água, meditou, fez o flow: cada hábito do dia planta uma semente. Com constância, brotam flores, árvores e borboletas.",
   },
   {
-    titulo: "Comemorem juntas",
-    texto:
-      "Cada conquista aparece no feed, com aplauso e comentário das outras alunas. No começo de cada desafio, a equipe combina o prêmio da temporada.",
+    titulo: "Evolua com outras mulheres",
+    texto: `Poste a foto do treino, aplauda as amigas, monte sua equipe e acompanhe o ranking de constância. Foto de treino da plataforma vale ${PONTOS.treinoNoStudio} pontos; movimento livre, ${PONTOS.treinoFora}.`,
   },
 ];
 
@@ -48,8 +48,8 @@ export default async function ClubePage() {
                 Clube <span className="text-brand">EVIVA</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-neutral-300">
-                O treino do dia, o seu plano, a sua evolução e uma comunidade
-                de mulheres que se inspiram e evoluem juntas. Tudo no celular.
+                Seus treinos, o seu jardim de constância e uma comunidade de
+                mulheres que se inspiram e evoluem juntas. Tudo no celular.
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link href="/clube/cadastro" className="btn-brand">

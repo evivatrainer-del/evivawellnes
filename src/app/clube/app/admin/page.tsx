@@ -83,8 +83,14 @@ export default async function AdminPage() {
           </div>
           {/* Ajuste pontual mora aqui em cima, à mão mas fora do caminho */}
           <div className="flex flex-wrap gap-2">
-            <Link href="/clube/app/treinar/semana" className="btn btn-brand btn-sm">
-              Postar os treinos da semana
+            <Link href="/clube/app/admin/alunas" className="btn btn-brand btn-sm">
+              Alunas e treinos
+            </Link>
+            <Link href="/clube/app/admin/videos" className="btn btn-ghost btn-sm">
+              Repertório de vídeos
+            </Link>
+            <Link href="/clube/app/treinar/semana" className="btn btn-ghost btn-sm">
+              Treino da comunidade
             </Link>
             <Link href="/clube/app/admin/planos" className="btn btn-ghost btn-sm">
               Planos individuais

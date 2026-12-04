@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/auth";
 import { desafioAtivo, timePorId, datasDeCheckin, pontosNoDesafio } from "@/lib/db";
+import Link from "next/link";
 import { TrocarSenha } from "@/components/clube/TrocarSenha";
 
 export const dynamic = "force-dynamic";
@@ -138,6 +139,12 @@ export default async function PerfilPage() {
         </div>
       </div>
 
+      <div className="mb-5 grid grid-cols-2 gap-2">
+        <Link href="/clube/app/anamnese" className="btn-ghost !text-xs">Minha anamnese</Link>
+        <Link href="/parq" className="btn-ghost !text-xs">Ficha de saúde (PARQ)</Link>
+        <Link href="/clube/app/plano" className="btn-ghost !text-xs">Meu plano</Link>
+        <Link href="/clube/app/selecao" className="btn-ghost !text-xs">Minha equipe</Link>
+      </div>
       <TrocarSenha />
     </div>
   );

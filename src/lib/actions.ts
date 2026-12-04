@@ -12,6 +12,7 @@ import {
   timePorConvite,
 } from "./db";
 import { criarSessao, encerrarSessao, usuarioAtual } from "./auth";
+import { marcarHabitoInterno } from "./jornada";
 import { ADMIN_EMAILS, PONTOS, STATUS_LEAD } from "./config";
 import { cpfValido, idade, soDigitos, validaNascimento } from "./pessoa";
 import {
@@ -74,7 +75,8 @@ export async function cadastrar(_prev: FormResult, formData: FormData): Promise<
   if (error || !data) return { erro: "Não consegui criar sua conta agora. Tenta de novo." };
 
   await criarSessao(data.id);
-  redirect("/clube/app");
+  // conta nova começa pela anamnese: é dela que sai o treino
+  redirect("/clube/app/anamnese");
 }
 
 export async function entrar(_prev: FormResult, formData: FormData): Promise<FormResult> {
@@ -274,8 +276,11 @@ export async function fazerCheckin(_prev: FormResult, formData: FormData): Promi
   });
   if (error) return { erro: "Não consegui salvar o check-in. Tenta de novo." };
 
+  // a foto do treino também rega o jardim
+  await marcarHabitoInterno(user.id, tipo === "studio" ? "treino" : "movimento").catch(() => {});
+
   revalidatePath("/clube/app", "layout");
-  redirect("/clube/app");
+  redirect("/clube/app/comunidade");
 }
 
 export async function excluirCheckin(checkinId: string) {
