@@ -18,8 +18,9 @@ export default async function ParqPage({
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-12">
-      <Link href="/" className="mb-8 flex items-center gap-3">
-        <Image src="/logo.png" alt="EVIVA" width={146} height={100} className="h-10 w-auto" />
+      {/* logada no Clube, o logo volta para o Clube dela; sem conta, para o site */}
+      <Link href={user ? "/clube/app" : "/"} className="mb-8 flex items-center gap-3">
+        <Image src="/logo.png" alt="EVIVA" width={600} height={212} className="h-10 w-auto" />
       </Link>
       <h1 className="display text-3xl text-white">Sua ficha de saúde (PARQ)</h1>
       <p className="mt-2 mb-8 text-neutral-400">

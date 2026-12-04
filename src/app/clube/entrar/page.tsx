@@ -11,7 +11,7 @@ export default async function EntrarPage() {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-12">
-      <Link href="/clube" className="mb-8 flex items-center gap-3">
+      <Link href="/" className="mb-8 flex items-center gap-3">
         <Image src="/logo.png" alt="EVIVA" width={600} height={212} className="h-9 w-auto" />
         <span className="display text-xl text-white">
           Clube <span className="text-brand">EVIVA</span>
