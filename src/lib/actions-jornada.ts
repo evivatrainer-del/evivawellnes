@@ -8,7 +8,7 @@ import { usuarioAtual } from "./auth";
 import { ADMIN_EMAILS } from "./config";
 import { supa, type User } from "./db";
 import { BLOCOS, TODAS, calcularPerfil, faltando, type Respostas } from "./anamnese";
-import { TIPOS_HABITO } from "./jardim";
+import { TIPOS_HABITO, nivelValido } from "./jardim";
 import { hojeBrt, marcarHabitoInterno, treinoPorId } from "./jornada";
 import { idDoYoutube } from "./youtube";
 import { habitoDoRegistro, validarRegistro } from "./registro";
@@ -62,6 +62,28 @@ export async function alternarHabito(tipo: string): Promise<{ marcado?: boolean;
   if (error) return { erro: "Não consegui marcar agora." };
   revalidatePath("/clube/app", "layout");
   return { marcado: true };
+}
+
+// Hábito com opções (Treino, Água, Meditação, Sono): grava COMO foi hoje.
+// nivel null = limpar a marcação do dia.
+export async function marcarNivelHabito(tipo: string, nivel: number | null): Promise<{ ok?: boolean; erro?: string }> {
+  const user = await usuarioAtual();
+  if (!user) return { erro: "Entre de novo." };
+  if (!TIPOS_HABITO.has(tipo)) return { erro: "Hábito desconhecido." };
+  const data = hojeBrt();
+  if (nivel == null) {
+    const { error } = await supa().from("habitos").delete().eq("user_id", user.id).eq("data", data).eq("tipo", tipo);
+    if (error) return { erro: "Não consegui salvar agora." };
+  } else {
+    if (!Number.isInteger(nivel) || !nivelValido(tipo, nivel)) return { erro: "Opção inválida." };
+    const { error } = await supa().from("habitos").upsert({ user_id: user.id, data, tipo, nivel }, { onConflict: "user_id,data,tipo" });
+    if (error) {
+      console.error("[HABITO_FALHOU]", error.message);
+      return { erro: "Não consegui salvar agora." };
+    }
+  }
+  revalidatePath("/clube/app", "layout");
+  return { ok: true };
 }
 
 

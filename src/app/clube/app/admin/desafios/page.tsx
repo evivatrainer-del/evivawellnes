@@ -44,7 +44,7 @@ export default async function DesafiosPage() {
                       <li key={c.user_id} className={`flex items-center justify-between rounded-lg border px-3 py-2 text-sm ${c.ganhou ? "border-verde/50 bg-verde/10" : "border-gray-800"}`}>
                         <span className="min-w-0 truncate text-gray-200">{i + 1}. {c.nome}</span>
                         <span className="shrink-0 tabular-nums text-gray-400">
-                          {c.dias} {c.dias === 1 ? "dia" : "dias"} · {c.folhas} {c.folhas === 1 ? "folha" : "folhas"} {c.ganhou && <span className="ml-1 font-semibold text-verde">ganhou</span>}
+                          {c.dias} {c.dias === 1 ? "dia" : "dias"} · {Math.floor(c.folhas)} {Math.floor(c.folhas) === 1 ? "folha" : "folhas"} {c.ganhou && <span className="ml-1 font-semibold text-verde">ganhou</span>}
                         </span>
                       </li>
                     ))}

@@ -50,14 +50,19 @@ export async function anamnesesPorAluna(): Promise<Record<string, { concluida: b
 // Marca sem desmarcar (quando ela conclui um treino ou posta foto do treino).
 // Fica FORA do arquivo de server actions de propósito: recebe userId, e uma
 // action exportada assim poderia ser chamada do navegador para qualquer aluna.
+// Registrar o treino de hoje vale como "Completo": se ela tinha marcado
+// "Não fiz", sobe; se tinha marcado "Incompleto" de propósito, respeita.
 export async function marcarHabitoInterno(userId: string, tipo: string) {
-  await supa().from("habitos").upsert({ user_id: userId, data: hojeBrt(), tipo }, { onConflict: "user_id,data,tipo", ignoreDuplicates: true });
+  const data = hojeBrt();
+  const ja = await supa().from("habitos").select("nivel").eq("user_id", userId).eq("data", data).eq("tipo", tipo).maybeSingle();
+  if (ja.data && (ja.data.nivel == null || ja.data.nivel >= 2)) return;
+  await supa().from("habitos").upsert({ user_id: userId, data, tipo, nivel: null }, { onConflict: "user_id,data,tipo" });
 }
 
 export async function habitosNoPeriodo(userId: string, de: string, ate: string) {
-  const { data, error } = await supa().from("habitos").select("data, tipo").eq("user_id", userId).gte("data", de).lte("data", ate);
+  const { data, error } = await supa().from("habitos").select("data, tipo, nivel").eq("user_id", userId).gte("data", de).lte("data", ate);
   if (error) return [];
-  return (data ?? []) as { data: string; tipo: string }[];
+  return (data ?? []) as { data: string; tipo: string; nivel: number | null }[];
 }
 
 export async function ultimoHabitoPorAluna(): Promise<Record<string, string>> {

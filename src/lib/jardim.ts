@@ -25,25 +25,84 @@
 
 export type TipoHabito = "treino" | "alimentacao" | "agua" | "movimento" | "mobilidade" | "mente" | "sono";
 
-export const HABITOS: { tipo: TipoHabito; rotulo: string; dica: string }[] = [
-  { tipo: "treino", rotulo: "Treinei", dica: "O treino do dia ou o do seu plano" },
+// Hábito COM opções (pedido das fundadoras, 07/12/2026): em vez de só "fiz",
+// a aluna diz COMO foi. nivel 3 = o melhor, 2 = no meio, 1 = não fez / ruim.
+// Peso na árvore: 3 → 1 folha · 2 → meia folha · 1 → nada (é registro honesto,
+// não cuidado). Hábito sem opções grava nivel null, que vale como 3.
+export type Opcao = { nivel: 1 | 2 | 3; rotulo: string };
+
+export const HABITOS: { tipo: TipoHabito; rotulo: string; dica: string; opcoes?: Opcao[] }[] = [
+  {
+    tipo: "treino",
+    rotulo: "Treino",
+    dica: "O treino do dia ou o do seu plano",
+    opcoes: [
+      { nivel: 3, rotulo: "Completo" },
+      { nivel: 2, rotulo: "Incompleto" },
+      { nivel: 1, rotulo: "Não fiz" },
+    ],
+  },
   { tipo: "alimentacao", rotulo: "Comi bem", dica: "Comida de verdade e proteína nas refeições" },
-  { tipo: "agua", rotulo: "Bebi água", dica: "Uns 2 litros ao longo do dia" },
+  {
+    tipo: "agua",
+    rotulo: "Água",
+    dica: "Uns 2 litros ao longo do dia",
+    opcoes: [
+      { nivel: 3, rotulo: "Suficiente" },
+      { nivel: 2, rotulo: "Médio" },
+      { nivel: 1, rotulo: "Insuficiente" },
+    ],
+  },
   { tipo: "movimento", rotulo: "Me movimentei", dica: "Caminhada, bike, escada, brincar com os filhos" },
   { tipo: "mobilidade", rotulo: "Mobilidade ou flow", dica: "Pelo menos 10 minutos" },
-  { tipo: "mente", rotulo: "Meditei ou respirei", dica: "5 minutos já contam" },
-  { tipo: "sono", rotulo: "Dormi bem", dica: "7 horas ou mais" },
+  {
+    tipo: "mente",
+    rotulo: "Meditação / conexão com você mesma",
+    dica: "5 minutos já contam",
+    opcoes: [
+      { nivel: 3, rotulo: "Feito" },
+      { nivel: 2, rotulo: "Feito com dificuldade" },
+      { nivel: 1, rotulo: "Não fiz" },
+    ],
+  },
+  {
+    tipo: "sono",
+    rotulo: "Sono",
+    dica: "7 horas ou mais",
+    opcoes: [
+      { nivel: 3, rotulo: "Adequado" },
+      { nivel: 2, rotulo: "Mediano" },
+      { nivel: 1, rotulo: "Ruim" },
+    ],
+  },
 ];
 
 export const TIPOS_HABITO = new Set<string>(HABITOS.map((h) => h.tipo));
+
+export type MarcaHabito = { data: string; tipo: string; nivel?: number | null };
+
+// Quanto a marcação faz a árvore crescer (0, 0.5 ou 1)
+export function pesoDoHabito(nivel: number | null | undefined): number {
+  if (nivel == null || nivel >= 3) return 1;
+  if (nivel === 2) return 0.5;
+  return 0;
+}
+
+// Conta como dia cuidado (desafio, sequência, perfil)? "Não fiz" não conta.
+export const contaComoCuidado = (h: { nivel?: number | null }) => pesoDoHabito(h.nivel) > 0;
+
+export function nivelValido(tipo: string, nivel: number): boolean {
+  const h = HABITOS.find((x) => x.tipo === tipo);
+  return !!h?.opcoes?.some((o) => o.nivel === nivel);
+}
 
 export type Estagio = "terra" | "semente" | "broto" | "folhas" | "flor";
 
 export function estagioDoDia(qtd: number): Estagio {
   if (qtd <= 0) return "terra";
-  if (qtd === 1) return "semente";
-  if (qtd === 2) return "broto";
-  if (qtd <= 4) return "folhas";
+  if (qtd < 2) return "semente";
+  if (qtd < 3) return "broto";
+  if (qtd < 5) return "folhas";
   return "flor";
 }
 
@@ -79,17 +138,19 @@ export function diasEntre(inicio: string, fim: string): string[] {
   return out;
 }
 
-// habitos: lista de {data, tipo} da aluna dentro da janela
-export function montarJardim(dias: string[], habitos: { data: string; tipo: string }[], hoje: string): Jardim {
-  const porDia = new Map<string, Set<string>>();
+// habitos: lista de {data, tipo, nivel} da aluna dentro da janela.
+// qtd do dia = soma dos pesos (pode ser fracionada: "Médio" vale meia folha).
+export function montarJardim(dias: string[], habitos: MarcaHabito[], hoje: string): Jardim {
+  const porDia = new Map<string, Map<string, number>>();
   for (const h of habitos) {
-    if (!porDia.has(h.data)) porDia.set(h.data, new Set());
-    porDia.get(h.data)!.add(h.tipo);
+    if (!porDia.has(h.data)) porDia.set(h.data, new Map());
+    porDia.get(h.data)!.set(h.tipo, pesoDoHabito(h.nivel));
   }
   const canteiros: Canteiro[] = dias.map((data) => {
-    const tipos = porDia.get(data) ?? new Set<string>();
-    const qtd = tipos.size;
-    return { data, qtd, treinou: tipos.has("treino"), estagio: estagioDoDia(qtd), futuro: data > hoje, hoje: data === hoje };
+    const pesos = porDia.get(data) ?? new Map<string, number>();
+    const qtd = [...pesos.values()].reduce((a, b) => a + b, 0);
+    const treinou = (pesos.get("treino") ?? 0) > 0;
+    return { data, qtd, treinou, estagio: estagioDoDia(qtd), futuro: data > hoje, hoje: data === hoje };
   });
 
   let arvores = 0;

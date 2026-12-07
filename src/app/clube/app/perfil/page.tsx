@@ -4,6 +4,7 @@ import { desafioAtivo, timePorId, datasDeCheckin, pontosNoDesafio } from "@/lib/
 import Link from "next/link";
 import { TrocarSenha } from "@/components/clube/TrocarSenha";
 import { habitosNoPeriodo, hojeBrt, registrosDaAluna, somarDias } from "@/lib/jornada";
+import { contaComoCuidado } from "@/lib/jardim";
 
 export const dynamic = "force-dynamic";
 
@@ -57,8 +58,9 @@ export default async function PerfilPage() {
   ]);
   // A sequência é de dias CUIDADOS (qualquer hábito da árvore ou foto postada),
   // a mesma régua da árvore — não só das fotos.
-  const datas = [...new Set([...fotos, ...habitos.map((h) => h.data)])];
-  const diasTreino = new Set([...habitos.filter((h) => h.tipo === "treino").map((h) => h.data)]);
+  const cuidados = habitos.filter(contaComoCuidado);
+  const datas = [...new Set([...fotos, ...cuidados.map((h) => h.data)])];
+  const diasTreino = new Set([...cuidados.filter((h) => h.tipo === "treino").map((h) => h.data)]);
   const placar = desafio
     ? await pontosNoDesafio(user.id, desafio.id)
     : { pontos: 0, checkins: 0 };

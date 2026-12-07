@@ -29,7 +29,7 @@ export default async function InicioPage() {
     aulaDoDia(hoje).then((r) => r.dia).catch(() => null),
     desafioAtual(),
   ]);
-  const marcadosHoje = habitos.filter((h) => h.data === hoje).map((h) => h.tipo);
+  const marcadosHoje = habitos.filter((h) => h.data === hoje).map((h) => ({ tipo: h.tipo, nivel: h.nivel }));
   const atual = montarJardim(janela.dias, habitos, hoje);
   const completo = jardimCompleto(janela.dias, hoje);
   const deHoje = treinos.filter((t) => t.data === hoje);

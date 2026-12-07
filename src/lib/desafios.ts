@@ -4,6 +4,7 @@
 //   sem_premio → só a jornada, sem prêmio
 // "Dia cuidado" = dia com pelo menos 1 hábito marcado (a régua da árvore).
 
+import { pesoDoHabito } from "./jardim";
 import { supa, type Challenge } from "./db";
 import { ADMIN_EMAILS } from "./config";
 
@@ -26,7 +27,8 @@ export type Classificada = { user_id: string; nome: string; dias: number; folhas
 
 export async function classificacao(d: Desafio): Promise<Classificada[]> {
   const [hab, users] = await Promise.all([
-    supa().from("habitos").select("user_id, data").gte("data", dia(d.inicio)).lte("data", dia(d.fim)),
+    // "Não fiz" (nivel 1) é registro, não cuidado: fica fora do desafio
+    supa().from("habitos").select("user_id, data, nivel").gte("data", dia(d.inicio)).lte("data", dia(d.fim)).or("nivel.is.null,nivel.gte.2"),
     supa().from("users").select("id, nome, email"),
   ]);
   const porAluna = new Map<string, { dias: Set<string>; folhas: number }>();
@@ -35,7 +37,7 @@ export async function classificacao(d: Desafio): Promise<Classificada[]> {
     if (!porAluna.has(k)) porAluna.set(k, { dias: new Set(), folhas: 0 });
     const a = porAluna.get(k)!;
     a.dias.add(h.data as string);
-    a.folhas++;
+    a.folhas += pesoDoHabito(h.nivel as number | null);
   }
   const nomes = new Map((users.data ?? []).map((u) => [u.id as string, u.nome as string]));
   const equipe = new Set((users.data ?? []).filter((u) => ADMIN_EMAILS.includes(u.email as string)).map((u) => u.id as string));

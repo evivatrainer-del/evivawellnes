@@ -21,13 +21,13 @@ function Semana({ j, hoje }: { j: TJardim; hoje: string }) {
         const circ = 2 * Math.PI * r;
         return (
           <div key={c.data} className="flex flex-col items-center gap-1">
-            <svg viewBox="0 0 40 40" className={`h-10 w-10 ${c.futuro ? "opacity-40" : ""}`} aria-label={`${c.qtd} hábitos`}>
+            <svg viewBox="0 0 40 40" className={`h-10 w-10 ${c.futuro ? "opacity-40" : ""}`} aria-label={`${Math.floor(c.qtd)} folhas`}>
               <circle cx="20" cy="20" r={r} fill="none" stroke="#3a3037" strokeWidth="4" />
               {c.qtd > 0 && (
                 <circle cx="20" cy="20" r={r} fill="none" stroke={c.treinou ? "#c992a4" : "#7caa8b"} strokeWidth="4" strokeLinecap="round" strokeDasharray={`${circ * frac} ${circ}`} transform="rotate(-90 20 20)" />
               )}
               <text x="20" y="24.5" textAnchor="middle" fontSize="12" fontWeight="600" fill={c.qtd ? "#f3efe8" : "#877980"} fontFamily="var(--font-montserrat), sans-serif">
-                {c.qtd || ""}
+                {Math.floor(c.qtd) || ""}
               </text>
             </svg>
             <span className={`text-[10px] font-semibold ${c.hoje ? "text-indigo-300" : "text-neutral-500"}`}>{c.hoje ? "Hoje" : DIAS[i]}</span>
@@ -82,7 +82,7 @@ export function Jardim({ atual, completo, hoje, compacto = false }: { atual: TJa
       {!compacto && (
         <div className="mt-3 grid grid-cols-4 gap-2 text-center">
           {[
-            ["Folhas", previa ? completo.sementes : atual.sementes],
+            ["Folhas", Math.floor(previa ? completo.sementes : atual.sementes)],
             ["Flores", previa ? estCompleto.diasTreino : est.diasTreino],
             ["Borboletas", previa ? completo.arvores : atual.arvores],
             ["Sequência", previa ? completo.canteiros.length : atual.sequencia],

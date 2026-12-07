@@ -21,6 +21,9 @@ create table if not exists habitos (
   primary key (user_id, data, tipo)
 );
 create index if not exists idx_habitos_data on habitos (data);
+-- 07/12/2026: hábitos com opções (Treino, Água, Meditação, Sono).
+-- nivel 3 = melhor · 2 = no meio · 1 = não fez/ruim · null = hábito simples marcado
+alter table habitos add column if not exists nivel smallint check (nivel between 1 and 3);
 alter table habitos enable row level security;
 
 -- 3) Repertório de vídeos (YouTube) que as coaches montam no admin
