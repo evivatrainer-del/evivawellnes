@@ -56,7 +56,7 @@ export function AcessoAluna({ aluna, hoje, historico }: { aluna: Aluna; hoje: st
   const zapAtraso = ativo ? whatsappDaAluna(aluna.whatsapp, mensagemAtraso(aluna.nome, ativo, aluna.plano_validade)) : null;
 
   return (
-    <section className="rounded-2xl border border-gray-800 p-5" id="plano">
+    <section className="@container rounded-2xl border border-gray-800 p-5" id="plano">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-nacelle text-lg font-semibold text-indigo-400">Plano e acesso</h2>
         <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${COR[sit]}`}>{ROTULO_SITUACAO[sit]}</span>
@@ -79,7 +79,7 @@ export function AcessoAluna({ aluna, hoje, historico }: { aluna: Aluna; hoje: st
       </p>
 
       {/* liberar / trocar plano */}
-      <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_auto_auto] sm:items-end">
+      <div className="mt-4 grid gap-2 @lg:grid-cols-[1fr_auto_auto] @lg:items-end">
         <label className="text-xs text-gray-500">
           Plano
           <select value={plano} onChange={(e) => setPlano(e.target.value)} className="field mt-1 w-full">

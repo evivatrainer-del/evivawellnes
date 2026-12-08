@@ -46,3 +46,15 @@ export type AcoesCrmSite = {
   ficha: (id: string, ficha: FichaCrm) => Promise<{ erro?: string } | void>;
   excluir: (id: string) => Promise<{ erro?: string } | void>;
 };
+
+// EVIVA: conta da aluna no Clube ligada ao lead (pelo e-mail ou WhatsApp).
+export type ContaCrm = {
+  id: string;
+  nome: string;
+  email: string;
+  whatsapp: string;
+  plano_escolhido: string | null;
+  plano_ativo: string | null;
+  plano_validade: string | null;
+  plano_pausado: boolean;
+};

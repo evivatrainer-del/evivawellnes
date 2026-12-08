@@ -6,9 +6,10 @@
 import { CRM_TEXTOS, exibirInteresse, GRADE_EXPERIMENTAL, listarCoachesCrm, listarFechadasCrm, MARCA, STATUS_CRM, UI } from "@/modulos/ponte";
 import { lerPrazosCrm } from "./db";
 import { KanbanCrm } from "./Kanban";
-import type { LeadCrm } from "./tipos";
+import type { ContaCrm, LeadCrm } from "./tipos";
 
-export async function CrmAdmin({ leads, agora }: { leads: LeadCrm[]; agora: number }) {
+// EVIVA: `contas` liga o card à conta da aluna no Clube (plano e acesso no próprio card).
+export async function CrmAdmin({ leads, agora, contas = {}, hoje }: { leads: LeadCrm[]; agora: number; contas?: Record<string, ContaCrm>; hoje: string }) {
   const [prazos, coaches, fechadas] = await Promise.all([lerPrazosCrm(), listarCoachesCrm().catch(() => []), listarFechadasCrm().catch(() => [])]);
   const comExibir = leads.map((l) => ({ ...l, interesse_exibir: exibirInteresse ? exibirInteresse(l) : null }));
   return (
@@ -24,6 +25,8 @@ export async function CrmAdmin({ leads, agora }: { leads: LeadCrm[]; agora: numb
       marca={MARCA.de}
       botao={UI.botao}
       textos={CRM_TEXTOS}
+      contas={contas}
+      hoje={hoje}
     />
   );
 }

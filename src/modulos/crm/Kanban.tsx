@@ -13,7 +13,31 @@ import { cortarColuna, filtrar, interesseSemTentativa, paradosDa, PODE_REAGENDAR
 import { BarraCrm, DicaObservacao, ParadosDaColuna, Reagendar, SelosLead, SugerePerdido, VerMais } from "./Pecas";
 import { excluirLeadAction, fichaLeadAction, moverLeadAction, observacaoLeadAction, type LeadReagendado } from "./actions";
 import type { Fechada, GradeExperimental } from "./reagendar";
-import type { CoachCrm, ColunaCrm, FichaCrm, LeadCrm, TextosCrm } from "./tipos";
+import type { CoachCrm, ColunaCrm, ContaCrm, FichaCrm, LeadCrm, TextosCrm } from "./tipos";
+import Link from "next/link";
+import { AcessoAluna } from "@/components/clube/AcessoAluna";
+import { ROTULO_SITUACAO, situacaoPlano, type Situacao } from "@/lib/acesso";
+import { planoPorId } from "@/lib/investimento";
+
+// EVIVA: selo do plano no card (só quando ela já tem conta no Clube).
+const COR_PLANO: Record<Situacao, string> = {
+  gratuito: "bg-neutral-800 text-neutral-300",
+  aguardando: "bg-amber-500/15 text-amber-200",
+  ativo: "bg-emerald-500/15 text-emerald-300",
+  vence_logo: "bg-amber-500/15 text-amber-200",
+  vencido: "bg-red-500/15 text-red-300",
+  pausado: "bg-neutral-700 text-neutral-200",
+};
+function SeloPlano({ conta, hoje }: { conta: ContaCrm; hoje: string }) {
+  const sit = situacaoPlano(conta, hoje);
+  const nome = planoPorId(sit === "aguardando" ? conta.plano_escolhido : conta.plano_ativo)?.nome;
+  return (
+    <span className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${COR_PLANO[sit]}`} data-selo-plano>
+      {ROTULO_SITUACAO[sit]}
+      {nome && sit !== "gratuito" ? ` · ${nome}` : ""}
+    </span>
+  );
+}
 
 const soDigitos = (v: string) => v.replace(/\D/g, "");
 const mascaraCpf = (v: string) =>
@@ -57,8 +81,12 @@ function Card({
   onDragStart,
   onDragEnd,
   onAbrir,
+  conta,
+  hoje,
 }: {
   l: LeadCrm;
+  conta?: ContaCrm;
+  hoje: string;
   umDia: number;
   agora: number;
   prazos: Prazos;
@@ -107,6 +135,7 @@ function Card({
         </div>
         <p className="break-words text-xs text-neutral-400">{exibir(l)}</p>
         <SelosLead l={l} agora={agora} prazos={prazos} />
+        {conta && <SeloPlano conta={conta} hoje={hoje} />}
       </div>
     </div>
   );
@@ -181,6 +210,8 @@ type Contexto = {
   marca: string;
   botao: string;
   textos: TextosCrm;
+  contas: Record<string, ContaCrm>;
+  hoje: string;
 };
 
 function ModalLead({
@@ -252,6 +283,21 @@ function ModalLead({
         </p>
 
         <FichaLead key={l.id} l={l} botaoSec={BOTAO_SEC} onSalvar={onSalvarFicha} />
+
+        <div className="mt-4" data-plano-crm>
+          {ctx.contas[l.id] ? (
+            <>
+              <AcessoAluna key={`plano-${l.id}`} aluna={ctx.contas[l.id]} hoje={ctx.hoje} historico={[]} />
+              <Link href={`/clube/app/admin/alunas/${ctx.contas[l.id].id}`} className="mt-2 inline-block text-xs text-neutral-500 underline hover:text-brand">
+                Abrir a ficha completa (treinos e histórico do plano)
+              </Link>
+            </>
+          ) : (
+            <p className="rounded-2xl border border-dashed border-neutral-800 p-3 text-sm text-neutral-500">
+              Plano: ela ainda não criou a conta no Clube. Assim que entrar com este e-mail ou WhatsApp, o plano aparece aqui para liberar.
+            </p>
+          )}
+        </div>
 
         {(l.objetivo || l.experiencia || temLesao) && (
           <div className="mt-3 flex flex-col gap-1.5 text-sm text-neutral-300">
@@ -421,7 +467,7 @@ export function KanbanCrm({
   const visiveis = filtrar(leads, filtro, agora, prazos);
   const porColuna = (status: string) => visiveis.filter((l) => (l.status || "novo") === status);
   const trocar = (status: string) => setAbertas((a) => ({ ...a, [status]: !a[status] }));
-  const cardProps = { umDia, agora, prazos, arrastando, onDragStart, onDragEnd: () => setArrastando(null), onAbrir: setAbertoId };
+  const cardProps = { hoje: ctx.hoje, umDia, agora, prazos, arrastando, onDragStart, onDragEnd: () => setArrastando(null), onAbrir: setAbertoId };
 
   return (
     <div data-crm>
@@ -474,7 +520,7 @@ export function KanbanCrm({
               </p>
               <div className="flex flex-col gap-2">
                 {cortarColuna(doColuna, filtro, !!abertas[col.status], agora).map((l) => (
-                  <Card key={l.id} l={l} {...cardProps} />
+                  <Card key={l.id} l={l} conta={ctx.contas[l.id]} {...cardProps} />
                 ))}
                 <VerMais status={col.status} total={doColuna.length} aberta={!!abertas[col.status]} onTrocar={() => trocar(col.status)} />
                 {doColuna.length === 0 && <div className="rounded-2xl border border-dashed border-neutral-800 p-3 text-center text-xs text-neutral-600">vazio</div>}
@@ -501,7 +547,7 @@ export function KanbanCrm({
         </div>
         <div className="mt-3 flex flex-col gap-2">
           {cortarColuna(porColuna(abaMobile), filtro, !!abertas[abaMobile], agora).map((l) => (
-            <Card key={l.id} l={l} {...cardProps} />
+            <Card key={l.id} l={l} conta={ctx.contas[l.id]} {...cardProps} />
           ))}
           <VerMais status={abaMobile} total={porColuna(abaMobile).length} aberta={!!abertas[abaMobile]} onTrocar={() => trocar(abaMobile)} />
           {porColuna(abaMobile).length === 0 && <div className="rounded-2xl border border-dashed border-neutral-800 p-4 text-center text-xs text-neutral-600">vazio</div>}

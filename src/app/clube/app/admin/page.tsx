@@ -20,6 +20,7 @@ import { CrmAdmin } from "@/modulos/crm/CrmAdmin";
 import { PainelPlanos } from "@/components/clube/PainelPlanos";
 import { hojeSP, situacaoPlano } from "@/lib/acesso";
 import { listarTodosLeads } from "@/modulos/crm/db";
+import { contasDosLeads } from "@/lib/contas-crm";
 
 export const dynamic = "force-dynamic";
 
@@ -186,7 +187,7 @@ export default async function AdminPage() {
             aparece aqui na hora, com a fase da vida e o objetivo dela.
           </p>
         ) : (
-          <CrmAdmin leads={leads} agora={agora} />
+          <CrmAdmin leads={leads} agora={agora} contas={contasDosLeads(leads, alunas)} hoje={hojeBr} />
         )}
       </div>
     </div>
