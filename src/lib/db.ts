@@ -25,6 +25,8 @@ export type User = {
   ja_treina: boolean;
   team_id: string | null;
   criado_em: string;
+  plano_escolhido?: string | null;
+  plano_escolhido_em?: string | null;
 };
 
 export type Team = {
@@ -284,13 +286,14 @@ export type Atleta = {
   email: string;
   whatsapp: string;
   criado_em: string;
+  plano_escolhido: string | null;
 };
 
 // Lista para o admin destravar quem esqueceu a senha (sem trazer o hash junto)
 export async function listarAtletas(): Promise<Atleta[]> {
   const { data, error } = await supa()
     .from("users")
-    .select("id, nome, email, whatsapp, criado_em")
+    .select("id, nome, email, whatsapp, criado_em, plano_escolhido")
     .order("nome");
   if (error) return [];
   return (data ?? []) as Atleta[];

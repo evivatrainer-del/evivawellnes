@@ -10,6 +10,7 @@ import { Jardim } from "@/components/clube/Jardim";
 import { aulaDoDia } from "@/modulos/tvbox/db";
 import { CardDesafio } from "@/components/clube/CardDesafio";
 import { desafioAtual } from "@/lib/desafios";
+import { ehEquipe } from "@/lib/equipe";
 
 export const dynamic = "force-dynamic";
 
@@ -58,6 +59,15 @@ export default async function InicioPage() {
             Uns 8 minutos sobre você, sua fase da vida e seu corpo. É com ela que a Lu e a Karla montam o seu treino.
           </p>
           <span className="btn-brand mt-3 w-full">{anamnese ? "Continuar de onde parei" : "Começar agora"} -&gt;</span>
+        </Link>
+      )}
+
+      {anamnese?.concluida && !user.plano_escolhido && !ehEquipe(user) && (
+        <Link href="/clube/app/investimento" className="block rounded-2xl border border-indigo-400/60 bg-indigo-500/15 p-4">
+          <p className={rotulo}>Próximo passo</p>
+          <p className="mt-1 font-nacelle text-2xl font-semibold text-gray-100">Escolha o seu plano</p>
+          <p className="mt-1 text-sm text-indigo-200/75">Veja os planos EVIVA, aceite o seu e chame a Lu no WhatsApp para o pagamento.</p>
+          <span className="btn-brand mt-3 w-full">Ver os planos -&gt;</span>
         </Link>
       )}
 

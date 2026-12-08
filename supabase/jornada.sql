@@ -55,3 +55,7 @@ create index if not exists idx_treinos_aluna on treinos (user_id, data desc);
 alter table treinos enable row level security;
 
 grant all on anamneses, habitos, videos, treinos to service_role;
+
+-- 08/12/2026: plano de investimento escolhido pela aluna (pagamento com a Lu no WhatsApp)
+alter table users add column if not exists plano_escolhido text;
+alter table users add column if not exists plano_escolhido_em timestamptz;

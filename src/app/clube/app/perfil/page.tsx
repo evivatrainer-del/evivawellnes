@@ -155,6 +155,7 @@ export default async function PerfilPage() {
         <Link href="/clube/app/anamnese" className="btn-ghost !text-xs">Minha anamnese</Link>
         <Link href="/parq" className="btn-ghost !text-xs">Ficha de saúde (PARQ)</Link>
         <Link href="/clube/app/plano" className="btn-ghost !text-xs">Meu plano</Link>
+        <Link href="/clube/app/investimento" className="btn-ghost !text-xs">Planos e investimento</Link>
         <Link href="/clube/app/selecao" className="btn-ghost !text-xs">Minha equipe</Link>
       </div>
       <TrocarSenha />

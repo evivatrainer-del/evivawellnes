@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { planoPorId } from "@/lib/investimento";
 import { redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/auth";
 import { listarAtletas } from "@/lib/db";
@@ -48,6 +49,9 @@ export default async function AlunasPage() {
                   <p className="mt-0.5 text-xs text-gray-500">
                     {p ? `${FASES[p.fase]} · ${p.objetivo || "—"}` : a.email}
                     {p?.alertas.length ? ` · ${p.alertas.length} alerta${p.alertas.length > 1 ? "s" : ""}` : ""}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-indigo-200/70">
+                    {planoPorId(a.plano_escolhido) ? `Plano: ${planoPorId(a.plano_escolhido)!.nome}` : "Sem plano escolhido"}
                   </p>
                   <p className={`mt-0.5 text-[11px] ${sumida(ultimo[a.id]) ? "text-amber-300/80" : "text-verde"}`}>
                     {ultimo[a.id] ? `Cuidou do jardim em ${ultimo[a.id].split("-").reverse().slice(0, 2).join("/")}` : "Ainda não cuidou do jardim"}

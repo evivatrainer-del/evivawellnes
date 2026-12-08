@@ -11,6 +11,7 @@ import { BLOCOS, TODAS, calcularPerfil, faltando, type Respostas } from "./anamn
 import { TIPOS_HABITO, nivelValido } from "./jardim";
 import { hojeBrt, marcarHabitoInterno, treinoPorId } from "./jornada";
 import { idDoYoutube } from "./youtube";
+import { planoPorId } from "./investimento";
 import { habitoDoRegistro, validarRegistro } from "./registro";
 
 const ehEquipe = (u: User | null) => !!u && (ADMIN_EMAILS.includes(u.email) || (u as { coach?: boolean }).coach === true);
@@ -250,4 +251,20 @@ export async function ativarDesafio(id: string, ativo: boolean): Promise<void> {
   if (ativo) await supa().from("challenges").update({ ativo: false }).neq("id", id);
   await supa().from("challenges").update({ ativo }).eq("id", id);
   revalidatePath("/clube", "layout");
+}
+
+// ------------------------------------------------------------ investimento --
+// A aluna aceita um plano. Grava a escolha (a equipe vê no admin) e a tela
+// libera o botão de chamar a Lu no WhatsApp para pagar.
+export async function escolherPlanoInvestimento(id: string): Promise<{ ok?: boolean; erro?: string }> {
+  const user = await usuarioAtual();
+  if (!user) return { erro: "Entre de novo." };
+  if (!planoPorId(id)) return { erro: "Plano desconhecido." };
+  const { error } = await supa().from("users").update({ plano_escolhido: id, plano_escolhido_em: new Date().toISOString() }).eq("id", user.id);
+  if (error) {
+    console.error("[PLANO_FALHOU]", error.message);
+    return { erro: "Não consegui salvar sua escolha agora. Tenta de novo." };
+  }
+  revalidatePath("/clube/app", "layout");
+  return { ok: true };
 }

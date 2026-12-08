@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { planoPorId, reais } from "@/lib/investimento";
 import { notFound, redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/auth";
 import { listarAtletas } from "@/lib/db";
@@ -46,6 +47,11 @@ export default async function AlunaAdminPage({ params }: { params: Promise<{ id:
             <p className="text-sm text-gray-500">
               {aluna.email}
               {p?.idade ? ` · ${p.idade} anos` : ""}
+            </p>
+            <p className="mt-0.5 text-xs text-indigo-200/80">
+              {planoPorId(aluna.plano_escolhido)
+                ? `Escolheu: ${planoPorId(aluna.plano_escolhido)!.nome} · ${reais(planoPorId(aluna.plano_escolhido)!.preco)}/mês (pagamento com a Lu no WhatsApp)`
+                : "Ainda não escolheu o plano de investimento"}
             </p>
           </div>
           <div className="flex gap-2">

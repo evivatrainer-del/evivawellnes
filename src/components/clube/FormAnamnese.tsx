@@ -121,6 +121,11 @@ export function FormAnamnese({ nome, inicial, jaConcluida }: { nome: string; ini
           <p className="mt-1 text-sm text-neutral-400">São 7 perguntas e a sua assinatura. É o que garante que você pode treinar com segurança.</p>
           <Link href="/parq" className="btn-brand mt-3 w-full">Assinar meu PARQ -&gt;</Link>
         </div>
+        <div className="mt-3 rounded-2xl border border-line bg-panel p-4 text-left">
+          <p className="font-semibold text-gray-100">Escolha o seu plano</p>
+          <p className="mt-1 text-sm text-neutral-400">Mobilidade, condicionamento, corrida, força ou o plano completo. Depois é só chamar a Lu no WhatsApp para o pagamento.</p>
+          <Link href="/clube/app/investimento" className="btn-ghost mt-3 w-full">Ver os planos -&gt;</Link>
+        </div>
         <Link href="/clube/app" className="btn-ghost mt-3 w-full">Ir para o meu dia</Link>
       </div>
     );
