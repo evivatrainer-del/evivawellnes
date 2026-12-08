@@ -50,7 +50,7 @@ export async function pausarAcesso(userId: string, pausar: boolean, q: Quem): Pr
 }
 
 export async function voltarAoGratuito(userId: string, q: Quem): Promise<{ erro?: string }> {
-  const { error } = await supa().from("users").update({ plano_ativo: null, plano_validade: null, plano_pausado: false }).eq("id", userId);
+  const { error } = await supa().from("users").update({ plano_ativo: null, plano_validade: null, plano_pausado: false, plano_escolhido: null }).eq("id", userId);
   if (error) return { erro: "Não consegui salvar agora." };
   await registrar(userId, "gratuito", null, null, q);
   return {};

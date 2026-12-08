@@ -10,7 +10,7 @@ import { Jardim } from "@/components/clube/Jardim";
 import { aulaDoDia } from "@/modulos/tvbox/db";
 import { CardDesafio } from "@/components/clube/CardDesafio";
 import { desafioAtual } from "@/lib/desafios";
-import { temPlano } from "@/lib/acesso";
+import { dataBR, planoVencido, temPlano } from "@/lib/acesso";
 import { planoPorId, whatsappLu } from "@/lib/investimento";
 
 export const dynamic = "force-dynamic";
@@ -39,6 +39,17 @@ export default async function InicioPage() {
   const nivel = anamnese?.perfil?.nivel;
   const liberado = temPlano(user);
   const pedido = planoPorId(user.plano_escolhido);
+  const contratado = planoPorId(user.plano_ativo);
+  const vencido = planoVencido(user);
+  const pausado = !!contratado && !!user.plano_pausado && !vencido;
+  // título, texto e mensagem do quadro do plano, conforme a situação
+  const quadro = vencido
+    ? { rotulo: "Seu plano", titulo: `${contratado!.nome} venceu`, texto: `Venceu em ${dataBR(user.plano_validade!)}. Treinos, comunidade e desafios voltam assim que você renovar com a Lu.`, zap: `Oi, Lu! Meu ${contratado!.nome} no Clube EVIVA venceu e quero renovar.` }
+    : pausado
+      ? { rotulo: "Seu plano", titulo: "Acesso pausado", texto: "Seu acesso aos treinos e à comunidade está pausado. Fale com a Lu para retomar.", zap: "Oi, Lu! Meu acesso no Clube EVIVA está pausado, pode me ajudar?" }
+      : pedido
+        ? { rotulo: "Seu plano", titulo: `${pedido.nome}: falta liberar`, texto: "Assim que o pagamento for confirmado, a Lu libera treinos, comunidade e o resto do Clube.", zap: `Oi, Lu! Escolhi o ${pedido.nome} no Clube EVIVA e quero liberar meu acesso.` }
+        : null;
 
   return (
     <div className="flex flex-col gap-5">
@@ -54,29 +65,22 @@ export default async function InicioPage() {
 
       {!liberado && (
         <section className="rounded-2xl border border-indigo-400/60 bg-indigo-500/15 p-4">
-          <p className={rotulo}>{pedido ? "Seu plano" : "Plano gratuito"}</p>
-          <p className="mt-1 font-nacelle text-2xl font-semibold text-gray-100">
-            {pedido ? `${pedido.nome}: falta liberar` : "Escolha o seu plano"}
-          </p>
+          <p className={rotulo}>{quadro ? quadro.rotulo : "Plano gratuito"}</p>
+          <p className="mt-1 font-nacelle text-2xl font-semibold text-gray-100">{quadro ? quadro.titulo : "Escolha o seu plano"}</p>
           <p className="mt-1 text-sm text-indigo-200/75">
-            {pedido
-              ? "Assim que o pagamento for confirmado, a Lu libera treinos, comunidade e o resto do Clube."
-              : "No gratuito você cuida da sua árvore. Treinos, comunidade e desafios abrem com um plano."}
+            {quadro ? quadro.texto : "No gratuito você cuida da sua árvore. Treinos, comunidade e desafios abrem com um plano."}
           </p>
-          {pedido ? (
-            <a
-              href={whatsappLu(`Oi, Lu! Escolhi o ${pedido.nome} no Clube EVIVA e quero liberar meu acesso.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-brand mt-3 w-full"
-            >
+          {quadro ? (
+            <a href={whatsappLu(quadro.zap)} target="_blank" rel="noopener noreferrer" className="btn-brand mt-3 w-full">
               Falar com a Lu no WhatsApp
             </a>
           ) : (
             <Link href="/clube/app/investimento" className="btn-brand mt-3 w-full">Ver os planos -&gt;</Link>
           )}
-          {pedido && (
-            <Link href="/clube/app/investimento" className="mt-2 block text-center text-xs text-indigo-200/70 underline">Trocar de plano</Link>
+          {quadro && (
+            <Link href="/clube/app/investimento" className="mt-2 block text-center text-xs text-indigo-200/70 underline">
+              {pedido && !vencido && !pausado ? "Trocar de plano" : "Ver os planos"}
+            </Link>
           )}
         </section>
       )}
