@@ -17,6 +17,8 @@ import { Funil } from "@/components/clube/Funil";
 import { PainelAdmin } from "@/components/clube/PainelAdmin";
 import { PainelIndicacoes, resumoIndicacoes } from "@/modulos/indicacoes/PainelIndicacoes";
 import { CrmAdmin } from "@/modulos/crm/CrmAdmin";
+import { PainelPlanos } from "@/components/clube/PainelPlanos";
+import { hojeSP, situacaoPlano } from "@/lib/acesso";
 import { listarTodosLeads } from "@/modulos/crm/db";
 
 export const dynamic = "force-dynamic";
@@ -51,8 +53,12 @@ export default async function AdminPage() {
   const umDia = agora - 24 * 3600_000;
   const novos = leads.filter((l) => new Date(l.criado_em).getTime() > umDia).length;
   const parqsComRisco = parqs.filter((p) => CHAVES_PARQ.some((c) => p.respostas?.[c])).length;
+  const hojeBr = hojeSP();
+  const alunas = atletas.filter((a) => !ADMIN_EMAILS.includes(a.email));
+  const emAtraso = alunas.filter((a) => situacaoPlano(a, hojeBr) === "vencido").length;
 
   const STATS: { rotulo: string; valor: number; destaque?: boolean; href?: string }[] = [
+    { rotulo: "Planos em atraso", valor: emAtraso, destaque: emAtraso > 0, href: "#planos" },
     { rotulo: "Interessadas", valor: leads.length, href: "#leads-kanban" },
     { rotulo: "Nas últimas 24h", valor: novos, href: "#leads-kanban" },
     { rotulo: "Alunas no Clube", valor: numeros.atletas, href: "/clube/app/ranking" },
@@ -133,7 +139,7 @@ export default async function AdminPage() {
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+        <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
           {STATS.map((s) => {
             const conteudo = (
               <div className="h-full rounded-[inherit] bg-gray-950 p-3">
@@ -164,6 +170,8 @@ export default async function AdminPage() {
             );
           })}
         </div>
+
+        <PainelPlanos alunas={alunas} hoje={hojeBr} />
 
         <h2
           id="leads-kanban"

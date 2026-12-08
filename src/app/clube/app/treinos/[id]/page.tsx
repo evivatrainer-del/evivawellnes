@@ -8,12 +8,15 @@ import { embed, idsNoTexto, semLinksYoutube } from "@/lib/youtube";
 import { RegistrarTreino } from "@/components/clube/RegistrarTreino";
 import { tipoDaModalidade } from "@/lib/registro";
 import { ADMIN_EMAILS } from "@/lib/config";
+import { temPlano } from "@/lib/acesso";
+import { Bloqueado } from "@/components/clube/Bloqueado";
 
 export const dynamic = "force-dynamic";
 
 export default async function TreinoPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return <Bloqueado user={user} area="Treinos" />;
   const { id } = await params;
   const t = await treinoPorId(id);
   const equipe = ADMIN_EMAILS.includes(user.email) || (user as { coach?: boolean }).coach === true;

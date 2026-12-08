@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { planoPorId } from "@/lib/investimento";
+import { ROTULO_SITUACAO, hojeSP, situacaoPlano } from "@/lib/acesso";
 import { redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/auth";
 import { listarAtletas } from "@/lib/db";
@@ -50,8 +51,9 @@ export default async function AlunasPage() {
                     {p ? `${FASES[p.fase]} · ${p.objetivo || "—"}` : a.email}
                     {p?.alertas.length ? ` · ${p.alertas.length} alerta${p.alertas.length > 1 ? "s" : ""}` : ""}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-indigo-200/70">
-                    {planoPorId(a.plano_escolhido) ? `Plano: ${planoPorId(a.plano_escolhido)!.nome}` : "Sem plano escolhido"}
+                  <p className={`mt-0.5 text-[11px] ${situacaoPlano(a, hojeSP()) === "vencido" ? "font-semibold text-red-300" : "text-indigo-200/70"}`}>
+                    {ROTULO_SITUACAO[situacaoPlano(a, hojeSP())]}
+                    {planoPorId(a.plano_ativo ?? a.plano_escolhido) ? ` · ${planoPorId(a.plano_ativo ?? a.plano_escolhido)!.nome}` : ""}
                   </p>
                   <p className={`mt-0.5 text-[11px] ${sumida(ultimo[a.id]) ? "text-amber-300/80" : "text-verde"}`}>
                     {ultimo[a.id] ? `Cuidou do jardim em ${ultimo[a.id].split("-").reverse().slice(0, 2).join("/")}` : "Ainda não cuidou do jardim"}

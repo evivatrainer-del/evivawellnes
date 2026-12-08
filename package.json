@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/compartilhar/*.test.ts"
+    "test": "tsx --test src/lib/compartilhar/*.test.ts src/lib/acesso.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.2",

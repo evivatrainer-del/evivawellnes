@@ -59,3 +59,27 @@ grant all on anamneses, habitos, videos, treinos to service_role;
 -- 08/12/2026: plano de investimento escolhido pela aluna (pagamento com a Lu no WhatsApp)
 alter table users add column if not exists plano_escolhido text;
 alter table users add column if not exists plano_escolhido_em timestamptz;
+
+-- 08/12/2026: plano LIBERADO pela admin (null = gratuito: só "Cuide da sua árvore").
+-- plano_escolhido é o pedido da aluna; plano_ativo é o que a equipe confirmou.
+alter table users add column if not exists plano_ativo text;
+alter table users add column if not exists plano_ativo_em timestamptz;
+-- validade do plano liberado (último dia com acesso); vencido volta ao gratuito
+alter table users add column if not exists plano_validade date;
+-- acesso pausado pela admin (temporário, sem mexer no plano nem na validade)
+alter table users add column if not exists plano_pausado boolean not null default false;
+-- histórico de tudo que mexe no plano (manual hoje; o meio de pagamento grava aqui depois)
+create table if not exists plano_historico (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references users(id) on delete cascade,
+  acao text not null,           -- liberar | renovar | pausar | retomar | gratuito
+  plano text,
+  validade date,
+  origem text not null default 'manual',  -- manual | pagamento
+  por text,                     -- e-mail da admin (ou o gateway)
+  obs text,
+  criado_em timestamptz not null default now()
+);
+create index if not exists idx_plano_historico_user on plano_historico (user_id, criado_em desc);
+alter table plano_historico enable row level security;
+grant all on plano_historico to service_role;

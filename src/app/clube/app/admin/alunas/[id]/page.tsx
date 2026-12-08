@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { planoPorId, reais } from "@/lib/investimento";
+import { AcessoAluna } from "@/components/clube/AcessoAluna";
+import { historicoDoPlano } from "@/lib/assinatura";
+import { hojeSP } from "@/lib/acesso";
 import { notFound, redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/auth";
 import { listarAtletas } from "@/lib/db";
@@ -48,11 +50,6 @@ export default async function AlunaAdminPage({ params }: { params: Promise<{ id:
               {aluna.email}
               {p?.idade ? ` · ${p.idade} anos` : ""}
             </p>
-            <p className="mt-0.5 text-xs text-indigo-200/80">
-              {planoPorId(aluna.plano_escolhido)
-                ? `Escolheu: ${planoPorId(aluna.plano_escolhido)!.nome} · ${reais(planoPorId(aluna.plano_escolhido)!.preco)}/mês (pagamento com a Lu no WhatsApp)`
-                : "Ainda não escolheu o plano de investimento"}
-            </p>
           </div>
           <div className="flex gap-2">
             {zap && <a href={zap} target="_blank" rel="noopener noreferrer" className="btn-ghost btn-sm">WhatsApp</a>}
@@ -62,6 +59,8 @@ export default async function AlunaAdminPage({ params }: { params: Promise<{ id:
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="flex flex-col gap-6">
+            <AcessoAluna aluna={aluna} hoje={hojeSP()} historico={await historicoDoPlano(aluna.id)} />
+
             {/* PERFIL */}
             <section className="rounded-2xl border border-gray-800 p-5">
               <p className="text-xs font-semibold uppercase tracking-widest text-indigo-300">Perfil da anamnese</p>

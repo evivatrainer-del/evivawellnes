@@ -1,4 +1,8 @@
 import { desafioAtivo, rankingAtletas, rankingSelecoes } from "@/lib/db";
+import { temPlano } from "@/lib/acesso";
+import { Bloqueado } from "@/components/clube/Bloqueado";
+import { usuarioAtual } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +19,9 @@ function Posicao({ n }: { n: number }) {
 }
 
 export default async function RankingPage() {
+  const user = await usuarioAtual();
+  if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return <Bloqueado user={user} area="Ranking" />;
   const desafio = await desafioAtivo();
   const selecoes = desafio ? await rankingSelecoes(desafio.id) : [];
   const atletas = desafio ? await rankingAtletas(desafio.id) : [];

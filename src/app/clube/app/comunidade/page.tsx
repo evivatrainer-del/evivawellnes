@@ -10,6 +10,8 @@ import {
 } from "@/lib/db";
 import { Curtir, Compartilhar, Comentarios, Excluir } from "@/components/clube/Social";
 import { BotaoIndicar } from "@/modulos/indicacoes/BotaoIndicar";
+import { temPlano } from "@/lib/acesso";
+import { Bloqueado } from "@/components/clube/Bloqueado";
 
 export const dynamic = "force-dynamic";
 
@@ -42,6 +44,7 @@ function Avatar({ nome, tamanho = "h-9 w-9 text-sm" }: { nome: string; tamanho?:
 export default async function ComunidadePage() {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return <Bloqueado user={user} area="Comunidade" />;
 
   const desafio = await desafioAtivo();
   const feed = desafio ? await feedDoDesafio(desafio.id, user.id) : [];

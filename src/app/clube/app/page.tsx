@@ -10,7 +10,8 @@ import { Jardim } from "@/components/clube/Jardim";
 import { aulaDoDia } from "@/modulos/tvbox/db";
 import { CardDesafio } from "@/components/clube/CardDesafio";
 import { desafioAtual } from "@/lib/desafios";
-import { ehEquipe } from "@/lib/equipe";
+import { temPlano } from "@/lib/acesso";
+import { planoPorId, whatsappLu } from "@/lib/investimento";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +37,8 @@ export default async function InicioPage() {
   const deHoje = treinos.filter((t) => t.data === hoje);
   const proximo = treinos.filter((t) => t.data > hoje).sort((a, b) => a.data.localeCompare(b.data))[0];
   const nivel = anamnese?.perfil?.nivel;
+  const liberado = temPlano(user);
+  const pedido = planoPorId(user.plano_escolhido);
 
   return (
     <div className="flex flex-col gap-5">
@@ -48,6 +51,35 @@ export default async function InicioPage() {
           </p>
         )}
       </div>
+
+      {!liberado && (
+        <section className="rounded-2xl border border-indigo-400/60 bg-indigo-500/15 p-4">
+          <p className={rotulo}>{pedido ? "Seu plano" : "Plano gratuito"}</p>
+          <p className="mt-1 font-nacelle text-2xl font-semibold text-gray-100">
+            {pedido ? `${pedido.nome}: falta liberar` : "Escolha o seu plano"}
+          </p>
+          <p className="mt-1 text-sm text-indigo-200/75">
+            {pedido
+              ? "Assim que o pagamento for confirmado, a Lu libera treinos, comunidade e o resto do Clube."
+              : "No gratuito você cuida da sua árvore. Treinos, comunidade e desafios abrem com um plano."}
+          </p>
+          {pedido ? (
+            <a
+              href={whatsappLu(`Oi, Lu! Escolhi o ${pedido.nome} no Clube EVIVA e quero liberar meu acesso.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-brand mt-3 w-full"
+            >
+              Falar com a Lu no WhatsApp
+            </a>
+          ) : (
+            <Link href="/clube/app/investimento" className="btn-brand mt-3 w-full">Ver os planos -&gt;</Link>
+          )}
+          {pedido && (
+            <Link href="/clube/app/investimento" className="mt-2 block text-center text-xs text-indigo-200/70 underline">Trocar de plano</Link>
+          )}
+        </section>
+      )}
 
       {!anamnese?.concluida && (
         <Link href="/clube/app/anamnese" className="block rounded-2xl border border-indigo-400/60 bg-indigo-500/15 p-4">
@@ -62,17 +94,9 @@ export default async function InicioPage() {
         </Link>
       )}
 
-      {anamnese?.concluida && !user.plano_escolhido && !ehEquipe(user) && (
-        <Link href="/clube/app/investimento" className="block rounded-2xl border border-indigo-400/60 bg-indigo-500/15 p-4">
-          <p className={rotulo}>Próximo passo</p>
-          <p className="mt-1 font-nacelle text-2xl font-semibold text-gray-100">Escolha o seu plano</p>
-          <p className="mt-1 text-sm text-indigo-200/75">Veja os planos EVIVA, aceite o seu e chame a Lu no WhatsApp para o pagamento.</p>
-          <span className="btn-brand mt-3 w-full">Ver os planos -&gt;</span>
-        </Link>
-      )}
+      {liberado && <CardDesafio desafio={desafio} userId={user.id} hoje={hoje} />}
 
-      <CardDesafio desafio={desafio} userId={user.id} hoje={hoje} />
-
+      {liberado && (
       <section className={cartao}>
         <p className={rotulo}>Treino de hoje</p>
         {deHoje.length === 0 && !geral ? (
@@ -110,6 +134,7 @@ export default async function InicioPage() {
           </ul>
         )}
       </section>
+      )}
 
       <section className={cartao}>
         <p className={rotulo}>Cuide da sua árvore hoje</p>

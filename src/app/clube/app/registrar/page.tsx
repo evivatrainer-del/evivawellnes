@@ -3,12 +3,15 @@ import { redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/auth";
 import { hojeBrt } from "@/lib/jornada";
 import { RegistrarTreino } from "@/components/clube/RegistrarTreino";
+import { temPlano } from "@/lib/acesso";
+import { Bloqueado } from "@/components/clube/Bloqueado";
 
 export const dynamic = "force-dynamic";
 
 export default async function RegistrarPage() {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return <Bloqueado user={user} area="Registrar treino" />;
   return (
     <div>
       <Link href="/clube/app/treinos" className="text-sm text-neutral-500">&larr; Meus treinos</Link>

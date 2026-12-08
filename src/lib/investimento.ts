@@ -43,3 +43,25 @@ export function mensagemPagamento(nome: string, plano: PlanoInvestimento): strin
 
 export const linkPagamento = (nome: string, plano: PlanoInvestimento) =>
   `https://wa.me/${WHATSAPP_PAGAMENTO}?text=${encodeURIComponent(mensagemPagamento(nome, plano))}`;
+
+// ---- mensagens da gestão (a admin manda do WhatsApp dela para a aluna) ----
+const primeiroNome = (nome: string) => nome.trim().split(/\s+/)[0] || "";
+const dataBR = (iso: string) => iso.split("-").reverse().join("/");
+
+export function mensagemCobranca(nome: string, plano: PlanoInvestimento, validade: string | null): string {
+  const quando = validade ? ` vence em ${dataBR(validade)}` : " está para renovar";
+  return `Oi, ${primeiroNome(nome)}! Aqui é da EVIVA. Seu ${plano.nome} (${reais(plano.preco)} por mês)${quando}. Para renovar, me responde aqui que eu te passo o pagamento.`;
+}
+
+export function mensagemAtraso(nome: string, plano: PlanoInvestimento, validade: string | null): string {
+  const quando = validade ? ` venceu em ${dataBR(validade)}` : " está em aberto";
+  return `Oi, ${primeiroNome(nome)}! Aqui é da EVIVA. Seu ${plano.nome}${quando} e o acesso aos treinos e à comunidade fica pausado até a renovação. Me responde aqui que a gente resolve rapidinho.`;
+}
+
+// link do WhatsApp da ALUNA (o número dela, com 55)
+export function whatsappDaAluna(telefone: string | null | undefined, msg: string): string | null {
+  const d = String(telefone ?? "").replace(/\D/g, "");
+  if (d.length < 10) return null;
+  const num = d.startsWith("55") && d.length >= 12 ? d : `55${d}`;
+  return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+}

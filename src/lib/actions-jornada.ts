@@ -13,6 +13,7 @@ import { hojeBrt, marcarHabitoInterno, treinoPorId } from "./jornada";
 import { idDoYoutube } from "./youtube";
 import { planoPorId } from "./investimento";
 import { habitoDoRegistro, validarRegistro } from "./registro";
+import { ERRO_SEM_PLANO, temPlano } from "./acesso";
 
 const ehEquipe = (u: User | null) => !!u && (ADMIN_EMAILS.includes(u.email) || (u as { coach?: boolean }).coach === true);
 
@@ -169,6 +170,7 @@ export async function registrarTreino(
 ): Promise<{ erro?: string; id?: string }> {
   const user = await usuarioAtual();
   if (!user) return { erro: "Entre de novo." };
+  if (!temPlano(user)) return { erro: ERRO_SEM_PLANO };
   const hoje = hojeBrt();
   const v = validarRegistro(campos, hoje);
   if (!v.ok) return { erro: v.erro };

@@ -7,10 +7,12 @@ import { revalidatePath } from "next/cache";
 import { ehAdmin, usuarioAtual } from "@/modulos/ponte";
 import { lerConfigIndicacao, validarAmigos, type AmigoEntrada } from "./logica";
 import { ajustarEntregues, gravarConfigIndicacao, lerConfigIndicacaoDb, marcarAvisado, registrarIndicacoes, type Indicacao } from "./db";
+import { ERRO_SEM_PLANO, temPlano } from "@/lib/acesso";
 
 export async function indicarAmigosAction(lista: AmigoEntrada[]): Promise<{ erro?: string; novas?: Indicacao[]; repetidos?: number }> {
   const user = await usuarioAtual();
   if (!user) return { erro: "Entre no Clube para indicar." };
+  if (!temPlano(user)) return { erro: ERRO_SEM_PLANO };
   const cfg = await lerConfigIndicacaoDb();
   if (!cfg.ligado) return { erro: "As indicações estão pausadas no momento." };
   const v = validarAmigos(Array.isArray(lista) ? lista : [], user.whatsapp);

@@ -24,6 +24,7 @@ import {
   type RespostasParq,
   type Signatario,
 } from "./parq";
+import { ERRO_SEM_PLANO, temPlano } from "./acesso";
 
 export type FormResult = { erro?: string } | undefined;
 
@@ -153,6 +154,7 @@ export async function trocarMinhaSenha(
 export async function criarSelecao(_prev: FormResult, formData: FormData): Promise<FormResult> {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return { erro: ERRO_SEM_PLANO };
   if (user.team_id) return { erro: "Você já tem equipe. Fala com a gente para trocar." };
 
   const nome = String(formData.get("nome") ?? "").trim();
@@ -190,6 +192,7 @@ export async function criarSelecao(_prev: FormResult, formData: FormData): Promi
 export async function entrarSelecao(_prev: FormResult, formData: FormData): Promise<FormResult> {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return { erro: ERRO_SEM_PLANO };
   if (user.team_id) return { erro: "Você já está numa equipe." };
 
   const convite = String(formData.get("convite") ?? "").trim().toUpperCase();
@@ -231,6 +234,7 @@ const TIPOS_FOTO: Record<string, string> = {
 export async function fazerCheckin(_prev: FormResult, formData: FormData): Promise<FormResult> {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return { erro: ERRO_SEM_PLANO };
 
   const desafio = await desafioAtivo();
   if (!desafio) return { erro: "Nenhum desafio ativo agora. Já já começa o próximo." };
@@ -306,6 +310,7 @@ export async function excluirCheckin(checkinId: string) {
 export async function comentar(checkinId: string, _prev: FormResult, formData: FormData): Promise<FormResult> {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return { erro: ERRO_SEM_PLANO };
 
   const texto = String(formData.get("texto") ?? "").trim();
   if (texto.length === 0) return { erro: "Escreve alguma coisa." };
@@ -595,6 +600,7 @@ export async function removerCoach(id: string) {
 export async function fistbump(checkinId: string) {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return;
 
   const { data } = await supa()
     .from("fistbumps")

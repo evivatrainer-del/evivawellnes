@@ -6,12 +6,15 @@ import { dadosCompartilharRegistro, fmtDuracao, fmtKm, rotuloRegistro } from "@/
 import { dataCurta } from "@/lib/treinos-ui";
 import { CompartilharResultado } from "@/components/clube/Compartilhar";
 import { ehEquipe } from "@/lib/equipe";
+import { temPlano } from "@/lib/acesso";
+import { Bloqueado } from "@/components/clube/Bloqueado";
 
 export const dynamic = "force-dynamic";
 
 export default async function ResultadoRegistroPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return <Bloqueado user={user} area="Registrar treino" />;
   const { id } = await params;
   const r = await registroPorId(id);
   if (!r || (r.user_id !== user.id && !ehEquipe(user))) notFound();

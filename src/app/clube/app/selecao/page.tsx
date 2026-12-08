@@ -7,12 +7,15 @@ import {
   CopiarLink,
   PremioForm,
 } from "@/components/clube/SelecaoForms";
+import { temPlano } from "@/lib/acesso";
+import { Bloqueado } from "@/components/clube/Bloqueado";
 
 export const dynamic = "force-dynamic";
 
 export default async function SelecaoPage() {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return <Bloqueado user={user} area="Equipe" />;
 
   const time = user.team_id ? await timePorId(user.team_id) : null;
 

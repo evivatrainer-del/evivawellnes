@@ -10,6 +10,7 @@ import { revalidatePath } from "next/cache";
 import { ehAdmin, ehCoach, usuarioAtual } from "@/modulos/ponte";
 import { apagarResultado, atualizarTvComDias, gravarLetreiro, postarResultado, salvarSemana } from "./db";
 import { avisosDoTexto } from "./letreiro";
+import { ERRO_SEM_PLANO, temPlano } from "@/lib/acesso";
 
 export type RespostaSemana = { erro?: string; salvos?: string[]; semAula?: boolean };
 
@@ -33,6 +34,7 @@ export async function postarResultadoAction(_prev: RespostaResultado, fd: FormDa
   const data = str(fd, "data");
   const user = await usuarioAtual();
   if (!user) redirect(`/clube/entrar?volta=/clube/app/treinar/aula`);
+  if (!temPlano(user)) return { erro: ERRO_SEM_PLANO };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) return { erro: "Dia inválido." };
   const r = await postarResultado(user, data, {
     bloco: str(fd, "bloco"),

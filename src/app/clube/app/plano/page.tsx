@@ -2,6 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/auth";
 import { planoDaAluna, planoEmHtml } from "@/lib/planos";
+import { temPlano } from "@/lib/acesso";
+import { Bloqueado } from "@/components/clube/Bloqueado";
 
 export const dynamic = "force-dynamic";
 
@@ -11,15 +13,16 @@ const dataBr = (iso: string) =>
 export default async function MeuPlanoPage() {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return <Bloqueado user={user} area="Meu plano" />;
   const plano = await planoDaAluna(user.id);
-  const temPlano = !!plano?.conteudo.trim();
+  const temConteudo = !!plano?.conteudo.trim();
 
   return (
     <div>
       <p className="text-xs font-semibold uppercase tracking-widest text-indigo-300">Só seu</p>
       <h1 className="display mt-1 text-4xl text-white">Meu plano</h1>
 
-      {temPlano ? (
+      {temConteudo ? (
         <>
           <p className="mt-1 mb-6 text-sm text-neutral-500">
             Atualizado em {dataBr(plano!.atualizado_em)} pela equipe EVIVA.

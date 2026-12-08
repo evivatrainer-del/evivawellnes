@@ -5,6 +5,8 @@ import { hojeBrt, registrosDaAluna, treinosDaAluna, type Treino } from "@/lib/jo
 import { fmtDuracao, fmtKm, rotuloRegistro } from "@/lib/registro";
 import { planoDaAluna } from "@/lib/planos";
 import { dataCurta, rotuloModalidade } from "@/lib/treinos-ui";
+import { temPlano } from "@/lib/acesso";
+import { Bloqueado } from "@/components/clube/Bloqueado";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +30,7 @@ function Item({ t }: { t: Treino }) {
 export default async function TreinosPage() {
   const user = await usuarioAtual();
   if (!user) redirect("/clube/entrar");
+  if (!temPlano(user)) return <Bloqueado user={user} area="Treinos" />;
   const hoje = hojeBrt();
   const [treinos, plano, registros] = await Promise.all([treinosDaAluna(user.id, 80), planoDaAluna(user.id), registrosDaAluna(user.id, 20)]);
   const deHoje = treinos.filter((t) => t.data === hoje);
