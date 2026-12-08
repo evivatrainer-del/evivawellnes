@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/clube/app/", "/parq/comprovante/", "/em-breve"],
+      disallow: ["/clube/app/", "/clube/redefinir", "/parq/comprovante/", "/em-breve"],
     },
     sitemap: `${STUDIO.url}/sitemap.xml`,
   };

@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/auth";
-import { instagramLink, temWhatsapp, whatsappLink } from "@/lib/config";
 import { LoginForm } from "@/components/clube/AuthForms";
 
 export default async function EntrarPage() {
@@ -26,22 +25,13 @@ export default async function EntrarPage() {
           Criar conta
         </Link>
       </p>
-      {/* Sem recuperação por email ainda — quem esquece destrava com a
-          equipe, que gera uma senha temporária pelo admin */}
+      {/* esqueci a senha: link por email (lib/recuperar-senha.ts); sem o
+          Gmail configurado, a própria página oferece o WhatsApp da Lu */}
       <p className="mt-2 text-center text-sm text-neutral-500">
         Esqueceu a senha?{" "}
-        <a
-          href={
-            temWhatsapp()
-              ? whatsappLink("Oi, EVIVA! Esqueci minha senha do Clube, pode me ajudar a entrar?")
-              : instagramLink
-          }
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-brand hover:underline"
-        >
-          {temWhatsapp() ? "Chame a gente no WhatsApp" : "Chame a gente no Instagram"}
-        </a>
+        <Link href="/clube/esqueci" className="text-brand hover:underline">
+          Criar uma nova
+        </Link>
       </p>
     </main>
   );

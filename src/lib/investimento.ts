@@ -28,8 +28,9 @@ export const PLANOS_INVESTIMENTO: PlanoInvestimento[] = [
   },
 ];
 
-// WhatsApp da Lu para combinar o pagamento
+// WhatsApp da Lu: pagamento do plano e socorro de senha
 export const WHATSAPP_PAGAMENTO = "556296160106";
+export const whatsappLu = (msg: string) => `https://wa.me/${WHATSAPP_PAGAMENTO}?text=${encodeURIComponent(msg)}`;
 
 export const planoPorId = (id: string | null | undefined) => PLANOS_INVESTIMENTO.find((p) => p.id === id) ?? null;
 
