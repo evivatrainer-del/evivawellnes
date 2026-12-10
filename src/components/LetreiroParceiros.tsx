@@ -9,7 +9,9 @@ import { FILTRO_NEUTRO, repetirParaLetreiro, type Parceiro } from "@/lib/parceir
 type Item = Pick<Parceiro, "id" | "nome" | "logo_url" | "link" | "silhueta">;
 
 export function LetreiroParceiros({ iniciais, titulo = "Parceiros", className = "" }: { iniciais?: Item[]; titulo?: string; className?: string }) {
-  const [itens, setItens] = useState<Item[]>(iniciais ?? []);
+  const [buscados, setItens] = useState<Item[]>([]);
+  // lista vinda da página manda (atualiza quando a admin mexe); senão, a buscada
+  const itens = iniciais ?? buscados;
 
   useEffect(() => {
     if (iniciais) return;
