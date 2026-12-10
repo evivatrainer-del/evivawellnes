@@ -361,3 +361,25 @@ input[type="date"]::-webkit-date-and-time-value {
 .grid > div {
   min-width: 0;
 }
+
+/* Letreiro dos parceiros: duas cópias da faixa andando -50%, volta sem emenda.
+   Borda esfumada para as logos entrarem e saírem suaves. */
+.letreiro {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.letreiro-faixa {
+  animation: letreiro 36s linear infinite;
+}
+.letreiro:hover .letreiro-faixa {
+  animation-play-state: paused;
+}
+@keyframes letreiro {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letreiro-faixa {
+    animation: none;
+  }
+}

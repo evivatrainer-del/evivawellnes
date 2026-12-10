@@ -12,6 +12,8 @@ import { CardDesafio } from "@/components/clube/CardDesafio";
 import { desafioAtual } from "@/lib/desafios";
 import { dataBR, planoVencido, temPlano } from "@/lib/acesso";
 import { planoPorId, whatsappLu } from "@/lib/investimento";
+import { listarParceiros } from "@/lib/parceiros-db";
+import { LetreiroParceiros } from "@/components/LetreiroParceiros";
 
 export const dynamic = "force-dynamic";
 
@@ -24,12 +26,13 @@ export default async function InicioPage() {
 
   const hoje = hojeBrt();
   const janela = await janelaDoJardim();
-  const [anamnese, habitos, treinos, geral, desafio] = await Promise.all([
+  const [anamnese, habitos, treinos, geral, desafio, parceiros] = await Promise.all([
     anamneseDe(user.id),
     habitosNoPeriodo(user.id, janela.dias[0], janela.dias[janela.dias.length - 1]),
     treinosDaAluna(user.id, 30),
     aulaDoDia(hoje).then((r) => r.dia).catch(() => null),
     desafioAtual(),
+    listarParceiros(true),
   ]);
   const marcadosHoje = habitos.filter((h) => h.data === hoje).map((h) => ({ tipo: h.tipo, nivel: h.nivel }));
   const atual = montarJardim(janela.dias, habitos, hoje);
@@ -153,6 +156,7 @@ export default async function InicioPage() {
           <Link href="/clube/app/jardim" className="text-xs font-semibold text-indigo-300">Ver a árvore →</Link>
         </div>
         <Jardim atual={atual} completo={completo} hoje={hoje} compacto />
+        <LetreiroParceiros iniciais={parceiros.map(({ id, nome, logo_url, link, silhueta }) => ({ id, nome, logo_url, link, silhueta }))} className="mt-6" />
       </section>
     </div>
   );

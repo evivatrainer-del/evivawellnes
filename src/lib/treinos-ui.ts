@@ -2,6 +2,7 @@
 export const MODALIDADES = [
   { v: "forca", r: "Força" },
   { v: "corrida", r: "Corrida" },
+  { v: "condicionamento", r: "Condicionamento" },
   { v: "hibrido", r: "Híbrido / HYROX" },
   { v: "mobilidade", r: "Mobilidade" },
   { v: "flow", r: "Flow" },

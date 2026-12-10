@@ -83,3 +83,37 @@ create table if not exists plano_historico (
 create index if not exists idx_plano_historico_user on plano_historico (user_id, criado_em desc);
 alter table plano_historico enable row level security;
 grant all on plano_historico to service_role;
+
+-- 09/12/2026: treinos prontos (planejamento da Lu por modalidade, nível e semana)
+create table if not exists treinos_modelo (
+  id uuid primary key default gen_random_uuid(),
+  modalidade text not null,
+  nivel text not null check (nivel in ('iniciante','intermediario','avancado')),
+  semana int not null check (semana between 1 and 52),
+  ordem int not null default 1,
+  titulo text not null,
+  conteudo text not null default '',
+  videos text[] not null default '{}',
+  criado_em timestamptz not null default now(),
+  atualizado_em timestamptz not null default now()
+);
+create index if not exists treinos_modelo_busca on treinos_modelo (modalidade, nivel, semana, ordem);
+alter table treinos_modelo enable row level security;
+
+-- 09/12/2026: parceiros (letreiro de logos no Clube e no rodapé do site)
+create table if not exists parceiros (
+  id uuid primary key default gen_random_uuid(),
+  nome text not null,
+  logo_url text not null,
+  link text,
+  silhueta boolean not null default true,
+  ordem int not null default 0,
+  ativo boolean not null default true,
+  criado_em timestamptz not null default now()
+);
+alter table parceiros enable row level security;
+grant all on treinos_modelo, parceiros to service_role;
+insert into parceiros (nome, logo_url, link, ordem)
+select * from (values ('EVIVA Wellness', '/parceiros/eviva.png', null::text, 1),
+                      ('Core Solution', '/parceiros/core-solution.png', 'https://coresolution.com.br', 2)) v(nome, logo_url, link, ordem)
+where not exists (select 1 from parceiros);

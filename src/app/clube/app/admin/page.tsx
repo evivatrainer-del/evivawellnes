@@ -96,6 +96,9 @@ export default async function AdminPage() {
             <Link href="/clube/app/admin/desafios" className="btn btn-ghost btn-sm">
               Desafios e prêmios
             </Link>
+            <Link href="/clube/app/admin/treinos-prontos" className="btn btn-ghost btn-sm">
+              Treinos prontos
+            </Link>
             <Link href="/clube/app/admin/videos" className="btn btn-ghost btn-sm">
               Repertório de vídeos
             </Link>
@@ -104,6 +107,9 @@ export default async function AdminPage() {
             </Link>
             <Link href="/clube/app/admin/planos" className="btn btn-ghost btn-sm">
               Planos individuais
+            </Link>
+            <Link href="/clube/app/admin/parceiros" className="btn btn-ghost btn-sm">
+              Parceiros
             </Link>
             <PainelAdmin
               rotulo="Funil do site"

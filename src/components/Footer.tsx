@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { STUDIO, confirmado } from "@/lib/config";
 import { QueroComecar } from "@/components/tpl/QueroComecar";
+import { LetreiroParceiros } from "@/components/LetreiroParceiros";
 
 export function Footer() {
   return (
@@ -95,6 +96,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
+        <LetreiroParceiros className="border-t border-gray-800 py-6" />
         <div className="border-t border-gray-800 py-6 text-center text-xs text-indigo-200/50">
           {STUDIO.nomeCompleto} · Luciane Araujo e Karla Ramos
         </div>

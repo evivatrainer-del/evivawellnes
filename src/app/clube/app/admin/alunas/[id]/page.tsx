@@ -13,6 +13,7 @@ import { ehEquipe } from "@/lib/equipe";
 import { Jardim } from "@/components/clube/Jardim";
 import { NovoTreino } from "@/components/clube/NovoTreino";
 import { BotaoApagarTreino } from "@/components/clube/BotaoApagarTreino";
+import { listarTreinosProntos } from "@/lib/treinos-prontos-db";
 
 export const dynamic = "force-dynamic";
 
@@ -29,11 +30,12 @@ export default async function AlunaAdminPage({ params }: { params: Promise<{ id:
 
   const hoje = hojeBrt();
   const janela = await janelaDoJardim();
-  const [anam, treinos, habitos, videos] = await Promise.all([
+  const [anam, treinos, habitos, videos, modelos] = await Promise.all([
     anamneseDe(id),
     treinosDaAluna(id, 60),
     habitosNoPeriodo(id, janela.dias[0], janela.dias[janela.dias.length - 1]),
     listarVideos(),
+    listarTreinosProntos(),
   ]);
   const p = anam?.perfil;
   const r = anam?.respostas ?? {};
@@ -137,6 +139,7 @@ export default async function AlunaAdminPage({ params }: { params: Promise<{ id:
                 alunaId={aluna.id}
                 alunas={alunas.map((a) => ({ id: a.id, nome: a.nome }))}
                 videos={videos}
+                modelos={modelos}
                 hoje={hoje}
               />
             </section>

@@ -9,7 +9,9 @@ import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { criarTreino } from "@/lib/actions-jornada";
 import { MODALIDADES } from "@/lib/treinos-ui";
-import { idDoYoutube, idsNoTexto, miniatura } from "@/lib/youtube";
+import { idsNoTexto } from "@/lib/youtube";
+import { EscolherVideos } from "./EscolherVideos";
+import { NIVEIS_TREINO, rotuloNivel, semanasDe, treinosDaSemana, type TreinoModelo } from "@/lib/treinos-prontos";
 import type { Video } from "@/lib/jornada";
 
 const MODELO = `Aquecimento (8 min)
@@ -28,11 +30,13 @@ export function NovoTreino({
   alunaId,
   alunas,
   videos,
+  modelos = [],
   hoje,
 }: {
   alunaId: string;
   alunas: { id: string; nome: string }[];
   videos: Video[];
+  modelos?: TreinoModelo[];
   hoje: string;
 }) {
   const [data, setData] = useState(hoje);
@@ -40,8 +44,9 @@ export function NovoTreino({
   const [titulo, setTitulo] = useState("");
   const [conteudo, setConteudo] = useState("");
   const [escolhidos, setEscolhidos] = useState<string[]>([]);
-  const [busca, setBusca] = useState("");
-  const [link, setLink] = useState("");
+  const [nivel, setNivel] = useState<string>("iniciante");
+  const [semana, setSemana] = useState<number | null>(null);
+  const [usado, setUsado] = useState<string | null>(null);
   const [outras, setOutras] = useState<string[]>([]);
   const [verOutras, setVerOutras] = useState(false);
   const [msg, setMsg] = useState<{ ok?: string; erro?: string } | null>(null);
@@ -49,8 +54,16 @@ export function NovoTreino({
   const router = useRouter();
 
   const noTexto = useMemo(() => idsNoTexto(conteudo), [conteudo]);
-  const filtrados = videos.filter((v) => `${v.titulo} ${v.categoria}`.toLowerCase().includes(busca.toLowerCase())).slice(0, 30);
-  const alternarVideo = (id: string) => setEscolhidos((e) => (e.includes(id) ? e.filter((x) => x !== id) : [...e, id]));
+  const semanas = semanasDe(modelos, modalidade, nivel);
+  const semanaAtual = semana !== null && semanas.includes(semana) ? semana : (semanas[0] ?? null);
+  const daSemana = semanaAtual === null ? [] : treinosDaSemana(modelos, modalidade, nivel, semanaAtual);
+  const usarPronto = (m: TreinoModelo) => {
+    setTitulo(m.titulo);
+    setConteudo(m.conteudo);
+    setEscolhidos(m.videos);
+    setUsado(m.id);
+    setMsg(null);
+  };
 
   const enviar = () =>
     iniciar(async () => {
@@ -61,6 +74,7 @@ export function NovoTreino({
       setConteudo("");
       setEscolhidos([]);
       setOutras([]);
+      setUsado(null);
       router.refresh();
     });
 
@@ -82,6 +96,60 @@ export function NovoTreino({
           </select>
         </label>
       </div>
+      {/* treinos prontos: nível + semana, um toque preenche o treino */}
+      <div className="rounded-xl border border-gray-800 p-3" data-treinos-prontos>
+        <p className="text-sm font-semibold text-gray-200">Usar um treino pronto</p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {NIVEIS_TREINO.map((n) => (
+            <button
+              key={n.v}
+              type="button"
+              onClick={() => {
+                setNivel(n.v);
+                setSemana(null);
+              }}
+              className={`cursor-pointer rounded-full border px-3 py-1 text-xs transition ${nivel === n.v ? "border-indigo-400 bg-indigo-500/15 text-indigo-200" : "border-gray-700 text-gray-400 hover:border-gray-500"}`}
+            >
+              {n.r}
+            </button>
+          ))}
+        </div>
+        {semanas.length === 0 ? (
+          <p className="mt-2 text-xs text-gray-500">
+            Ainda não há treino pronto de {MODALIDADES.find((m) => m.v === modalidade)?.r ?? modalidade} · {rotuloNivel(nivel)}. Cadastre em Admin → Treinos prontos.
+          </p>
+        ) : (
+          <>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {semanas.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setSemana(s)}
+                  className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs transition ${semanaAtual === s ? "border-indigo-400 text-indigo-200" : "border-gray-800 text-gray-500 hover:border-gray-600"}`}
+                >
+                  Semana {s}
+                </button>
+              ))}
+            </div>
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {daSemana.map((m) => (
+                <li key={m.id}>
+                  <button
+                    type="button"
+                    onClick={() => usarPronto(m)}
+                    className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-sm transition ${usado === m.id ? "border-verde/60 text-gray-100" : "border-gray-800 text-gray-300 hover:border-indigo-400/60"}`}
+                  >
+                    <span className="min-w-0 truncate">{m.titulo}</span>
+                    <span className="shrink-0 text-xs text-indigo-300">{usado === m.id ? "✓ no treino abaixo" : "Usar"}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+
       <input value={titulo} onChange={(e) => setTitulo(e.target.value)} placeholder="Título (ex: Força A · inferiores)" className="field" />
       <textarea
         value={conteudo}
@@ -100,55 +168,7 @@ export function NovoTreino({
         {noTexto.length > 0 && <span className="text-verde">{noTexto.length} vídeo(s) reconhecido(s) no texto</span>}
       </div>
 
-      {/* vídeos */}
-      <div className="rounded-xl border border-gray-800 p-3">
-        <p className="text-sm font-semibold text-gray-200">Vídeos do repertório {escolhidos.length > 0 && <span className="text-indigo-300">· {escolhidos.length} escolhido(s)</span>}</p>
-        <div className="mt-2 flex gap-2">
-          <input value={link} onChange={(e) => setLink(e.target.value)} placeholder="ou cole um link do YouTube" className="field !py-2 text-sm" />
-          <button
-            type="button"
-            onClick={() => {
-              const id = idDoYoutube(link);
-              if (id) {
-                setEscolhidos((e) => (e.includes(id) ? e : [...e, id]));
-                setLink("");
-              }
-            }}
-            className="btn-ghost !py-2 text-xs"
-          >
-            Adicionar
-          </button>
-        </div>
-        {videos.length > 6 && <input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar no repertório" className="field mt-2 !py-2 text-sm" />}
-        {videos.length === 0 ? (
-          <p className="mt-2 text-xs text-gray-500">O repertório está vazio. Cadastre vídeos em Admin → Repertório de vídeos.</p>
-        ) : (
-          <ul className="mt-2 grid max-h-64 grid-cols-2 gap-2 overflow-y-auto">
-            {filtrados.map((v) => {
-              const on = escolhidos.includes(v.youtube_id);
-              return (
-                <li key={v.id}>
-                  <button
-                    type="button"
-                    onClick={() => alternarVideo(v.youtube_id)}
-                    className={`w-full cursor-pointer overflow-hidden rounded-lg border text-left transition ${on ? "border-indigo-400 ring-1 ring-indigo-400" : "border-gray-800 hover:border-gray-600"}`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={miniatura(v.youtube_id)} alt="" className="aspect-video w-full object-cover" loading="lazy" />
-                    <span className="block truncate px-2 py-1 text-[11px] text-gray-300">
-                      {on ? "✓ " : ""}
-                      {v.titulo}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        {escolhidos.filter((e) => !videos.some((v) => v.youtube_id === e)).length > 0 && (
-          <p className="mt-2 text-xs text-gray-500">+ {escolhidos.filter((e) => !videos.some((v) => v.youtube_id === e)).length} vídeo(s) por link</p>
-        )}
-      </div>
+      <EscolherVideos videos={videos} escolhidos={escolhidos} onMudar={setEscolhidos} />
 
       {/* mesmo treino para outras */}
       <div>
