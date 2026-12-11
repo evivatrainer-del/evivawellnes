@@ -6,7 +6,7 @@
 
 import { useState, useTransition } from "react";
 import { liberarPlanoAction, pausarAcessoAction, renovarPlanoAction, voltarAoGratuitoAction } from "@/lib/actions-plano";
-import { PLANOS_INVESTIMENTO, mensagemAtraso, mensagemCobranca, planoPorId, reais, whatsappDaAluna } from "@/lib/investimento";
+import { MODALIDADES_AVULSAS, idDoPacote, mensagemAtraso, mensagemCobranca, modalidadesDoPlano, planoPorId, reais, whatsappDaAluna } from "@/lib/investimento";
 import { ROTULO_SITUACAO, dataBR, diasParaVencer, situacaoPlano, somarDiasISO, type Situacao } from "@/lib/acesso";
 import type { EventoPlano } from "@/lib/assinatura";
 
@@ -35,7 +35,9 @@ export function AcessoAluna({ aluna, hoje, historico }: { aluna: Aluna; hoje: st
   const sit = situacaoPlano(aluna, hoje);
   const ativo = planoPorId(aluna.plano_ativo);
   const pedido = planoPorId(aluna.plano_escolhido);
-  const [plano, setPlano] = useState(aluna.plano_ativo ?? aluna.plano_escolhido ?? "");
+  const [marcadas, setMarcadas] = useState<string[]>(modalidadesDoPlano(aluna.plano_ativo ?? aluna.plano_escolhido));
+  const plano = idDoPacote(marcadas);
+  const alternar = (id: string) => setMarcadas((m) => (m.includes(id) ? m.filter((x) => x !== id) : [...m, id]));
   const [validade, setValidade] = useState(aluna.plano_validade && aluna.plano_validade >= hoje ? aluna.plano_validade : somarDiasISO(hoje, 30));
   const [msg, setMsg] = useState("");
   const [erro, setErro] = useState("");
@@ -80,17 +82,28 @@ export function AcessoAluna({ aluna, hoje, historico }: { aluna: Aluna; hoje: st
 
       {/* liberar / trocar plano */}
       <div className="mt-4 grid gap-2 @lg:grid-cols-[1fr_auto_auto] @lg:items-end">
-        <label className="text-xs text-gray-500">
-          Plano
-          <select value={plano} onChange={(e) => setPlano(e.target.value)} className="field mt-1 w-full">
-            <option value="">Escolha o plano…</option>
-            {PLANOS_INVESTIMENTO.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.nome} · {reais(p.preco)}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="text-xs text-gray-500" data-escolha-plano>
+          Treinos do plano
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {MODALIDADES_AVULSAS.map((p) => {
+              const sel = marcadas.includes(p.id);
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={sel}
+                  onClick={() => alternar(p.id)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${sel ? "border-indigo-400 bg-indigo-500/20 text-indigo-100" : "border-gray-700 text-gray-400 hover:border-gray-500"}`}
+                >
+                  {p.nome}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-1.5 text-gray-400">
+            {planoPorId(plano) ? `${planoPorId(plano)!.nome} · ${reais(planoPorId(plano)!.preco)}/mês` : "Marque um ou mais treinos."}
+          </p>
+        </div>
         <label className="text-xs text-gray-500">
           Válido até
           <input type="date" value={validade} min={hoje} onChange={(e) => setValidade(e.target.value)} className="field mt-1 w-full" />

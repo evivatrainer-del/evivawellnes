@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { diasParaVencer, planoAtivo, planoVencido, situacaoPlano, somarDiasISO } from "./acesso";
-import { mensagemAtraso, mensagemCobranca, planoPorId, whatsappDaAluna } from "./investimento";
+import { PRECO_COMPLETO, idDoPacote, mensagemAtraso, mensagemCobranca, modalidadesDoPlano, planoPorId, somaAvulsas, whatsappDaAluna } from "./investimento";
 
 const H = "2026-12-08";
 const base = { plano_escolhido: null, plano_ativo: null, plano_validade: null, plano_pausado: false };
@@ -50,4 +50,20 @@ test("mensagens e WhatsApp da aluna", () => {
   assert.match(whatsappDaAluna("(62) 99999-0001", "x")!, /^https:\/\/wa\.me\/5562999990001\?text=x$/);
   assert.match(whatsappDaAluna("5562999990001", "x")!, /wa\.me\/5562999990001/);
   assert.equal(whatsappDaAluna("", "x"), null);
+});
+
+test("mais de um treino: id composto, soma e as quatro viram o completo", () => {
+  assert.equal(idDoPacote(["corrida", "mobilidade"]), "mobilidade+corrida");
+  assert.equal(idDoPacote(["mobilidade", "condicionamento", "corrida", "forca"]), "completo");
+  assert.equal(idDoPacote([]), "");
+  const p = planoPorId("mobilidade+corrida")!;
+  assert.equal(p.preco, 198);
+  assert.equal(p.nome, "Plano Mobilidade + Corrida");
+  assert.equal(planoPorId("corrida+mobilidade"), null); // fora da ordem canônica
+  assert.equal(planoPorId("corrida+corrida"), null);
+  assert.equal(planoPorId("corrida+inventado"), null);
+  assert.deepEqual(modalidadesDoPlano("completo").length, 4);
+  assert.deepEqual(modalidadesDoPlano("condicionamento+forca"), ["condicionamento", "forca"]);
+  assert.equal(somaAvulsas(["condicionamento", "forca"]) > PRECO_COMPLETO, true);
+  assert.equal(situacaoPlano({ ...base, plano_ativo: "mobilidade+forca", plano_validade: somarDiasISO(H, 20) }, H), "ativo");
 });

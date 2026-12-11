@@ -16,7 +16,7 @@ export default async function InvestimentoPage() {
         <p className="text-xs font-semibold uppercase tracking-widest text-indigo-300">Investimento</p>
         <h1 className="display mt-1 text-4xl text-white">Planos EVIVA</h1>
         <p className="mt-2 text-sm text-indigo-200/75">
-          Escolha o plano que cabe no seu momento. Depois de aceitar, você chama a Lu no WhatsApp para combinar o pagamento.
+          Escolha um ou mais treinos, do jeito que cabe no seu momento. Depois de aceitar, você chama a Lu no WhatsApp para combinar o pagamento.
         </p>
       </div>
       {planoAtivo(user) ? (

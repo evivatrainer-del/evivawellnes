@@ -32,7 +32,50 @@ export const PLANOS_INVESTIMENTO: PlanoInvestimento[] = [
 export const WHATSAPP_PAGAMENTO = "556296160106";
 export const whatsappLu = (msg: string) => `https://wa.me/${WHATSAPP_PAGAMENTO}?text=${encodeURIComponent(msg)}`;
 
-export const planoPorId = (id: string | null | undefined) => PLANOS_INVESTIMENTO.find((p) => p.id === id) ?? null;
+// ---- mais de um treino (11/12/2026) ----
+// A aluna pode juntar modalidades: o pedido vira um id composto em ordem fixa
+// ("mobilidade+corrida"), gravado no MESMO campo de sempre. Preço = soma das
+// avulsas; as quatro juntas viram o Plano completo (metade do preço).
+export const MODALIDADES_AVULSAS = PLANOS_INVESTIMENTO.filter((p) => p.id !== "completo");
+const COMPLETO = PLANOS_INVESTIMENTO.find((p) => p.id === "completo")!;
+
+// lista de modalidades → id do pedido ("" quando vazio)
+export function idDoPacote(ids: Iterable<string>): string {
+  const set = new Set(ids);
+  if (set.has("completo")) return "completo";
+  const escolhidas = MODALIDADES_AVULSAS.filter((p) => set.has(p.id));
+  if (escolhidas.length === MODALIDADES_AVULSAS.length) return "completo";
+  return escolhidas.map((p) => p.id).join("+");
+}
+
+// id do pedido → modalidades que ele inclui
+export function modalidadesDoPlano(id: string | null | undefined): string[] {
+  if (id === "completo") return MODALIDADES_AVULSAS.map((p) => p.id);
+  return planoPorId(id) ? String(id).split("+") : [];
+}
+
+// soma das avulsas escolhidas (para comparar com o completo)
+export const somaAvulsas = (ids: string[]) => MODALIDADES_AVULSAS.filter((p) => ids.includes(p.id)).reduce((t, p) => t + p.preco, 0);
+export const PRECO_COMPLETO = COMPLETO.preco;
+
+export function planoPorId(id: string | null | undefined): PlanoInvestimento | null {
+  if (!id) return null;
+  const simples = PLANOS_INVESTIMENTO.find((p) => p.id === id);
+  if (simples) return simples;
+  const partes = id.split("+");
+  if (partes.length < 2 || new Set(partes).size !== partes.length) return null;
+  const itens = partes.map((x) => MODALIDADES_AVULSAS.find((p) => p.id === x));
+  if (itens.some((p) => !p)) return null;
+  // só aceita a forma canônica (mesma ordem da tabela), senão o mesmo pacote teria dois ids
+  if (idDoPacote(partes) !== id) return null;
+  const lista = itens as PlanoInvestimento[];
+  return {
+    id,
+    nome: `Plano ${lista.map((p) => p.nome).join(" + ")}`,
+    frequencia: lista.map((p) => `${p.nome} ${p.frequencia.replace(" por semana", "")}`).join(", ") + " por semana",
+    preco: lista.reduce((t, p) => t + p.preco, 0),
+  };
+}
 
 export const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
